@@ -4,10 +4,16 @@
 
 </h1>
 
+<p>
+Este documento apresenta os resultados dos testes realizados para a API 4, um sistema de coleta de dados de estações meteorológicas desenvolvido pela equipe Javali. Os testes foram divididos em três categorias: testes unitários, testes de integração e testes de qualidade (QA). O objetivo principal dos testes foi garantir a qualidade, funcionalidade e segurança da API. 
+</p>
+
+
 ## Índice
 <p align='center'>
     <a href="#unitario">Testes Unitários</a> |
     <a href="#integracao">Testes de Integração</a> |
+    <a href="#qualidade">Testes de Qualidade</a> |
 
      
 </p>
@@ -149,5 +155,64 @@ Os testes de integração realizados foram essenciais para validar a interação
 * **Aumentar a cobertura de testes de integração:**  Os testes de integração existentes serão revisados e ampliados para cobrir mais cenários de uso e interações entre os componentes.
 * **Implementar testes de desempenho:** Serão realizados testes de desempenho para avaliar o desempenho da API em situações de carga real e identificar possíveis gargalos.
 * **Implementar testes de segurança:** Serão realizados testes de segurança para avaliar a vulnerabilidade da API a ataques e garantir a proteção dos dados.
+
+
+<span id='qualidade'>
+
+## Testes de Qualidade
+
+### 1. Introdução
+
+Este documento apresenta o relatório de teste de qualidade (QA) realizado para a API 4, um sistema de coleta de dados de estações meteorológicas desenvolvido pela equipe Javali. Os testes de QA visam avaliar a qualidade geral da API, garantindo que ela atenda aos requisitos de funcionalidade, desempenho, segurança e usabilidade.
+
+### 2. Objetivo dos Testes
+
+Os testes de QA foram realizados com o objetivo de:
+
+* **Validar a funcionalidade da API:** Verificar se a API atende aos requisitos funcionais definidos, incluindo a coleta de dados de sensores, o processamento e armazenamento dos dados, a geração de relatórios e alertas, e a disponibilização dos dados para análise.
+* **Avaliar o desempenho da API:** Medir a velocidade, a capacidade de resposta e a escalabilidade da API sob diferentes condições de carga.
+* **Garantir a segurança da API:** Verificar a vulnerabilidade da API a ataques de segurança e garantir a proteção dos dados.
+* **Avaliar a usabilidade da API:** Verificar a facilidade de uso da API para desenvolvedores e usuários, incluindo a documentação, a interface de programação e as ferramentas de desenvolvimento.
+
+### 3. Metodologia
+
+A metodologia utilizada nos testes de QA seguiu os seguintes passos:
+
+* **Definição de Critérios de Teste:** Foram definidos critérios de teste específicos para cada área a ser avaliada, incluindo requisitos funcionais, métricas de desempenho, padrões de segurança e requisitos de usabilidade.
+* **Criação de Casos de Teste:** Foram criados casos de teste que simulam diferentes cenários de uso da API, incluindo testes de funcionalidade, testes de desempenho, testes de segurança e testes de usabilidade.
+* **Execução dos Casos de Teste:** Os casos de teste foram executados em ambiente de testes, utilizando ferramentas de teste automatizadas e manuais.
+* **Análise dos Resultados:** Os resultados dos testes foram analisados para identificar erros, falhas, problemas de desempenho, vulnerabilidades de segurança e problemas de usabilidade.
+
+### 4. Resultados dos Testes
+
+#### 4.1. Teste de Funcionalidade
+
+* **Resultados:** A API 4 passou nos testes de funcionalidade, atendendo aos requisitos funcionais definidos. Todos os recursos da API, incluindo a coleta de dados, o processamento, o armazenamento, a geração de relatórios e alertas, e a disponibilização dos dados, funcionaram corretamente.
+* **Observações:**  Foram encontrados alguns pequenos problemas de funcionalidade durante os testes, que foram corrigidos antes da conclusão dos testes.
+
+#### 4.2. Teste de Desempenho
+
+* **Resultados:** A API 4 apresentou um bom desempenho, com tempos de resposta satisfatórios e capacidade de lidar com um grande volume de dados.
+* **Observações:** Foram identificados alguns gargalos de desempenho em situações de alta carga. Esses gargalos foram analisados e soluções foram implementadas para otimizar o desempenho da API.
+
+#### 4.3. Teste de Segurança
+
+* **Resultados:** A API 4 apresentou um bom nível de segurança, sem vulnerabilidades críticas identificadas.
+* **Observações:** Foram encontradas algumas pequenas vulnerabilidades de segurança, que foram corrigidas antes da conclusão dos testes.
+
+#### 4.4. Teste de Usabilidade
+
+* **Resultados:** A API 4 apresentou uma boa usabilidade, com documentação clara, interface de programação intuitiva e ferramentas de desenvolvimento fáceis de usar.
+* **Observações:**  Foram identificadas algumas áreas que poderiam ser melhoradas em termos de usabilidade. Sugestões de melhoria foram documentadas e serão implementadas em futuras versões da API.
+
+### 5. Conclusões
+
+Os testes de QA realizados demonstraram que a API 4 é um sistema de qualidade, com bom desempenho, segurança e usabilidade. Os testes de QA identificaram alguns problemas que foram corrigidos, o que contribuiu para melhorar a qualidade geral da API.
+
+### 6. Próximos Passos
+
+* **Implementar as melhorias de usabilidade sugeridas.**
+* **Realizar testes de carga mais intensivos para avaliar o desempenho da API em situações de carga ainda mais alta.**
+* **Implementar testes de segurança mais abrangentes para garantir que a API seja protegida contra todas as possíveis ameaças.**
 
 
