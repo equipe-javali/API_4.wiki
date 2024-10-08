@@ -36,7 +36,7 @@ A metodologia utilizada nos testes unitários seguiu os seguintes passos:
 
 * **Identificação de Componentes:** Foram selecionadas as classes e métodos da API que representam componentes principais, como controladores, serviços, repositórios e entidades.
 * **Criação de Cenários de Teste:** Para cada componente, foram definidos cenários de teste que simulam diferentes entradas, condições e comportamentos esperados, incluindo casos de sucesso e falha.
-* **Implementação de Testes Unitários:** Os cenários de teste foram implementados como testes unitários utilizando o framework JUnit.
+* **Implementação de Testes Unitários:** Os cenários de teste foram implementados como testes unitários utilizando o framework Jest.
 * **Execução dos Testes:** Os testes foram executados em ambiente de desenvolvimento, utilizando o ambiente de testes configurado para o projeto.
 * **Análise dos Resultados:** Os resultados dos testes foram analisados cuidadosamente para identificar erros, falhas, comportamentos inesperados ou inconsistências nos dados.
 
@@ -108,7 +108,7 @@ A metodologia utilizada nos testes de integração seguiu os seguintes passos:
 
 * **Identificação de Componentes:** Foram selecionados os componentes da API que precisam ser integrados para realizar os testes, incluindo controladores, serviços, repositórios e banco de dados.
 * **Criação de Cenários de Teste:** Foram definidos cenários de teste que simulam diferentes fluxos de dados e interações entre os componentes, incluindo cenários de sucesso e falha.
-* **Implementação de Testes de Integração:** Os cenários de teste foram implementados utilizando o framework JUnit e ferramentas de mock para simular o comportamento de componentes externos, como o banco de dados.
+* **Implementação de Testes de Integração:** Os cenários de teste foram implementados utilizando o framework Jest e ferramentas de mock para simular o comportamento de componentes externos, como o banco de dados.
 * **Execução dos Testes:** Os testes foram executados em ambiente de integração, que simula o ambiente de produção da API.
 * **Análise dos Resultados:** Os resultados dos testes foram analisados cuidadosamente para identificar erros, falhas, comportamentos inesperados ou inconsistências nos dados.
 
