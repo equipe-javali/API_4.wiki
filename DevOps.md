@@ -13,7 +13,7 @@ Este documento apresenta os resultados dos testes realizados para a API 4, um si
 <p align='center'>
     <a href="#unitario">Testes Unitários</a> |
     <a href="#integracao">Testes de Integração</a> |
-    <a href="#qualidade">Testes de Qualidade</a> |
+    <a href="#qualidade">Garantia de Qualidade</a> |
 
      
 </p>
@@ -159,7 +159,7 @@ Os testes de integração realizados foram essenciais para validar a interação
 
 <span id='qualidade'>
 
-## Testes de Qualidade
+## Garantia de Qualidade
 
 ### 1. Introdução
 
