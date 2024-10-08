@@ -4,7 +4,7 @@
 
 </h1>
 
-## :mag_right: Índice
+## Índice
 <p align='center'>
     <a href="#unitario">Testes Unitários</a> |
     <a href="#integracao">Testes de Integração</a> |
