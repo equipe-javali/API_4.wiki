@@ -14,7 +14,7 @@
 
 <span id='unitario'>
 
-## :pushpin: Testes Unitários
+## Testes Unitários
 
 ### 1. Introdução
 
@@ -81,7 +81,7 @@ Os testes unitários realizados foram essenciais para garantir a qualidade do c�
 
 <span id='integracao'>
 
-## :pushpin: Testes de Integração
+## Testes de Integração
 
 ### 1. Introdução
 
