@@ -20,70 +20,89 @@ Este documento apresenta os resultados dos testes realizados para a API 4, um si
 
 <span id='unitario'>
 
-## Testes Unitários
+## Testes Unitários 
 
 ### 1. Introdução
 
-Este documento apresenta o relatório de testes unitários realizados para a API 4, um sistema de coleta de dados de estações meteorológicas desenvolvido pela equipe Javali. O objetivo principal da API é receber, processar e armazenar dados de sensores de vento, pluviosidade, umidade, temperatura e pressão atmosférica, além de disponibilizá-los para análise e geração de relatórios e alertas.
+Este documento descreve a estratégia DevOps para testes unitários. O objetivo é garantir a qualidade do código, a automação dos testes e a integração contínua.
 
-### 2. Objetivo dos Testes
+### 2. Ferramentas e Tecnologias
 
-Os testes unitários foram realizados para garantir a qualidade do código da API 4, validando o funcionamento correto de cada componente individualmente. O objetivo principal é identificar e corrigir erros em etapas iniciais do desenvolvimento, garantindo a robustez e confiabilidade do sistema.
+* **Linguagens de Programação:** React (Front-end), Node.js (Back-end)
+* **Frameworks de Teste:** Jest
+* **Gerenciador de Pacotes:** npm
+* **Sistema de Controle de Versão:** Git
+* **Plataforma de CI/CD:** GitHub Actions (ou outra plataforma similar)
+* **Banco de Dados:** MySQL
 
-### 3. Metodologia
+### 3. Estratégia DevOps
 
-A metodologia utilizada nos testes unitários seguiu os seguintes passos:
+#### 3.1. Desenvolvimento Orientado a Testes (TDD)
 
-* **Identificação de Componentes:** Foram selecionadas as classes e métodos da API que representam componentes principais, como controladores, serviços, repositórios e entidades.
-* **Criação de Cenários de Teste:** Para cada componente, foram definidos cenários de teste que simulam diferentes entradas, condições e comportamentos esperados, incluindo casos de sucesso e falha.
-* **Implementação de Testes Unitários:** Os cenários de teste foram implementados como testes unitários utilizando o framework Jest.
-* **Execução dos Testes:** Os testes foram executados em ambiente de desenvolvimento, utilizando o ambiente de testes configurado para o projeto.
-* **Análise dos Resultados:** Os resultados dos testes foram analisados cuidadosamente para identificar erros, falhas, comportamentos inesperados ou inconsistências nos dados.
+A equipe Javali adota o desenvolvimento orientado a testes (TDD) para garantir que os testes unitários sejam escritos antes do código de produção.
 
-### 4. Descrição Detalhada dos Testes
+* **Escreva um teste que falha:** Defina o comportamento esperado de um componente antes de escrever o código.
+* **Implemente o código:** Crie o código necessário para que o teste passe.
+* **Refatore o código:** Organize e otimize o código, mantendo o teste funcionando.
 
-#### 4.1. Teste da Classe `SensorDataController`
+#### 3.2. Automação de Testes
 
-* **Objetivo:** Validar a funcionalidade do método `createSensorData`, que recebe dados de um sensor e os salva na base de dados.
-* **Cenários de Teste:**
-    * **Caso de Sucesso:** Dados válidos são recebidos e salvos na base de dados corretamente, com as informações de timestamp, estação, sensor e valor.
-    * **Caso de Falha: Dados Inválidos:** Dados com formato incorreto ou valores inválidos são recebidos e o método retorna um erro (HttpStatus 400 - Bad Request).
-    * **Caso de Falha: Dados Ausentes:** Um ou mais campos obrigatórios estão ausentes nos dados recebidos e o método retorna um erro (HttpStatus 400 - Bad Request).
-    * **Caso de Falha: Base de Dados Indisponível:** A conexão com a base de dados está indisponível e o método retorna um erro (HttpStatus 500 - Internal Server Error).
+Os testes unitários são automatizados para que sejam executados automaticamente a cada alteração no código.
 
-#### 4.2. Teste da Classe `WeatherStationService`
+* **Scripts de Teste:** Criar scripts npm para executar os testes unitários para o front-end e back-end.
+* **Integração com CI/CD:** Configurar a plataforma de CI/CD (GitHub Actions) para executar os testes unitários a cada commit no repositório.
 
-* **Objetivo:** Validar a funcionalidade do método `calculateAverageTemperature`, que calcula a temperatura média de uma estação meteorológica em um determinado período.
-* **Cenários de Teste:**
-    * **Caso de Sucesso:** Dados de temperatura válidos são recebidos, e a temperatura média é calculada corretamente, considerando o período definido.
-    * **Caso de Falha: Período Inválido:** O período de cálculo da temperatura média é inválido (data inicial maior que a data final) e o método retorna um erro (HttpStatus 400 - Bad Request).
-    * **Caso de Falha: Falta de Dados:** A estação meteorológica não possui dados de temperatura no período especificado e o método retorna um erro (HttpStatus 404 - Not Found).
+#### 3.3. Cobertura de Código
 
-#### 4.3. Teste da Classe `AlertService`
+Utilizar ferramentas de cobertura de código para monitorar a porcentagem do código-fonte coberto por testes unitários.
 
-* **Objetivo:** Validar a funcionalidade do método `sendAlert`, que envia um alerta para um usuário quando um determinado parâmetro meteorológico atinge um valor crítico pré-definido.
-* **Cenários de Teste:**
-    * **Caso de Sucesso:** O método envia um alerta por email com sucesso para o usuário cadastrado, quando o parâmetro atinge o valor crítico, incluindo informações sobre a estação, o parâmetro e o valor crítico.
-    * **Caso de Falha: Usuário Inexistente:** O usuário para quem o alerta deve ser enviado não está cadastrado no sistema, e o método retorna um erro (HttpStatus 404 - Not Found).
-    * **Caso de Falha: Serviço de Email Indisponível:** O serviço de envio de emails está indisponível e o método retorna um erro (HttpStatus 500 - Internal Server Error).
+* **Cobertura de Código no Jest:** Utilizar a ferramenta de cobertura de código integrada ao Jest para identificar áreas do código que não estão sendo testadas.
+* **Relatórios de Cobertura de Código:** Gerar relatórios de cobertura de código para a equipe analisar e identificar áreas a serem aprimoradas.
 
-### 5. Resultados dos Testes
+#### 3.4. Feedback Contínuo
 
-Os testes unitários foram executados com sucesso, atingindo uma cobertura de código de **[INSERIR PORCENTAGEM DE COBERTURA DE CÓDIGO]**. Durante a execução dos testes, foram identificados **[INSERIR NÚMERO DE ERROS] erros** e **[INSERIR NÚMERO DE FALHAS] falhas**. Todos os erros e falhas foram corrigidos e os testes reexecutados, garantindo que os componentes da API funcionem corretamente.
+A equipe Javali usa as informações dos testes unitários para tomar decisões de desenvolvimento e garantir a qualidade do código.
 
-### 6. Discussão
+* **Integração Contínua:** Implementar a integração contínua para identificar falhas precocemente e garantir a qualidade do código em cada commit.
+* **Entrega Contínua:** A partir de testes unitários bem-sucedidos, a equipe pode prosseguir com a entrega contínua, garantindo que os releases do software sejam sempre estáveis e funcionais.
 
-Os testes unitários realizados demonstraram a robustez e a confiabilidade do código da API 4. A cobertura de código alcançada é considerada satisfatória, porém, novas implementações de testes unitários serão adicionadas para aumentar a cobertura de código e garantir que os novos recursos desenvolvidos também sejam testados de forma eficiente.
+### 4. Implementação
 
-### 7. Conclusões
+#### 4.1. Ambiente de Teste
 
-Os testes unitários realizados foram essenciais para garantir a qualidade do código da API 4. A implementação dos testes permitiu a identificação e correção de erros em etapas iniciais do desenvolvimento, minimizando a probabilidade de falhas em produção. Os resultados obtidos demonstram a qualidade do código da API e a eficiência do processo de desenvolvimento da equipe Javali.
+* **Configuração do Ambiente de Teste:** Criar um ambiente de teste separado para execução dos testes unitários, com configuração semelhante ao ambiente de produção.
+* **Dados de Teste:** Criar dados de teste específicos para os testes unitários, garantindo que os testes sejam isolados e não impactem o ambiente de produção.
 
-### 8. Próximos Passos
+#### 4.2. Implementação de Testes
 
-* **Aumentar a cobertura de código dos testes unitários:** Os testes unitários existentes serão revisados e ampliados para cobrir o máximo de código possível.
-* **Implementar testes de integração:** Testes de integração serão realizados para validar o funcionamento conjunto dos diferentes componentes da API.
-* **Implementar testes de ponta a ponta:** Testes de ponta a ponta serão realizados para simular cenários reais de uso da API, validando o comportamento do sistema completo.
+* **Testes de Componente:** Criar testes para cada componente React, validando a renderização, interação com o usuário e estado.
+* **Testes de Unidade:** Criar testes para cada função ou módulo do back-end, validando a lógica interna, a comunicação com o banco de dados e as operações de API.
+* **Testes de Integração:** Criar testes para validar a comunicação entre os componentes do front-end, back-end e banco de dados.
+
+#### 4.3. Configuração da Plataforma de CI/CD
+
+* **Criar um workflow de CI/CD:** Definir as etapas do workflow de CI/CD na plataforma GitHub Actions, incluindo:
+    * Checkout do código-fonte do repositório.
+    * Instalação de dependências.
+    * Execução de testes unitários.
+    * Geração de relatórios de cobertura de código.
+    * Publicação de artefatos de build.
+
+### 5. Melhorias Contínuas
+
+* **Aumentar a cobertura de código:** Implementar testes para cobrir o máximo de código possível.
+* **Automatizar testes de integração:** Adicionar testes de integração para validar a comunicação entre diferentes componentes da API.
+* **Implementar testes de ponta a ponta:** Simular cenários reais de uso da API para garantir a funcionalidade completa.
+* **Monitorar a qualidade dos testes:** A equipe deve monitorar a qualidade dos testes unitários, incluindo a cobertura de código, a taxa de falhas e o tempo de execução dos testes.
+
+### 6. Conclusões
+
+Esta documentação DevOps para testes unitários da API 4 fornece uma base sólida para garantir a qualidade do código e a entrega contínua de software. A equipe Javali deve continuar a aprimorar a estratégia DevOps e implementar práticas de teste eficazes para garantir o sucesso do projeto.
+
+**Observação:**
+
+Este documento é um modelo e deve ser adaptado de acordo com os requisitos específicos da API 4. As ferramentas e tecnologias usadas podem variar, e a implementação precisa ser personalizada para o projeto. É fundamental manter a documentação atualizada à medida que o projeto evolui.
+
 
 <span id='integracao'>
 
