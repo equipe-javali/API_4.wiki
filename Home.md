@@ -4,8 +4,8 @@ Uma branch deve ser criada a partir na `main` sempre que uma tarefa for iniciada
 O nome da branch segue o padrão: `Task - <número da task>`
 
 Por exemplo:
-* `Task - 1`
-* `Task - 42`
+* `Task-1`
+* `Task-42`
 
 ## Padrão de Commit
 
