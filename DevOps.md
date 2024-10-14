@@ -13,13 +13,13 @@ Este documento descreve os testes planejados para a API_4, um sistema criado pel
 
 ## Testes Unitários
 
-### 1. Introdução
+**1. Introdução**
 
-Aqui detalhamos a estratégia DevOps usada para os testes unitários da API. Nosso foco é garantir a qualidade do código, automatizar os testes e integrá-los ao processo de entrega contínua.
+Este documento detalha a estratégia de testes unitários utilizada na API_4, com foco em identificar e corrigir erros existentes para garantir a qualidade do código e a estabilidade da aplicação. A equipe Javali se dedica a aprimorar continuamente essa estratégia e as práticas de teste para garantir o sucesso contínuo do projeto.
 
-### 2. Ferramentas e Tecnologias
+**2. Ferramentas e Tecnologias**
 
-As ferramentas e tecnologias que utilizamos são:
+Utilizamos as seguintes ferramentas e tecnologias:
 
 * **Linguagens de Programação:** React (Front-end), Node.js (Back-end)
 * **Frameworks de Teste:** Jest
@@ -28,51 +28,50 @@ As ferramentas e tecnologias que utilizamos são:
 * **Plataforma de CI/CD:** GitHub Actions (ou outra plataforma semelhante)
 * **Banco de Dados:** PostgreSQL
 
-### 3. Estratégia DevOps
+**3. Estratégia de Testes Corretivos**
 
-#### 3.1. Desenvolvimento Orientado a Testes (TDD)
+**3.1. Identificação de Erros**
 
-Adotamos a metodologia TDD (Test-Driven Development) para assegurar que os testes unitários sejam criados antes do código de produção, aumentando a confiabilidade do sistema.
+Nosso objetivo principal é identificar erros existentes no código para garantir a qualidade da aplicação. Para isso, seguimos estes passos:
 
-* **Escrever um teste que falha inicialmente:** Definir o comportamento esperado de cada componente antes de escrever o código.
-* **Implementar o código:** Escrever o código até que o teste passe.
-* **Refatorar o código:** Melhorar o código mantendo a funcionalidade verificada pelos testes.
+* **Análise de Logs:** Monitoramos os logs do sistema para identificar erros ou comportamentos inesperados.
+* **Monitoramento de Erros:** Implementamos mecanismos para capturar e registrar erros que ocorrem durante a execução da aplicação.
+* **Feedback da Equipe:** Incentivamos a equipe de desenvolvimento a relatar quaisquer problemas ou erros que encontrem durante o desenvolvimento.
 
-#### 3.2. Automação de Testes
+**3.2. Testes Unitários**
 
-Os testes unitários são automatizados e executados continuamente a cada nova alteração no código.
+Utilizamos testes unitários para verificar o comportamento individual de cada componente da aplicação:
 
-* **Scripts de Teste:** Criar scripts npm para rodar testes tanto no front-end quanto no back-end.
-* **Integração com CI/CD:** Configurar a integração contínua (CI/CD) no GitHub Actions para executar automaticamente os testes a cada commit.
+* **Criação de Testes:** Desenvolvemos testes unitários para cada função ou componente importante da API, visando verificar se o código está funcionando como esperado.
+* **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros.
+* **Análise dos Resultados:**  Analisamos os resultados dos testes para identificar erros e realizar as correções necessárias.
 
-#### 3.3. Cobertura de Código
+**3.3. Automatização de Testes**
 
-Utilizamos ferramentas de cobertura de código para monitorar a extensão do código que está sendo testado.
+Para garantir que os testes unitários sejam executados de forma eficiente e consistente, automatizamos o processo:
 
-* **Cobertura de Código com Jest:** Usamos a funcionalidade de cobertura do Jest para identificar partes do código que não foram testadas.
-* **Relatórios de Cobertura:** Geramos relatórios para permitir à equipe visualizar áreas que precisam de mais atenção.
+* **Scripts de Teste:** Criamos scripts npm para automatizar a execução dos testes unitários.
+* **Integração com CI/CD:**  Configuramos o GitHub Actions para executar automaticamente os testes a cada commit, garantindo que todas as alterações sejam verificadas.
 
-#### 3.4. Feedback Contínuo
+**4. Implementação**
 
-Os resultados dos testes unitários são usados para melhorar continuamente o código e tomar decisões durante o desenvolvimento.
+**4.1. Ambiente de Teste**
 
-* **Integração Contínua:** Identificamos problemas logo no início, garantindo que a qualidade do código seja mantida a cada commit.
-* **Entrega Contínua:** Com base em testes bem-sucedidos, podemos avançar com a entrega contínua, garantindo que cada release seja estável e funcional.
-
-### 4. Implementação
-
-#### 4.1. Ambiente de Teste
+Para garantir testes confiáveis e independentes, criamos um ambiente de teste separado:
 
 * **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado, com uma configuração próxima à do ambiente de produção.
 * **Dados de Teste:** Desenvolvemos dados específicos para testes unitários, de modo que os testes não interfiram na produção.
 
-#### 4.2. Implementação dos Testes
+**4.2. Implementação dos Testes**
+
+Criamos diversos testes para garantir a qualidade do código:
 
 * **Testes de Componente:** Testamos cada componente React, verificando a renderização, interações com o usuário e estados.
 * **Testes de Unidade:** Validamos funções e módulos do back-end, como a lógica interna, comunicação com o banco de dados e operações de API.
-* **Testes de Integração:** Testamos a interação entre o front-end, o back-end e o banco de dados.
 
-#### 4.3. Configuração da Plataforma de CI/CD
+**4.3. Configuração da Plataforma de CI/CD**
+
+Configuramos um workflow no GitHub Actions para automatizar os testes:
 
 * **Workflow de CI/CD:** Definimos o fluxo de trabalho na plataforma CI/CD, com etapas que incluem:
     * Baixar o código do repositório.
@@ -81,16 +80,18 @@ Os resultados dos testes unitários são usados para melhorar continuamente o c�
     * Gerar relatórios de cobertura de código.
     * Publicar artefatos de build.
 
-### 5. Melhorias Contínuas
+**5. Melhorias Contínuas**
 
-* **Aumentar a Cobertura de Código:** Nosso objetivo é cobrir a maior parte do código possível com testes.
-* **Automatizar Testes de Integração:** Vamos adicionar mais testes de integração para verificar a comunicação entre os componentes da API.
-* **Implementar Testes de Ponta a Ponta:** Simularemos cenários reais para garantir o funcionamento completo da API.
-* **Monitorar a Qualidade dos Testes:** Avaliaremos continuamente a cobertura de código, a taxa de falhas e o tempo de execução dos testes.
+Para garantir a qualidade e a eficiência da estratégia de testes, buscamos aprimoramentos contínuos:
 
-### 6. Conclusão
+* **Aumentar a Cobertura de Código:**  Nosso objetivo é cobrir a maior parte do código possível com testes.
+* **Criar Testes de Integração:** Vamos adicionar testes de integração para verificar a comunicação entre os componentes da API.
+* **Monitorar a Qualidade dos Testes:**  Avaliaremos continuamente a cobertura de código, a taxa de falhas e o tempo de execução dos testes.
 
-Esta documentação apresenta a estratégia DevOps para os testes unitários da API_4, com foco em garantir a qualidade do código e uma entrega contínua eficiente. A equipe Javali seguirá aprimorando essa estratégia e as práticas de teste para garantir o sucesso contínuo do projeto.
+
+**6. Conclusão**
+
+Esta documentação detalha a estratégia de testes unitários da API_4, com foco em garantir a qualidade do código e a estabilidade da aplicação.  A equipe Javali se dedica a aprimorar continuamente essa estratégia e as práticas de teste para garantir o sucesso contínuo do projeto.
 
 <span id='integracao'>
 
