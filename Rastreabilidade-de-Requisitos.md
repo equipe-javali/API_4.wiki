@@ -1,0 +1,1 @@
+[Escopo da documentação de requisitos]
