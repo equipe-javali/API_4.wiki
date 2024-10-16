@@ -22,3 +22,11 @@
   * [Testes de Integração](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#testes-de-integra%C3%A7%C3%A3o)
   * [Garantia de Qualidade](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#garantia-de-qualidade)
 </details>
+
+<details>
+  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes">DevOps - Rastreabilidade de Requisitos</a> </summary>
+
+  * [Testes Unitários](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#testes-unit%C3%A1rios)
+  * [Testes de Integração](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#testes-de-integra%C3%A7%C3%A3o)
+  * [Garantia de Qualidade](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#garantia-de-qualidade)
+</details>
