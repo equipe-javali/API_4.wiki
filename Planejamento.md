@@ -58,12 +58,21 @@ Para visualizar um relatório mais específico para cada Sprint com seus objetiv
 # DevOps <span id="devops">
 DevOps é uma prática que integra o desenvolvimento de software (Dev) e as operações de TI (Ops) para melhorar a colaboração e a eficiência no ciclo de vida do software. O foco é promover uma cultura de comunicação contínua, automação de processos e integração constante, permitindo entregas mais rápidas e de maior qualidade. Ao alinhar equipes de desenvolvimento e operações, o DevOps busca aumentar a agilidade, reduzir erros e acelerar a inovação, garantindo que os produtos atendam às necessidades dos usuários de forma eficaz.
 
-Para este projeto, abordamos apenas algumas vertentes desta cultura, para maiores detalhes visite os relatórios estruturados:
+Para este projeto, abordamos apenas algumas vertentes desta cultura. Como os seguintes tópicos:
+* **Requisitos**: Para um melhor rastreamento dos requisitos apontados pelo cliente, com o processo de DevOps de requisitos é possível rastrear desde o código até o ponto e a dor apontada anteriormente pelo cliente
+* **Documentação**: Abordando os conceitos de Gestão de conhecimento, as documentações necessárias para o desenvolvimento do sistema são classificadas e agrupadas para uma facilidade de acesso do time de desenvolvimento, tornando o desenvolvimento mais ágil e preciso
+* **CI (Continuous Integration)**: 
+* **Deploy automático**: 
+* **Qualidade**: 
+* **Testes**: 
+
+Para maiores detalhes de cada tópico visite os relatórios estruturados:
 | Vertente | Relatório |
 |:--------:|:---------:|
 | Requisitos         | [Clique aqui](https://github.com/equipe-javali/API_4/wiki) |
 | Documentação       | [Clique aqui](https://github.com/equipe-javali/API_4/wiki) |
 | CI                 | [Clique aqui](https://github.com/equipe-javali/API_4/wiki) |
 | Deploy Automático  | [Clique aqui](https://github.com/equipe-javali/API_4/wiki) |
-| Testes e Qualidade | [Clique aqui](https://github.com/equipe-javali/API_4/wiki) |
+| Qualidade | [Clique aqui](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes) |
+| Testes | [Clique aqui](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes) |
 
