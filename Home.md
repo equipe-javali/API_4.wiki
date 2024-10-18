@@ -1,3 +1,14 @@
+Olá! Seja bem-vindo(a) à nossa página de documentação do projeto. Aqui você encontrará informações detalhadas sobre o projeto e seu desenvolvimento.
+
+## Sobre o projeto
+
+Nosso projeto é um sistema de coleta de dados de estações meteorológicas, criado com o objetivo de fornecer uma ferramenta capaz de prevenir desastres naturais por meio da geração de alertas. O sistema coleta dados dos sensores, processa essas informações e as apresenta em um portal que disponibiliza relatórios, dashboards e explicações dos conceitos matemáticos aplicados nos cálculos. Além disso, destaca a importância do monitoramento ambiental como uma ferramenta essencial para a prevenção de desastres.
+
+## O que você vai encontrar aqui
+
+- **Padrão de Branch**: Descrição de como as tarefas são incorporadas e desenvolvidas ao projeto.
+- **Documentação DevOps**: Metodologia que integra desenvolvimento (Dev) e operações (Ops) visando melhorar a colaboração e eficiência. Objetivando a entrega contínua de software com qualidade e velocidade.
+
 ## Padrão de Branch
 
 Uma branch deve ser criada a partir na `main` sempre que uma tarefa for iniciada.
