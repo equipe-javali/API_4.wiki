@@ -1,6 +1,4 @@
-# Projeto Sistema de Coleta de Dados de Estações Meteorológicas
-
-## Sumário
+## Índice
 
 1. [Introdução](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
 2. [Visão Geral do Projeto](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
