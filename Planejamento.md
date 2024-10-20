@@ -15,6 +15,30 @@ Para o desenvolvimento do projeto, **Sistema de Coleta de Dados de Estações Me
 # Scrum <span id="scrum">
 SCRUM é uma metodologia ágil de gerenciamento de projetos que enfatiza a colaboração, a flexibilidade e a entrega incremental de produtos. Baseia-se em ciclos de trabalho chamados "sprints", que sua duração pode variar de acordo com a necessidade de cada projeto. O objetivo do SCRUM é promover uma comunicação eficaz e facilitar a adaptação às mudanças, resultando em um produto final que atenda melhor às necessidades dos usuários.
 
+## DoR
+* Especificações técnicas dos sensores (direção e velocidade do vento, índice pluviométrico, umidade, temperatura e pressão) estão claras e disponíveis.
+* Acesso aos sensores físicos e ambiente de testes configurado.
+* Requisitos funcionais e não funcionais (relatórios, dashboards, alertas) documentados e aprovados pelos stakeholders.
+* Metodologia de cálculo dos parâmetros (ex. velocidade média do vento, índice pluviométrico acumulado) definida.
+* Diretrizes de UX e layout para o portal finalizados.
+* Critérios de aceitação para os relatórios e dashboards estabelecidos.
+* Plano de testes disponível para validação de dados e funcionalidades.
+* Ferramentas de monitoramento ambiental e alertas definidas com base em padrões de prevenção de desastres.
+* Definição das integrações com APIs de alertas e segurança de dados concluída.
+
+
+## DoD
+* Recepção de dados de todos os sensores implementada e funcional.
+* Tratamento de dados (cálculos, conversões) funcionando de forma correta e eficiente.
+* Dashboards implementados com visualização clara e intuitiva dos parâmetros meteorológicos.
+* Relatórios gerados automaticamente com dados meteorológicos precisos e exportáveis.
+* Demonstração dos cálculos matemáticos (ex.: médias, desvios, índices acumulados) clara e interativa no portal.
+* Alertas configurados e disparados com base em parâmetros de risco previamente definidos.
+* Portal acessível via web, com usabilidade testada e aprovada por usuários finais.
+* Testes de desempenho concluídos, garantindo que o sistema funcione de forma estável sob diferentes condições de carga de dados.
+* Documentação completa do sistema, incluindo integração com APIs e explicações dos conceitos matemáticos.
+* Sistema testado em condições reais com dados de sensores funcionando de forma contínua, e todos os bugs críticos corrigidos.
+
 ## Backlog
 Backlog é uma lista priorizada de tarefas, requisitos e funcionalidades que precisam ser desenvolvidos para o projeto. Existem dois principais tipos de backlog:
 * **Product Backlog**: Contém todos os itens necessários para o produto, incluindo novas funcionalidades, correções de bugs e melhorias. É gerenciado pelo Product Owner, que prioriza os itens com base no valor para o negócio e nas necessidades dos stakeholders.
