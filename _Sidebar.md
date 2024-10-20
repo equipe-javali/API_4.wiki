@@ -30,7 +30,7 @@
 </details>
 
 <details>
-  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes">DevOps - Rastreabilidade de Requisitos</a> </summary>
+  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos">DevOps - Rastreabilidade de Requisitos</a> </summary>
 
   * [Requisitos](https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos)
 </details>
