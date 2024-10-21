@@ -35,6 +35,8 @@ Os processos de garantia de qualidade incluem atividades técnicas, como testes 
   * **SonarQube**: Para análise de código estático.
   * **New Relic**: Para monitoramento de performance. -->
 
+</details>
+
 # Plano de Garantia de Qualidade do Software
 
 Segue abaixo a descrição detalhada da implementação da Garantia da Qualidade de Software.
@@ -49,5 +51,5 @@ Segue abaixo a descrição detalhada da implementação da Garantia da Qualidade
 - **Histórico de Mudanças:** Mantém um registro claro e organizado das mudanças feitas no código, o que é vital para auditorias e para entender a evolução do software.
 - **Facilidade de Reversão:** Torna mais simples reverter mudanças problemáticas, minimizando o impacto de erros no código principal.
 
-Para saber mais detalhadamente sobre Estratégia de Branches (Rastreabilidade), acesse: 
+Para saber mais detalhadamente sobre Estratégia de Branches (Rastreabilidade), acesse: [Rastreabilidade de Requisitos](https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos)
 
