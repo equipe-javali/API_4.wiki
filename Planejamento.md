@@ -58,16 +58,17 @@ Referenciando os épicos abordados anteriormente foi estruturado um Product Back
 
 Dentro de cada **história de usuário** é definido uma DoD (Definition of Done). Como mostrado em cada **Sprint Backlog** especulada:
 1. Sprint
-![sprint1](https://github.com/user-attachments/assets/f6eaf5dc-86db-4ffd-8c36-b3bfebc044ea)
+![sprint1](https://github.com/user-attachments/assets/4d6b9a50-b718-4436-947d-5a7620d87674)
 
 2. Sprint
-![sprint2](https://github.com/user-attachments/assets/9456d0eb-8404-4704-8888-04e24ddce26f)
+![sprint2](https://github.com/user-attachments/assets/6ff38e1f-5666-42e4-9cf2-bade87f7a4e6)
 
 3. Sprint
-![sprint 3](https://github.com/user-attachments/assets/764a2f49-973e-4f03-b1af-2e0e42d154ae)
+![sprint 3](https://github.com/user-attachments/assets/2e48b548-a453-4895-a39d-6dcaba82521e)
 
 4. Sprint
-![sprint 4](https://github.com/user-attachments/assets/4ee96456-671a-47f5-aa30-f45d5a706045)
+![sprint 4](https://github.com/user-attachments/assets/9051ca6f-f2c4-42d8-a2ec-acb7a67c5e6a)
+
 
 
 Para visualizar um relatório mais específico para cada Sprint com seus objetivo, DoD (Definition of Done) e DoR (Definition of Done) e MVP (Minimum Viable Product), segue tabela:
