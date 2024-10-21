@@ -32,3 +32,8 @@
 <details>
   <summary> <a href="https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos">DevOps - Rastreabilidade de Requisitos</a> </summary>
 </details>
+
+
+<details>
+  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)">DevOps - Quality Assurance (QA)</a> </summary>
+</details>
