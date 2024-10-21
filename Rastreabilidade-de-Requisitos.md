@@ -6,8 +6,6 @@
     - [Requisitos Funcionais](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
     - [Requisitos Não Funcionais](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
 4. [Backlog de User Stories](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
-    - [User Story 1](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
-    - [User Story 2](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
 5. [Critérios de Aceitação](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
 6. [Definição de Pronto (DoD)](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
 7. [Definição de Feito (DoR)](https://www.notion.so/Requsitos-1259bee9ed1f80e09ae8eb3d9be2e937?pvs=21)
