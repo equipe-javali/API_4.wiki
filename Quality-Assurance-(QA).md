@@ -82,6 +82,8 @@ Para saber mais detalhadamente sobre Estratégia de Branches (Rastreabilidade), 
 - **Documentação de Código**: Servem como uma forma de documentação viva, mostrando como as partes do código devem funcionar.
 - **Refatoração Segura**: Permitem refatorar o código com confiança, sabendo que os testes irão capturar regressões.
 
+Para saber mais detalhadamente sobre Teste Unitários (Testes), acesse: [Testes Unitários](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#unitario)
+
 ### **5. Testes de Integração**
 **Importância:** Os testes de integração verificam a interação entre diferentes módulos ou componentes do software, garantindo que funcionem corretamente juntos.
 
