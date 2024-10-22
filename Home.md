@@ -24,10 +24,11 @@ Existem dois padrões para os commits, um referente ao desenvolvimento direto da
 
 ### Commit de Task
 
-Neste caso podemos abordar duas situações: **Commits de desevolvimento** e **Commits para mudança de status da task**. Commits relacionados ao desenvolvimento da task devem seguir o formato: `<descrição do commit> TG-<ID da Task>`. Para Commits de mudança de status da task devem seguir o formato: `TG-<ID da Task> #<status-slug>`. Padrões estes já pré-estabelecidos pelo Taiga (software de gerenciamento de projetos).
+Neste caso podemos abordar duas situações: **Commits de desevolvimento** e **Commits para mudança de status da task**. Commits relacionados ao desenvolvimento da task devem seguir o formato: RF-<ID do requisito> `<descrição do commit> TG-<ID da Task>`. Para Commits de mudança de status da task devem seguir o formato: `TG-<ID da Task> #<status-slug>`. Padrões estes já pré-estabelecidos pelo Taiga (software de gerenciamento de projetos).
 
 Exemplos:
-* `Adição da rota de cadastro de estação TG-1`
+* `RF-1 Adição da rota de cadastro de estação TG-1` para requisito funcional
+* `RFN-1 Adição da rota de cadastro de estação TG-1` para requisito não funcional
 * `TG-1 #closed`
 
 ### Commit Geral
