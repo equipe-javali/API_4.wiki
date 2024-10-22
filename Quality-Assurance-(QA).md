@@ -93,6 +93,8 @@ Para saber mais detalhadamente sobre Teste Unitários (Testes), acesse: [Testes 
 - **Cobertura de Cenários Reais:** Simulam cenários de uso real, aumentando a confiança de que o software funcionará corretamente em produção.
 - **Redução de Riscos:** Diminuem o risco de falhas no ambiente de produção, melhorando a estabilidade do software.
 
+Para saber mais detalhadamente sobre Teste de Integração (Testes), acesse: [Testes de Integração](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#testes-de-integração)
+
 ### 6. Documentação
 Importância: A documentação é essencial para a comunicação clara e eficiente entre desenvolvedores, bem como para a manutenção e evolução do software.
 
