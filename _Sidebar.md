@@ -35,5 +35,16 @@
 
 
 <details>
-  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)">DevOps - Quality Assurance (QA)</a> </summary>
+  <summary> 
+    <a href="https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)">DevOps - Quality Assurance (QA)</a> 
+  </summary>
+
+- [Conceito](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#conceito)
+- [Plano de Garantia de Qualidade do Software](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#plano-de-garantia-de-qualidade-do-software)
+  * [Estratégia de Branches (Rastreabilidade)](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#plano-de-garantia-de-qualidade-do-software)
+  * [CI (Integração Contínua)](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#2-ci-integração-contínua)
+  * [Deploy](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#3-deploy)
+  * [Testes de Unidade](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#4-testes-de-unidade)
+  * [Testes de Integração](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#5-testes-de-integração)
+  * [Documentação](https://github.com/equipe-javali/API_4/wiki/Quality-Assurance-(QA)#6-documentação)
 </details>
