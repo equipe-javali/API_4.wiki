@@ -55,51 +55,51 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 
 ### **2. CI (Integração Contínua)**
 
-**Importância:** A Integração Contínua (CI) é uma prática onde o código é frequentemente integrado ao repositório principal, seguido por testes automáticos. Isso garante que o software esteja sempre em um estado funcional.
+**Importância:** A prática de Integração Contínua (CI) consiste em integrar o código ao repositório central com frequência, seguido de testes automáticos, garantindo que o software esteja sempre funcional.
 
 **Impacto na Qualidade:**
 
-- **Detecção Precoce de Erros:** Identifica problemas rapidamente, permitindo que desenvolvedores corrijam erros antes que se tornem mais difíceis de resolver.
-- **Feedback Rápido:** Fornece feedback imediato sobre a qualidade do código, ajudando a manter altos padrões de qualidade.
-- **Automação de Tarefas Repetitivas:** Automatiza tarefas como testes e builds, aumentando a eficiência e reduzindo a possibilidade de erros humanos.
+- **Detecção Precoce de Erros:** Identifica falhas rapidamente, permitindo que sejam corrigidas antes de se tornarem grandes obstáculos.
+- **Feedback Rápido:** Proporciona feedback imediato sobre a qualidade do código, assegurando altos padrões de qualidade.
+- **Automação de Tarefas Repetitivas:** Automatiza tarefas repetitivas, como testes e builds, aumentando a eficiência da equipe.
 
 ### **3. Deploy**
 
-**Importância:** O processo de deploy envolve a entrega do software em um ambiente de produção. Um deploy eficiente e seguro é essencial para garantir que as novas versões do software sejam disponibilizadas aos usuários sem problemas.
+**Importância:** O processo de deploy envolve a entrega do software em produção, sendo crucial para garantir que as novas versões sejam lançadas sem problemas.
 
 **Impacto na Qualidade:**
 
-- **Confiabilidade:** Um processo de deploy bem estruturado minimiza o risco de falhas durante a entrega, garantindo que o software funcione conforme esperado.
-- **Consistência:** Automatiza a entrega, garantindo que o software seja implantado de forma consistente em diferentes ambientes.
-- **Rápida Recuperação:** Facilita a reversão para versões anteriores em caso de problemas, minimizando o impacto para os usuários.
+- **Confiabilidade:** Um processo de deploy bem estruturado minimiza o risco de falhas, garantindo que o software funcione corretamente após o lançamento.
+- **Consistência:** Automatiza a implantação para garantir que o software seja distribuído uniformemente em todos os ambientes.
+- **Rápida Recuperação:** Permite reverter rapidamente para versões anteriores em caso de problemas, reduzindo o impacto para os usuários.
 
 ### **4. Testes de Unidade**
-**Importância**: Os testes de unidade verificam individualmente pequenas partes do código, como funções e métodos, garantindo que cada uma funcione corretamente de forma isolada.
+**Importância**: Os testes unitários verificam individualmente pequenas partes do código, como funções, garantindo que cada parte funcione corretamente de forma isolada.
 
 **Impacto na Qualidade**:
 
-- **Detecção de Bugs**: Identifica erros logo no início do ciclo de desenvolvimento, tornando mais fácil e barato corrigi-los.
-- **Documentação de Código**: Servem como uma forma de documentação viva, mostrando como as partes do código devem funcionar.
-- **Refatoração Segura**: Permitem refatorar o código com confiança, sabendo que os testes irão capturar regressões.
+- **Detecção de Bugs**: Ajuda a identificar e corrigir falhas logo no início do desenvolvimento.
+- **Documentação de Código**: Serve como documentação do comportamento esperado do código.
+- **Refatoração Segura**: Permite refatorar o código com segurança, sabendo que os testes detectarão quaisquer problemas.
 
-Para saber mais detalhadamente sobre Teste Unitários (Testes), acesse: [Testes Unitários](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#unitario)
+Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Testes Unitários)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#unitario).
 
 ### **5. Testes de Integração**
-**Importância:** Os testes de integração verificam a interação entre diferentes módulos ou componentes do software, garantindo que funcionem corretamente juntos.
+**Importância:** Os testes de integração verificam a interação entre diferentes módulos do sistema, garantindo que funcionem corretamente em conjunto.
 
 **Impacto na Qualidade:**
 
-- **Verificação de Interações:** Garantem que os módulos integrados funcionem como esperado, detectando problemas de comunicação e dependência entre eles.
-- **Cobertura de Cenários Reais:** Simulam cenários de uso real, aumentando a confiança de que o software funcionará corretamente em produção.
-- **Redução de Riscos:** Diminuem o risco de falhas no ambiente de produção, melhorando a estabilidade do software.
+- **Verificação de Interações:** Garante que os módulos integrados funcionem como esperado, detectando problemas de comunicação.
+- **Cobertura de Cenários Reais:** Aumenta a confiança de que o software funcionará adequadamente no ambiente de produção.
+- **Redução de Riscos:** Melhora a estabilidade do software, reduzindo o risco de falhas em produção.
 
-Para saber mais detalhadamente sobre Teste de Integração (Testes), acesse: [Testes de Integração](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#testes-de-integração)
+Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Testes de Integração)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#testes-de-integração)
 
 ### 6. Documentação
-Importância: A documentação é essencial para a comunicação clara e eficiente entre desenvolvedores, bem como para a manutenção e evolução do software.
+Importância:  A documentação é fundamental para garantir uma comunicação clara entre os desenvolvedores e para facilitar a manutenção futura do software.
 
 **Impacto na Qualidade:**
 
-- **Facilidade de Manutenção:** Facilita a manutenção e atualização do software, fornecendo um guia claro sobre como o sistema funciona.
-- **Onboarding de Novos Desenvolvedores:** Acelera o processo de integração de novos membros na equipe, reduzindo o tempo necessário para que se tornem produtivos.
-- **Redução de Erros:** Minimiza a quantidade de erros cometidos por falta de entendimento sobre o funcionamento do software.
+- **Facilidade de Manutenção:** Torna a manutenção do software mais eficiente ao fornecer um guia claro sobre como o sistema funciona.
+- **Onboarding de Novos Desenvolvedores:** Facilita a integração de novos membros na equipe, tornando-os produtivos mais rapidamente.
+- **Redução de Erros:** Evita erros causados pela falta de compreensão sobre o funcionamento do sistema.
