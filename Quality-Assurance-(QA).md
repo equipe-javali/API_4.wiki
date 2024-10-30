@@ -59,7 +59,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 
 **Impacto na Qualidade:**
 
-- **Detecção Precoce de Erros:** Identifica falhas rapidamente, permitindo que sejam corrigidas antes de se tornarem grandes obstáculos.
+- **Detecção Rápida de Erros:** Identifica falhas rapidamente, permitindo que sejam corrigidas antes de se tornarem grandes obstáculos.
 - **Feedback Rápido:** Proporciona feedback imediato sobre a qualidade do código, assegurando altos padrões de qualidade.
 - **Automação de Tarefas Repetitivas:** Automatiza tarefas repetitivas, como testes e builds, aumentando a eficiência da equipe.
 
