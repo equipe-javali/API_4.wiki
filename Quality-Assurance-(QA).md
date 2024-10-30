@@ -16,7 +16,7 @@ As atividades de QA incluem tanto práticas técnicas, como a automação de tes
 
 </details>
 
-<details>x
+<details>
 <summary>Importância do QA no DevOps</summary>
 
 - **Integração**: No contexto de DevOps, o QA está presente em todas as fases do ciclo de vida do software, desde o planejamento até a entrega e manutenção, promovendo a colaboração contínua entre desenvolvimento e operações.
