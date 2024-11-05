@@ -21,7 +21,7 @@
 </details>
 
 <details>
-  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/Planejamento">DevOps - Deploy Automático</a> </summary>
+  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Deploy-Autom%C3%A1tico">DevOps - Deploy Automático</a> </summary>
 
 </details>
 
