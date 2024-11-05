@@ -73,7 +73,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 - **Rápida Recuperação:** Permite reverter rapidamente para versões anteriores em caso de problemas, reduzindo o impacto para os usuários.
 
 ### **4. Testes de Unidade**
-**Importância**: Os testes unitários verificam individualmente pequenas partes do código, como funções, garantindo que cada parte funcione corretamente de forma isolada.
+**Importância**: Os testes unitários são realizados pelo desenvolvedor da tarefa antes da realização do pull request, verificando individualmente cada funcionalidade realizada ou influenciada na tarefa, amenizando a quantidade de erros da aplicação e garantindo que que a tarefa foi realizada corretamente de forma isolada.
 
 **Impacto na Qualidade**:
 
