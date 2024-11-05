@@ -25,7 +25,7 @@ As atividades de QA incluem tanto práticas técnicas, como a automação de tes
   * Melhoria contínua através de feedback constante.
 - **Principais Práticas**:
   * **Testes Automatizados**: Automatização de testes de integração.
-  * **CI (Continuous Integration)**:Integrações contínuas do código.
+  * **CI (Continuous Integration)**: Integrações contínuas do código.
 <!-- - **Ferramentas Comuns**:
   * **Jenkins**: Para CI/CD.
   * **Selenium**: Para automação de testes de interface.
