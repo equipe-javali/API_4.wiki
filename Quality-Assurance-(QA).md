@@ -1,8 +1,8 @@
-## Conceito
+## Introdução
 
-A Garantia de Qualidade (QA) envolve um conjunto de atividades e processos sistemáticos aplicados durante o ciclo de vida de um projeto de software. O objetivo principal é garantir que os produtos estejam em conformidade com os requisitos especificados e livres de defeitos. O QA abrange todas as fases de desenvolvimento, desde a concepção inicial até a entrega final e a manutenção contínua.
+A Garantia de Qualidade (QA) envolve Isolamento de Funcionalidades, Detecção Rápida de Erros, Confiabilidade, Refatoração Segura, Verificação de Interações, Facilidade de Manutenção entre outros processos e atividades aplicados durante o ciclo de vida da nossa aplicação. O objetivo principal é garantir que a nossa aplicação esteja em conformidade com os requisitos especificados pela TecSus. O QA abrange todas as fases de desenvolvimento, desde a concepção inicial até a entrega final e a manutenção contínua.
 
-As atividades de QA incluem tanto práticas técnicas, como a automação de testes e revisões de código, quanto tarefas de gerenciamento, como planejamento e monitoramento. Isso assegura que o software seja desenvolvido de acordo com os requisitos e expectativas dos stakeholders.
+As atividades de QA incluem tanto práticas técnicas, como a automação de testes e revisões de código, quanto tarefas de gerenciamento, como planejamento e monitoramento. Isso assegura que a aplicação seja desenvolvida de acordo com os requisitos e expectativas do cliente.
 
 <details>
 <summary>Objetivos do QA</summary>
