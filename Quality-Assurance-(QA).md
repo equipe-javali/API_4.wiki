@@ -64,7 +64,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 
 ### **3. Deploy**
 
-**Importância:** O processo de deploy envolve a entrega do software em produção, sendo crucial para garantir que as novas versões sejam lançadas sem problemas.
+**Importância:** O deploy ocorre após as etapas da integração contínua, efetuando a instalação e atualização de dependências, o processo de build e a publicação da aplicação atualizada para o ambiente de produção, evitando erros durante o processo.
 
 **Impacto na Qualidade:**
 
