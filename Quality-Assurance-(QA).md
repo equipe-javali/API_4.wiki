@@ -95,7 +95,7 @@ Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Te
 Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Testes de Integração)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#testes-de-integração)
 
 ### 6. Documentação
-Importância:  A documentação é fundamental para garantir uma comunicação clara entre os desenvolvedores e para facilitar a manutenção futura do software.
+Importância: A documentação teve como objetivo garantir a comunicação clara dos procedimentos e dos processos realizados na aplicação, afim de documentar o valor das entregas e facilitar o desenvolvimento e a manutenção dela.
 
 **Impacto na Qualidade:**
 
