@@ -24,8 +24,8 @@ As atividades de QA incluem tanto práticas técnicas, como a automação de tes
   * Ciclos de entrega mais rápidos.
   * Melhoria contínua através de feedback constante.
 - **Principais Práticas**:
-  * **Testes Automatizados**: Automatização de testes unitários e de integração.
-  * **CI/CD (Continuous Integration/Continuous Deployment)**:Integração e entrega contínuas de código.
+  * **Testes Automatizados**: Automatização de testes de integração.
+  * **CI (Continuous Integration)**:Integrações contínuas do código.
   * **Monitoramento e Feedback Contínuo**: Utilização de ferramentas para monitorar a performance e a qualidade do software em produção.
 <!-- - **Ferramentas Comuns**:
   * **Jenkins**: Para CI/CD.
