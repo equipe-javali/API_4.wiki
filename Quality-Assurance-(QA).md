@@ -49,7 +49,7 @@ A seguir está a descrição detalhada das práticas de Garantia de Qualidade im
 - **Histórico de Mudanças:** Fornece um registro claro de todas as modificações feitas no código, essencial para auditorias e acompanhamento da evolução do software. 
 - **Facilidade de Reversão:** Torna mais simples reverter mudanças problemáticas, minimizando o impacto de erros no código principal.
 
-Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos)
+> Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos).
 
 ### **2. CI (Integração Contínua)**
 
@@ -71,6 +71,9 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 - **Consistência:** Automatiza a implantação para garantir que o software seja distribuído uniformemente em todos os ambientes.
 - **Rápida Recuperação:** Permite reverter rapidamente para versões anteriores em caso de problemas, reduzindo o impacto para os usuários.
 
+> Para mais detalhes, consulte a página sobre [Deploy Automático](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Deploy-Automático).
+
+
 ### **4. Testes de Unidade**
 **Importância**: Os testes unitários são realizados pelo desenvolvedor da tarefa antes da realização do pull request, verificando individualmente cada funcionalidade realizada ou influenciada na tarefa, amenizando a quantidade de erros da aplicação e garantindo que a tarefa foi realizada corretamente de forma isolada.
 
@@ -80,7 +83,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 - **Documentação de Código**: Serve como documentação do comportamento esperado do código.
 - **Refatoração Segura**: Permite refatorar o código com segurança, sabendo que os testes detectarão quaisquer problemas.
 
-Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Testes Unitários)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#unitario).
+> Para mais detalhes, consulte a página sobre [Testes (Testes Unitários)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#unitario).
 
 ### **5. Testes de Integração**
 **Importância:** Os testes de integração são realizados de maneira automática no processo de integração contínua, realizado após o pull request, validando o funcionamento das diferentes partes da aplicação em conjunto, detectando erros e garantindo que a aplicação como um todo funcione corretamente.
@@ -91,7 +94,7 @@ Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Te
 - **Cobertura de Cenários Reais:** Aumenta a confiança de que o software funcionará adequadamente no ambiente de produção.
 - **Redução de Riscos:** Melhora a estabilidade do software, reduzindo o risco de falhas em produção.
 
-Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Testes de Integração)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#testes-de-integração)
+> Para mais detalhes, consulte a página sobre [Testes (Testes de Integração)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#testes-de-integração)
 
 ### 6. Documentação
 **Importância:** A documentação teve como objetivo garantir a comunicação clara dos procedimentos e dos processos realizados na aplicação, afim de documentar o valor das entregas e facilitar o desenvolvimento e a manutenção dela.
