@@ -42,7 +42,7 @@ A seguir está a descrição detalhada das práticas de Garantia de Qualidade im
 
 ### **1. Estratégia de Branches (Rastreabilidade)**
 
-**Importância:** Definir uma estratégia eficaz de branches no controle de versão é fundamental para garantir a rastreabilidade das mudanças e a organização do código. Isso permite que diferentes funcionalidades, correções de bugs e experimentos sejam desenvolvidos de forma independente, sem interferir no código principal.
+**Importância:** A estratégia de rastreabilidade garantiu a conexão entre requisitos, user stories, critérios de aceitação e o status de desenvolvimento do projeto, demonstrando a eficácia de branches no controle de versão e permitindo que diferentes funcionalidades, correções de bugs e experimentos fossem desenvolvidos de forma independente, sem interferir nas outras funcionalidades.
 
 **Impacto na Qualidade:**
 
