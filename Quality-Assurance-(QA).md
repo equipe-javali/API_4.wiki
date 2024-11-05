@@ -1,6 +1,6 @@
 ## Introdução
 
-A Garantia de Qualidade (QA) envolve isolamento de funcionalidades, detecção Rápida de erros, confiabilidade, refatoração Segura, verificação de interações, facilidade de manutenção entre outros processos e atividades aplicados durante o ciclo de vida da nossa aplicação. O objetivo principal é garantir que a nossa aplicação esteja em conformidade com os requisitos especificados pela TecSus. O QA abrange todas as fases de desenvolvimento, desde a concepção inicial até a entrega final e a manutenção contínua.
+A Garantia de Qualidade (QA) abrange isolamento de funcionalidades, detecção rápida de erros, confiabilidade, refatoração segura, verificação de interações, facilidade de manutenção entre outros processos e atividades aplicados durante o ciclo de vida da nossa aplicação. O objetivo principal é garantir que a nossa aplicação esteja em conformidade com os requisitos especificados pela TecSus. O QA abrange todas as fases de desenvolvimento, desde a concepção inicial até a entrega final e a manutenção contínua.
 
 As atividades de QA incluem tanto práticas técnicas, como a automação de testes e revisões de código, quanto tarefas de gerenciamento, como planejamento e monitoramento. Isso assegura que a aplicação seja desenvolvida de acordo com os requisitos e expectativas do cliente.
 
