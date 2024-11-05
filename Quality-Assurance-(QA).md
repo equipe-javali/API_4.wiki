@@ -54,7 +54,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 
 ### **2. CI (Integração Contínua)**
 
-**Importância:** A prática de Integração Contínua (CI) consiste em integrar o código ao repositório central com frequência, seguido de testes automáticos, garantindo que o software esteja sempre funcional.
+**Importância:** O processo de integração contínua consistiu na integração do código das branches de desenvolvimento na branch main através da validação dos testes unitários, pull request e testes de integração, garantindo que a aplicação seja distribuida sempre em um estado funcional.
 
 **Impacto na Qualidade:**
 
