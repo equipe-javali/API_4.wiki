@@ -73,7 +73,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 - **Rápida Recuperação:** Permite reverter rapidamente para versões anteriores em caso de problemas, reduzindo o impacto para os usuários.
 
 ### **4. Testes de Unidade**
-**Importância**: Os testes unitários são realizados pelo desenvolvedor da tarefa antes da realização do pull request, verificando individualmente cada funcionalidade realizada ou influenciada na tarefa, amenizando a quantidade de erros da aplicação e garantindo que que a tarefa foi realizada corretamente de forma isolada.
+**Importância**: Os testes unitários são realizados pelo desenvolvedor da tarefa antes da realização do pull request, verificando individualmente cada funcionalidade realizada ou influenciada na tarefa, amenizando a quantidade de erros da aplicação e garantindo que a tarefa foi realizada corretamente de forma isolada.
 
 **Impacto na Qualidade**:
 
@@ -84,7 +84,7 @@ Para mais detalhes, consulte a página sobre [Rastreabilidade de Requisitos](htt
 Para mais detalhes sobre testes unitários, consulte a página sobre [Testes (Testes Unitários)](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Testes#unitario).
 
 ### **5. Testes de Integração**
-**Importância:** Os testes de integração verificam a interação entre diferentes módulos do sistema, garantindo que funcionem corretamente em conjunto.
+**Importância:** Os testes de integração são realizados de maneira automática no processo de integração contínua, realizado após o pull request, validando o funcionamento das diferentes partes da aplicação em conjunto, detectando erros e garantindo que a aplicação como um todo funcione corretamente.
 
 **Impacto na Qualidade:**
 
