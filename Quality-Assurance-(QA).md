@@ -9,7 +9,7 @@ As atividades de QA incluem tanto práticas técnicas, como a automação de tes
 
 - **Prevenção de Defeitos**: Garantir que problemas e falhas sejam detectados e corrigidos logo nas primeiras etapas do desenvolvimento, evitando erros futuros.
 - **Melhoria Contínua**: Implementar práticas que promovam melhorias contínuas tanto no produto quanto nos processos de desenvolvimento.
-- **Conformidade com Requisitos**: Assegurar que o software entregue esteja em conformidade com os requisitos funcionais e não funcionais definidos pelos stakeholders.
+- **Conformidade com Requisitos**: Assegurar que o software entregue esteja em conformidade com os requisitos funcionais e não funcionais.
 - **Satisfação do Cliente**: Garantir que o produto final atenda ou supere as expectativas dos usuários, proporcionando uma experiência positiva.
 - **Redução de Custos**: Detectar falhas nas fases iniciais para minimizar custos com retrabalho, manutenção e suporte pós-lançamento.
 - **Eficiência e Produtividade**: Otimizar o processo de desenvolvimento para aumentar a produtividade da equipe, reduzindo o tempo de entrega e melhorando a qualidade do software.
