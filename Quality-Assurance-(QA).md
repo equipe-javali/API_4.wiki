@@ -17,7 +17,7 @@ As atividades relacionadas ao QA, incluem garantir a qualidade das práticas té
 </details>
 
 <details>
-<summary>Importância do QA no DevOps</summary>
+<summary>Importância do QA no desenvolvimento</summary>
 
 - **Benefícios**:
   * Detecção de erros logo no início.
