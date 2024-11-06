@@ -18,7 +18,7 @@ Sem elas, a pipeline do GitHub Actions não consegue fazer a conexão com a máq
 
 ## Processo de Deploy
 
-# A FAZER
+O deploy consiste em conectar na máquina na AWS via SSH utilizando as chaves de acesso, depois de conectada a pipeline atualiza o código para a versão atual, atualiza e instala as dependências do projeto, em seguida é executado o build do projeto com o código atualizado e, por fim, o projeto atualizado é executado.
 
 
 ## Configuração da pipeline no GitHub Actions
