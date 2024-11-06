@@ -26,12 +26,6 @@ As atividades relacionadas ao QA, incluem garantir a qualidade das práticas té
 - **Principais Práticas**:
   * **Testes Automatizados**: Automatização de testes de integração.
   * **CI (Continuous Integration)**: Integrações contínuas do código.
-<!-- - **Ferramentas Comuns**:
-  * **Jenkins**: Para CI/CD.
-  * **Selenium**: Para automação de testes de interface.
-  * **JUnit**: Para testes de unidade.
-  * **SonarQube**: Para análise de código estático.
-  * **New Relic**: Para monitoramento de performance. -->
 
 </details>
 
@@ -85,7 +79,6 @@ A definição de métricas é fundamental para monitorar e garantir a qualidade 
   * Descrição: Frequência com que a documentação é revisada e atualizada após alterações no software.
   * Indicador: _`(Número de Atualizações de Documentação / Total de Alterações no Sistema) * 100`_
 
-<!--
 ## Plano de Garantia de Qualidade do Software
 
 A seguir está a descrição detalhada das práticas de Garantia de Qualidade implementadas no projeto.
