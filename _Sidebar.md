@@ -26,6 +26,11 @@
 </details>
 
 <details>
+  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Continuos-Integration-(CI)">DevOps - CI</a> </summary>
+
+</details>
+
+<details>
   <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes">DevOps - Testes</a> </summary>
 
   * [Testes Unitários](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#testes-unit%C3%A1rios)
