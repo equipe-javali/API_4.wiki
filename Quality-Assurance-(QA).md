@@ -39,62 +39,51 @@ As atividades relacionadas ao QA, incluem garantir a qualidade das práticas té
 
 A definição de métricas é fundamental para monitorar e garantir a qualidade em cada processo do desenvolvimento de software. As métricas fornecem uma base objetiva para avaliar o desempenho das práticas implementadas e identificar áreas de melhoria. Abaixo estão as métricas propostas para cada processo mencionado.
 
-1. Estratégia de Branches (Rastreabilidade)
-- Métrica: Taxa de Pull Requests Aprovadas
+### Estratégia de Branches (Rastreabilidade)
+1. **Taxa de Pull Requests Aprovadas**
   * Descrição: Percentual de pull requests aprovadas sem necessidade de correções críticas.
-  * Indicador:
-    * (Número de Pull Requests Aprovadas sem Correções Críticas / Total de Pull Requests) * 100
-- Métrica: Tempo de Reversão
+  * Indicador: _`(Número de Pull Requests Aprovadas sem Correções Críticas / Total de Pull Requests) * 100`_
+2. **Tempo de Reversão**
   * Descrição: Tempo médio necessário para reverter uma alteração problemática.
-  * Indicador:
-    * (Tempo Total de Reversão de Alterações / Número de Alterações Revertidas)
+  * Indicador: _`(Tempo Total de Reversão de Alterações / Número de Alterações Revertidas) * 100`_
 
-2. Integração Contínua (CI)
-- Métrica: Taxa de Sucesso de Builds
+### Integração Contínua (CI)
+1. **Taxa de Sucesso de Builds**
   * Descrição: Percentual de builds que passam sem falhas no processo de integração contínua.
-  * Indicador:
-    * (Número de Builds Bem-sucedidos / Total de Builds) * 100
+  * Indicador: _`(Número de Builds Bem-sucedidos / Total de Builds) * 100`_
 
-- Métrica: Tempo de Feedback
+2. **Tempo de Feedback**
   * Descrição: Tempo médio para a execução dos testes e feedback aos desenvolvedores.
-  * Indicador:
-    * (Tempo Total de Execução dos Testes / Número de Execuções de Testes)
+  * Indicador: _`(Tempo Total de Execução dos Testes / Número de Execuções de Testes) * 100`_
 
-3. Deploy
-- Métrica: Taxa de Sucesso de Deploys
+### Deploy
+1. **Taxa de Sucesso de Deploys**
   * Descrição: Percentual de deploys que são realizados sem falhas ou interrupções.
-  * Indicador:
-    * (Número de Deploys Bem-sucedidos / Total de Deploys) * 100
-- Métrica: Tempo de Recuperação
+  * Indicador: _`(Número de Deploys Bem-sucedidos / Total de Deploys) * 100`_
+2. **Tempo de Recuperação**
   * Descrição: Tempo médio necessário para corrigir e recuperar a aplicação após um deploy falho.
-  * Indicador:
-    * (Tempo Total de Recuperação / Número de Falhas de Deploy)
+  * Indicador: _`(Tempo Total de Recuperação / Número de Falhas de Deploy) * 100`_
 
-4. Testes de Unidade
-- Métrica: Cobertura de Código
+### Testes de Unidade
+1. **Cobertura de Código**
   * Descrição: Percentual de linhas de código cobertas por testes unitários.
-  * Indicador:
-    * (Linhas de Código Cobertas por Testes / Linhas de Código Total) * 100
-- Métrica: Taxa de Detecção Precoce de Bugs
+  * Indicador: _`(Linhas de Código Cobertas por Testes / Linhas de Código Total) * 100`_
+2. **Taxa de Detecção Precoce de Bugs**
   * Descrição: Percentual de bugs detectados durante os testes unitários antes de chegar à integração.
-  * Indicador:
-    * (Número de Bugs Detectados em Testes Unitários / Total de Bugs Detectados) * 100
+  * Indicador: _`(Número de Bugs Detectados em Testes Unitários / Total de Bugs Detectados) * 100`_
 
-5. Testes de Integração
-- Métrica: Tempo de Execução dos Testes de Integração
+### Testes de Integração
+1. **Tempo de Execução dos Testes de Integração**
   * Descrição: Tempo médio para a execução dos testes de integração.
-  * Indicador:
-    * (Tempo Total de Execução dos Testes de Integração / Número de Execuções)
-- Métrica: Taxa de Passagem de Testes de Integração
+  * Indicador: _`Tempo Total de Execução dos Testes de Integração / Número de Execuções) * 100`_
+2. **Taxa de Passagem de Testes de Integração**
   * Descrição: Percentual de testes de integração que passam sem falhas.
-  * Indicador:
-    * (Número de Testes de Integração Bem-sucedidos / Total de Testes de Integração) * 100
+  * Indicador: _`(Número de Testes de Integração Bem-sucedidos / Total de Testes de Integração) * 100`_
 
-6. Documentação
-- Métrica: Atualização da Documentação
+### Documentação
+1. **Atualização da Documentação**
   * Descrição: Frequência com que a documentação é revisada e atualizada após alterações no software.
-  * Indicador:
-    * (Número de Atualizações de Documentação / Total de Alterações no Sistema) * 100
+  * Indicador: _`(Número de Atualizações de Documentação / Total de Alterações no Sistema) * 100`_
 
 <!--
 ## Plano de Garantia de Qualidade do Software
