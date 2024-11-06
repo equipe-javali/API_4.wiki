@@ -1,16 +1,29 @@
 ## Visão geral
 
-Essa sessão tem foco em mostrar as etapas do deploy automático neste projeto, utilizando o GitHub Actions junto a uma instância EC2 na AWS. O processo funciona configurando uma pipeline que assegura que mudanças no código sejam automaticamente testadas e disponibilizadas no ambiente de produção de forma automática, melhorando o fluxo de entrega e reduzindo erros humanos no build e deploy de cada versão.
+Essa sessão tem foco em mostrar as etapas do deploy automático da aplicação utilizando o GitHub Actions junto a uma instância EC2 na AWS. O processo consiste em configurar uma pipeline que assegura que mudanças no código sejam disponibilizadas no ambiente de produção de forma automática, melhorando o fluxo de entrega e reduzindo erros humanos nos processos de build e deploy das versões.
+
+
+## Ambiente de deploy
+
+Os pontos chave sobre o ambiente em que a aplicação será disponibilizada são:
+* O deploy é feito e uma máquina rodando o sistema operacional Linux Ubuntu.
+* O firewall na AWS é configurado para liberar a porta 3001 que é utilizada pela aplicação.
 
 
 ## Pré-requisitos
 
-Para que o processo de deploy automatizado funcione, é necessário que a instância EC2 esteja operacional e disponível.
+Como pré-requisitos, temos as chaves de acesso a instância em que o deploy será efetuado, essas são chaves utilizadas para fazer a conexão via SSH na máquina e são configuradas nos segredos do GitHub Actions.
+Sem elas, a pipeline do GitHub Actions não consegue fazer a conexão com a máquina para executar as etapas necessárias.
 
 
-## Configuração do GitHub Actions
+## Processo de Deploy
 
-No repositório, há a pasta o caaminho `.github/workflows/`, aonde se encontra o arquivo `main.yml` com o workflow de deploy utilizado no projeto.
+# A FAZER
+
+
+## Configuração da pipeline no GitHub Actions
+
+No repositório há o caminho `.github/workflows/`, aonde se encontra o arquivo `main.yml` com o workflow de deploy utilizado no projeto.
 
 ### Workflow do deploy
 
