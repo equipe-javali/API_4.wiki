@@ -71,6 +71,7 @@ Cada Sprint possui sua própria branch, com seu objetivo, os requisitos funciona
 
 - [Sprint 1](https://github.com/equipe-javali/API_4/tree/sprint1)
 - [Sprint 2](https://github.com/equipe-javali/API_4/tree/sprint2)
+- [Sprint 3](https://github.com/equipe-javali/API_4/tree/sprint3)
 
 ## Padrão de Branch
 
