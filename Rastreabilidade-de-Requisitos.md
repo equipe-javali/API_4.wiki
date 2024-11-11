@@ -97,7 +97,7 @@ A ligação entre requisitos, user stories, critérios de aceitação e status d
 
 | Requisito | User Story | Task    | Branch Sprint | Branch Task | Commit ID                 | Status    |
 | --------- | ---------- | ------- | ------------- | ----------- | ------------------------- | --------- |
-| RF01      | US01       | Task-01 | Sprint 1      | Task-01     | Descrição do commit-TG 01  | Completo  |
+| RF01      | US01       | Task-01 | Sprint 1      | Task-01     | Descrição do commit-TG 01 | Completo  |
 
 ## Conclusão
 
