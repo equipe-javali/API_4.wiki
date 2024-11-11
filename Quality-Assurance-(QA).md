@@ -31,53 +31,28 @@ As atividades relacionadas ao QA, incluem garantir a qualidade das práticas té
 
 ## Métrica de Qualidade
 
-A definição de métricas é fundamental para monitorar e garantir a qualidade em cada processo do desenvolvimento de software. As métricas fornecem uma base objetiva para avaliar o desempenho das práticas implementadas e identificar áreas de melhoria. Abaixo estão as métricas propostas para cada processo mencionado.
+A definição de métricas é essencial para monitorar e garantir a qualidade de cada etapa no desenvolvimento de software. Elas proporcionam uma base objetiva para avaliar o desempenho das práticas implementadas e identificar áreas de melhoria. Abaixo estão as métricas propostas para cada um dos processos mencionados.
 
-### Estratégia de Branches (Rastreabilidade)
-1. **Taxa de Pull Requests Aprovadas**
-  * Descrição: Percentual de pull requests aprovadas sem necessidade de correções críticas.
-  * Indicador: _`(Número de Pull Requests Aprovadas sem Correções Críticas / Total de Pull Requests) * 100`_
-2. **Tempo de Reversão**
-  * Descrição: Tempo médio necessário para reverter uma alteração problemática.
-  * Indicador: _`(Tempo Total de Reversão de Alterações / Número de Alterações Revertidas) * 100`_
+### Métricas do Objetivo do Produto
+1. **Quantidade de requisitos atendidos**
+  * Descrição: Percentual de requisitos cumpridos com sucesso durante a sprint.
+  * Indicador: _`(Número de requisitos atendidos / Total de requisitos) * 100`_
 
-### Integração Contínua (CI)
-1. **Taxa de Sucesso de Builds**
-  * Descrição: Percentual de builds que passam sem falhas no processo de integração contínua.
-  * Indicador: _`(Número de Builds Bem-sucedidos / Total de Builds) * 100`_
+### Métricas do Objetivo da Equipe
+1. **Quantidade de tarefas cumpridas no prazo**:
+  * Descrição: Percentual de tarefas concluídas dentro do prazo estimado.
+  * Indicador: _`(Tarefas cumpridas no prazo estimado / Total de tarefas) * 100`_
+2. **Participação equilibrada no projeto**:
+  * Descrição: Percentual que indica o equilíbrio da participação dos membros no projeto, baseado no número de commits realizados.
+  * Indicador: _`(1 - ( ∑((Commits_Membro - Média_Commits) / Média_Commits * 100) / Total_Membros)) * 100`_
 
-2. **Tempo de Feedback**
-  * Descrição: Tempo médio para a execução dos testes e feedback aos desenvolvedores.
-  * Indicador: _`(Tempo Total de Execução dos Testes / Número de Execuções de Testes) * 100`_
-
-### Deploy
-1. **Taxa de Sucesso de Deploys**
-  * Descrição: Percentual de deploys que são realizados sem falhas ou interrupções.
-  * Indicador: _`(Número de Deploys Bem-sucedidos / Total de Deploys) * 100`_
-2. **Tempo de Recuperação**
-  * Descrição: Tempo médio necessário para corrigir e recuperar a aplicação após um deploy falho.
-  * Indicador: _`(Tempo Total de Recuperação / Número de Falhas de Deploy) * 100`_
-
-### Testes de Unidade
-1. **Cobertura de Código**
-  * Descrição: Percentual de linhas de código cobertas por testes unitários.
-  * Indicador: _`(Linhas de Código Cobertas por Testes / Linhas de Código Total) * 100`_
-2. **Taxa de Detecção Precoce de Bugs**
-  * Descrição: Percentual de bugs detectados durante os testes unitários antes de chegar à integração.
-  * Indicador: _`(Número de Bugs Detectados em Testes Unitários / Total de Bugs Detectados) * 100`_
-
-### Testes de Integração
-1. **Tempo de Execução dos Testes de Integração**
-  * Descrição: Tempo médio para a execução dos testes de integração.
-  * Indicador: _`Tempo Total de Execução dos Testes de Integração / Número de Execuções) * 100`_
+### Métricas para Atendimento do Requisito
+1. **Taxa de Detecção Precoce de Bugs**
+  * Descrição: Percentual de bugs identificados nos testes unitários, antes de chegarem à fase de integração.
+  * Indicador: _`(Número de bugs detectados em testes unitários / Total de bugs detectados) * 100`_
 2. **Taxa de Passagem de Testes de Integração**
-  * Descrição: Percentual de testes de integração que passam sem falhas.
-  * Indicador: _`(Número de Testes de Integração Bem-sucedidos / Total de Testes de Integração) * 100`_
-
-### Documentação
-1. **Atualização da Documentação**
-  * Descrição: Frequência com que a documentação é revisada e atualizada após alterações no software.
-  * Indicador: _`(Número de Atualizações de Documentação / Total de Alterações no Sistema) * 100`_
+  * Descrição: Percentual de testes de integração que são concluídos sem falhas.
+  * Indicador: _`(Número de testes de integração bem-sucedidos / Total de testes de integração) * 100`_
 
 ## Plano de Garantia de Qualidade do Software
 
