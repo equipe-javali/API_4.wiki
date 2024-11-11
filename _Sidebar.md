@@ -18,6 +18,9 @@
 <details>
   <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Documenta%C3%A7%C3%A3o">DevOps - Documentação</a> </summary>
 
+  * [Documentos de produto](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Documenta%C3%A7%C3%A3o#documentos-de-produto)
+  * [Documentos de desenvolvimento](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Documenta%C3%A7%C3%A3o#documentos-de-desenvolvimento)
+  * [Documentos de DevOps](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Documenta%C3%A7%C3%A3o#documentos-de-devops)
 </details>
 
 <details>
