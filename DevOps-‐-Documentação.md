@@ -13,7 +13,7 @@ Para este projeto os documentos foram divididos em 3 categorias, que fazem senti
 - [Wireframe](https://github.com/equipe-javali/API_4/blob/main/docs/desenvolvimento/Wireframe%20API%204DSM.pdf)
 - [Modelo do banco de dados relacional](https://github.com/equipe-javali/API_4/blob/main/docs/desenvolvimento/Modelo%20BD%20Relacional%20API%204DSM.png)
 - [Arquitetura do projeto](https://github.com/equipe-javali/API_4/blob/main/docs/desenvolvimento/Arquitetura%20API%204DSM.pdf)
-- Documentação de rotas no Swagger
+- [Documentação de rotas no Swagger](34.204.31.143/docs)
 - Relatórios de Sprints
     - [Sprint 1](https://github.com/equipe-javali/API_4/tree/sprint1)
     - [Sprint 2](https://github.com/equipe-javali/API_4/tree/sprint2)
