@@ -77,13 +77,13 @@ Cada Sprint possui sua própria branch, com seu objetivo, os requisitos funciona
 
 A descrição da branch refere-se a uma tarefa ou conjunto de tarefas.
 
-[Descrição da Branch](https://github.com/equipe-javali/API_4_FRONT/tree/73ef5f94f66555450b582611c55f332468561a88?tab=readme-ov-file#descrição-das-branches)
+[Descrição da Branch](https://github.com/equipe-javali/API_4/wiki#o-que-voc%C3%AA-vai-encontrar-aqui)
 
 ## Padrão de Commit
 
 Os commits descrevem o que foi feito e qual tarefa atendem.
 
-[Padrão de Commit](https://github.com/equipe-javali/API_4_FRONT/tree/73ef5f94f66555450b582611c55f332468561a88?tab=readme-ov-file#padrão-de-commit)
+[Padrão de Commit](https://github.com/equipe-javali/API_4/wiki#padr%C3%A3o-de-commit)
 
 ## Tasks
 
