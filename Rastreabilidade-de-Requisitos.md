@@ -89,7 +89,7 @@ Os commits descrevem o que foi feito e qual tarefa atendem.
 
 Para o gerenciamento das Tasks foi utilizado o modelo Scrum através da plataforma Taiga. Cada Task possui o seu ID e a User Story correspondente. 
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/b0890e44-3f4e-41b4-90df-936c499fb81e/d604ddcb-2586-4fe4-ac53-7d9d566dd893/image.png)
+![image](https://github.com/user-attachments/assets/8cec4666-ac01-4978-b6c4-e078cffacf45)
 
 ## Rastreabilidade de Requisitos
 
