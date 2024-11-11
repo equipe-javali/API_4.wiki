@@ -10,12 +10,16 @@ Para este projeto os documentos foram divididos em 3 categorias, que fazem senti
 
 ## Documentos de desenvolvimento
 - [Planejamento](https://github.com/equipe-javali/API_4/wiki/Planejamento)
-- Backlog
-- Wireframe
-- Modelo do banco de dados
-- Arquitetura do projeto
+- [Wireframe](https://github.com/equipe-javali/API_4/blob/main/docs/desenvolvimento/Wireframe%20API%204DSM.pdf)
+- [Modelo do banco de dados relacional](https://github.com/equipe-javali/API_4/blob/main/docs/desenvolvimento/Modelo%20BD%20Relacional%20API%204DSM.png)
+- [Arquitetura do projeto](https://github.com/equipe-javali/API_4/blob/main/docs/desenvolvimento/Arquitetura%20API%204DSM.pdf)
 - Documentação de rotas no Swagger
 - Relatórios de Sprints
+    - [Sprint 1](https://github.com/equipe-javali/API_4/tree/sprint1)
+    - [Sprint 2](https://github.com/equipe-javali/API_4/tree/sprint2)
+    - [Sprint 3](https://github.com/equipe-javali/API_4/tree/sprint3)
+    - [Sprint 4](https://github.com/equipe-javali/API_4/tree/sprint4)
+
 
 ## Documentos de DevOps
 - [Rastreabilidade de requisitos](https://github.com/equipe-javali/API_4/wiki/Rastreabilidade-de-Requisitos)
