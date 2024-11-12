@@ -44,13 +44,13 @@ Utilizamos testes unitários para verificar o comportamento individual de cada c
 * **Criação de Testes:** Desenvolvemos testes unitários para cada função ou componente importante da API, visando verificar se o código está funcionando como esperado.
 * **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros. Os testes serão executados pelo desenvolvedor responsável pela função, depois de cada commit.
 * **Análise dos Resultados:**  Analisamos os resultados dos testes para identificar erros e realizar as correções necessárias.
-* **Ao encontrar os erros, seguiremos os seguintes passos:**
-    1. Executaremos novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
-    2. Analisaremos as causas do erro, a partir de logs e mensagens de erro para entender o contexto. 
-Verifique se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.
-    3. Classificaremos o erro:
-       3.1 Erros de Lógica: Corrija a lógica e execute o teste novamente.
-       3.2 Erros de Configuração: Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente.
+* **Ao encontrar os erros, seguiremos os seguintes passos:**  
+    1. Executaremos novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);  
+    2. Analisaremos as causas do erro, a partir de logs e mensagens de erro para entender o contexto.  
+    3. Verifique se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.
+    3. Classificaremos o erro:    
+       3.1 Erros de Lógica: Corrija a lógica e execute o teste novamente.   
+       3.2 Erros de Configuração: Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente.  
        3.3 Erros de Integração Externa: Quando a falha ocorre ao comunicar-se com serviços externos ou dependências. Nesse caso, teste os componentes individualmente para confirmar onde está o erro.
 
 
