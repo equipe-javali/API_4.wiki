@@ -121,9 +121,10 @@ describe('CadastroEstacao', () => {
     expect(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...').value).toBe('');
   });
 });
-```
-* **Esse teste cobre o comportamento unitário do CadastroEstacao, sem dependências externas.**
-* **Explicação do Teste** 
+``` 
+
+**Explicação do Teste:**  
+
   **Mock do Serviço:** Mockamos cadastrarEstacao para garantir que o teste não faça uma chamada real à API, mas sim simule uma resposta bem-sucedida.  
   **Renderização do Componente:** Renderizamos o componente CadastroEstacao isoladamente, sem outros componentes ou contexto externo.  
   **Simulação de Entrada de Dados:** Preenchemos os campos de entrada com dados simulados.
