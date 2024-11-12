@@ -1,6 +1,6 @@
-# Testes da API_4 - Sistema de Coleta de Dados Meteorológicos
+# Testes
 
-Este documento descreve os testes planejados para a API_4, um sistema criado pela equipe Javali para coletar dados de estações meteorológicas. Os testes foram divididos em duas categorias principais: **testes unitários** e **testes de integração**. O objetivo é assegurar que a API seja confiável, segura e de alta qualidade.
+Este documento descreve os testes planejados para a API_4, um sistema criado pela equipe Javali para coletar dados de estações meteorológicas. Os testes foram divididos em duas categorias principais: **testes unitários** e **testes de integração**. O objetivo é assegurar que a aplicação seja confiável, segura e de alta qualidade.
 
 ## Índice
 <p align='center'>
@@ -14,7 +14,7 @@ Este documento descreve os testes planejados para a API_4, um sistema criado pel
 
 **1. Introdução**
 
-Este documento detalha a estratégia de testes unitários utilizada na API_4, com foco em identificar e corrigir erros existentes para garantir a qualidade do código e a estabilidade da aplicação. A equipe Javali se dedica a aprimorar continuamente essa estratégia e as práticas de teste para garantir o sucesso contínuo do projeto.
+Este documento detalha a estratégia de testes unitários, com foco em identificar e corrigir erros existentes para garantir a qualidade do código e a estabilidade da aplicação. 
 
 **2. Ferramentas e Tecnologias**
 
@@ -24,7 +24,7 @@ Utilizamos as seguintes ferramentas e tecnologias:
 * **Frameworks de Teste:** Jest
 * **Gerenciador de Pacotes:** npm
 * **Sistema de Controle de Versão:** Git
-* **Plataforma de CI/CD:** GitHub Actions (ou outra plataforma semelhante)
+* **Plataforma de CI:** GitHub Actions 
 * **Banco de Dados:** PostgreSQL
 
 **3. Estratégia de Testes Corretivos**
@@ -42,15 +42,17 @@ Nosso objetivo principal é identificar erros existentes no código para garanti
 Utilizamos testes unitários para verificar o comportamento individual de cada componente da aplicação:
 
 * **Criação de Testes:** Desenvolvemos testes unitários para cada função ou componente importante da API, visando verificar se o código está funcionando como esperado.
-* **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros.
+* **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros. Os testes serão executados pelo desenvolvedor responsável pela função, depois de cada commit.
 * **Análise dos Resultados:**  Analisamos os resultados dos testes para identificar erros e realizar as correções necessárias.
+* **Ao encontrar os erros, seguiremos os seguintes passos:**
+1. Executaremos novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
+2. Analisaremos as causas do erro, a partir de logs e mensagens de erro para entender o contexto. 
+Verifique se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.
+3. Classificaremos o erro:
+3.1 Erros de Lógica: Corrija a lógica e execute o teste novamente.
+3.2 Erros de Configuração: Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente.
+3.3 Erros de Integração Externa: Quando a falha ocorre ao comunicar-se com serviços externos ou dependências. Nesse caso, teste os componentes individualmente para confirmar onde está o erro.
 
-**3.3. Automatização de Testes**
-
-Para garantir que os testes unitários sejam executados de forma eficiente e consistente, automatizamos o processo:
-
-* **Scripts de Teste:** Criamos scripts npm para automatizar a execução dos testes unitários.
-* **Integração com CI/CD:**  Configuramos o GitHub Actions para executar automaticamente os testes a cada commit, garantindo que todas as alterações sejam verificadas.
 
 **4. Implementação**
 
@@ -68,11 +70,11 @@ Criamos diversos testes para garantir a qualidade do código:
 * **Testes de Componente:** Testamos cada componente React, verificando a renderização, interações com o usuário e estados.
 * **Testes de Unidade:** Validamos funções e módulos do back-end, como a lógica interna, comunicação com o banco de dados e operações de API.
 
-**4.3. Configuração da Plataforma de CI/CD**
+**4.3. Configuração da Plataforma de CI**
 
 Configuramos um workflow no GitHub Actions para automatizar os testes:
 
-* **Workflow de CI/CD:** Definimos o fluxo de trabalho na plataforma CI/CD, com etapas que incluem:
+* **Workflow de CI/CD:** Definimos o fluxo de trabalho na plataforma CI, com etapas que incluem:
     * Baixar o código do repositório.
     * Instalar as dependências.
     * Executar os testes unitários.
