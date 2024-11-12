@@ -1,6 +1,7 @@
 # Testes
 
-Este documento descreve os testes planejados para a API_4, um sistema criado pela equipe Javali para coletar dados de estações meteorológicas. Os testes foram divididos em duas categorias principais: **testes unitários** e **testes de integração**. O objetivo é assegurar que a aplicação seja confiável, segura e de alta qualidade.
+Este documento descreve os testes planejados para o sistema, com o objetivo de assegurar que a aplicação seja confiável, segura e de alta qualidade.
+Os testes foram divididos em duas categorias principais: **testes unitários** e **testes de integração**.  
 
 ## Índice
 <p align='center'>
@@ -9,6 +10,8 @@ Este documento descreve os testes planejados para a API_4, um sistema criado pel
 </p>
 
 <span id='unitario'></span>
+
+
 
 ## Testes Unitários
 
@@ -42,17 +45,16 @@ Nosso objetivo principal é identificar erros existentes no código para garanti
 Utilizamos testes unitários para verificar o comportamento individual de cada componente da aplicação:
 
 * **Criação de Testes:** Desenvolvemos testes unitários para cada função ou componente importante da API, visando verificar se o código está funcionando como esperado.
-* **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros. Os testes serão executados pelo desenvolvedor responsável pela função, depois de cada commit.
+* **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros. Os testes serão executados pelo desenvolvedor responsável pelo componente, antes de cada _pull request_.
 * **Análise dos Resultados:**  Analisamos os resultados dos testes para identificar erros e realizar as correções necessárias.
 * **Ao encontrar os erros, seguiremos os seguintes passos:**  
-    **1. Executaremos novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);**  
-    **2. Analisaremos as causas do erro, a partir de logs e mensagens de erro para entender o contexto.**     
-    **3. Verifique se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.**      
-    **4. Classificaremos o erro:**  
-       4.1 Erros de Lógica: Corrija a lógica e execute o teste novamente.   
-       4.2 Erros de Configuração: Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente.  
-       4.3 Erros de Integração Externa: Quando a falha ocorre ao comunicar-se com serviços externos ou dependências. Nesse caso, teste os componentes individualmente para confirmar onde está o erro.
-
+    1. Executar novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
+    2. Analisar as causas do erro, a partir de logs e mensagens de erro para entender o contexto.    
+    3. Verificar se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.    
+    4. Corrigir o erro: 
+        1. **Erros de Lógica:** Nesse caso o desenvolvedor deverá fazer a correção da lógica.   
+        2. **Erros de Configuração:** Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente deverão ser relatados à equipe responsável para a devida correção.  
+    5. Após a correção deve-se executar o teste novamente, até que não apresente erro algum.
 
 **4. Implementação**
 
@@ -127,23 +129,10 @@ describe('CadastroEstacao', () => {
 
   **Mock do Serviço:** Mockamos cadastrarEstacao para garantir que o teste não faça uma chamada real à API, mas sim simule uma resposta bem-sucedida.  
   **Renderização do Componente:** Renderizamos o componente CadastroEstacao isoladamente, sem outros componentes ou contexto externo.  
-  **Simulação de Entrada de Dados:** Preenchemos os campos de entrada com dados simulados.
+  **Simulação de Entrada de Dados:** Preenchemos os campos de entrada com dados simulados.  
   **Ação de Cadastro:** Simulamos o clique no botão "Salvar" para enviar o formulário.  
   **Verificação do Cadastro:** Usamos waitFor para garantir que a função cadastrarEstacao foi chamada com os parâmetros corretos.  
   **Verificação dos Campos:** Checamos se os campos de entrada foram limpos após o envio, validando o comportamento esperado do componente após o cadastro.
-
-**5. Melhorias Contínuas**
-
-Para garantir a qualidade e a eficiência da estratégia de testes, buscamos aprimoramentos contínuos:
-
-* **Aumentar a Cobertura de Código:**  Nosso objetivo é cobrir a maior parte do código possível com testes.
-* **Criar Testes de Integração:** Vamos adicionar testes de integração para verificar a comunicação entre os componentes da API.
-* **Monitorar a Qualidade dos Testes:**  Avaliaremos continuamente a cobertura de código, a taxa de falhas e o tempo de execução dos testes.
-
-
-**6. Conclusão**
-
-Esta documentação detalha a estratégia de testes unitários da API_4, com foco em garantir a qualidade do código e a estabilidade da aplicação.  A equipe Javali se dedica a aprimorar continuamente essa estratégia e as práticas de teste para garantir o sucesso contínuo do projeto.
 
 <span id='integracao'>
 
