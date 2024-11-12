@@ -48,7 +48,7 @@ Utilizamos testes unitários para verificar o comportamento individual de cada c
     **1. Executaremos novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);**  
     **2. Analisaremos as causas do erro, a partir de logs e mensagens de erro para entender o contexto.**     
     **3. Verifique se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.**      
-    **4. Classificaremos o erro:  
+    **4. Classificaremos o erro:**  
        4.1 Erros de Lógica: Corrija a lógica e execute o teste novamente.   
        4.2 Erros de Configuração: Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente.  
        4.3 Erros de Integração Externa: Quando a falha ocorre ao comunicar-se com serviços externos ou dependências. Nesse caso, teste os componentes individualmente para confirmar onde está o erro.
@@ -65,21 +65,71 @@ Para garantir testes confiáveis e independentes, criamos um ambiente de teste s
 
 **4.2. Implementação dos Testes**
 
-Criamos diversos testes para garantir a qualidade do código:
+**Teste Unitário para Cadastro de Estação**
 
-* **Testes de Componente:** Testamos cada componente React, verificando a renderização, interações com o usuário e estados.
-* **Testes de Unidade:** Validamos funções e módulos do back-end, como a lógica interna, comunicação com o banco de dados e operações de API.
+Este exemplo mostra um teste unitário para o componente `CadastroEstacao`. O teste verifica se o componente chama a função `cadastrarEstacao` com os dados corretos e se os campos de entrada são limpos após o envio bem-sucedido.
 
-**4.3. Configuração da Plataforma de CI**
+```javascript
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { CadastroEstacao } from './CadastroEstacao';
+import { cadastrarEstacao } from '../../services/estacaoServices';
 
-Configuramos um workflow no GitHub Actions para automatizar os testes:
+// Mock do serviço de cadastro
+jest.mock('../../services/estacaoServices', () => ({
+  cadastrarEstacao: jest.fn(),
+}));
 
-* **Workflow de CI:** Definimos o fluxo de trabalho na plataforma CI, com etapas que incluem:
-    * Baixar o código do repositório.
-    * Instalar as dependências.
-    * Executar os testes unitários.
-    * Gerar relatórios de cobertura de código.
-    * Publicar artefatos de build.
+describe('CadastroEstacao', () => {
+  it('deve chamar a função cadastrarEstacao com os dados corretos e limpar os campos após o envio', async () => {
+    // Configura o mock para retornar uma resposta bem-sucedida
+    cadastrarEstacao.mockResolvedValue({
+      data: {
+        id: 1,
+        nome: 'Estação Teste',
+        endereco: 'Rua Teste',
+        latitude: 10,
+        longitude: 20,
+        mac_address: '00:11:22:33:44:55',
+      },
+    });
+
+    // Renderiza o componente
+    render(<CadastroEstacao />);
+
+    // Preenche os campos de entrada
+    fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação Teste' } });
+    fireEvent.change(screen.getByPlaceholderText('Digite o MAC adress UID...'), { target: { value: '00:11:22:33:44:55' } });
+    fireEvent.change(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...'), { target: { value: 'Rua Teste' } });
+
+    // Clica no botão de salvar
+    fireEvent.click(screen.getByText('Salvar'));
+
+    // Verifica se a função cadastrarEstacao foi chamada com os dados corretos
+    await waitFor(() => {
+      expect(cadastrarEstacao).toHaveBeenCalledWith({
+        nome: 'Estação Teste',
+        endereco: 'Rua Teste',
+        latitude: 10,
+        longitude: 20,
+        mac_address: '00:11:22:33:44:55',
+      });
+    });
+
+    // Verifica se os campos foram limpos após o envio
+    expect(screen.getByPlaceholderText('Digite o nome...').value).toBe('');
+    expect(screen.getByPlaceholderText('Digite o MAC adress UID...').value).toBe('');
+    expect(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...').value).toBe('');
+  });
+});
+```
+* **Esse teste cobre o comportamento unitário do CadastroEstacao, sem dependências externas.**
+* **Explicação do Teste** 
+  **Mock do Serviço:** Mockamos cadastrarEstacao para garantir que o teste não faça uma chamada real à API, mas sim simule uma resposta bem-sucedida.  
+  **Renderização do Componente:** Renderizamos o componente CadastroEstacao isoladamente, sem outros componentes ou contexto externo.  
+  **Simulação de Entrada de Dados:** Preenchemos os campos de entrada com dados simulados.
+  **Ação de Cadastro:** Simulamos o clique no botão "Salvar" para enviar o formulário.  
+  **Verificação do Cadastro:** Usamos waitFor para garantir que a função cadastrarEstacao foi chamada com os parâmetros corretos.  
+  **Verificação dos Campos:** Checamos se os campos de entrada foram limpos após o envio, validando o comportamento esperado do componente após o cadastro.
 
 **5. Melhorias Contínuas**
 
