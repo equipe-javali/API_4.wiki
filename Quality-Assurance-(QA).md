@@ -37,15 +37,14 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 1. **Quantidade de requisitos atendidos**
   * Descrição: Percentual de requisitos cumpridos com sucesso durante a sprint.
   * Indicador: _`(Número de requisitos atendidos / Total de requisitos) * 100`_
-  * Exemplo:
-
-![Quantidade de Testes de Ponto por Pessoa na 1ª Sprint](https://github.com/user-attachments/assets/084b9951-a465-4efa-a32e-a1e3e2c15695)
-
 
 ### Métricas do Objetivo da Equipe
 1. **Participação equilibrada no projeto**:
   * Descrição: Percentual que indica o equilíbrio da participação dos membros no projeto, baseado no número de commits realizados.
   * Indicador: _`(1 - ( ∑((Commits_Membro - Média_Commits) / Média_Commits * 100) / Total_Membros)) * 100`_
+  * Exemplo:
+
+![Quantidade de Testes de Ponto por Pessoa na 1ª Sprint](https://github.com/user-attachments/assets/084b9951-a465-4efa-a32e-a1e3e2c15695)
 
 ### Métricas para Atendimento do Requisito
 1. **Taxa de Detecção Precoce de Bugs**
