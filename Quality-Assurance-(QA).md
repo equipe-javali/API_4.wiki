@@ -37,7 +37,9 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 1. **Quantidade de requisitos atendidos**
   * Descrição: Percentual de requisitos cumpridos com sucesso durante a sprint.
   * Indicador: _`(Número de requisitos atendidos / Total de requisitos) * 100`_
-  * Exemplo: ![Quantidade de Testes de Ponto por Pessoa na 1ª Sprint](https://github.com/user-attachments/assets/27424d91-f71f-43a1-9e8e-d1f0469da578)
+  * Exemplo:
+
+![Quantidade de Testes de Ponto por Pessoa na 1ª Sprint](https://github.com/user-attachments/assets/084b9951-a465-4efa-a32e-a1e3e2c15695)
 
 
 ### Métricas do Objetivo da Equipe
