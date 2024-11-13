@@ -54,9 +54,11 @@ Os testes deverão ser independentes uns dos outros, evitando que a falha em um 
 Cada teste deve ser focado em uma única funcionalidade, o que facilita o entendimento e a manutenção. Ademais, é importante manter os testes atualizados, refletindo as mudanças no código-fonte. Sempre que houver alterações no código, os testes unitários devem ser revisados e atualizados, assegurando que continuem testando adequadamente a funcionalidade desejada.  
 Deverão conter mensagens sugestivas, apresentando o que era esperado e qual o retorno que está acontecendo, por exemplo: “Esperava-se 4, mas o retorno é 20”
 * **Armazenamento dos teste:** Os testes serão armazenados na pasta _tests_ dentro da raiz do projeto.
-* **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função, após qualquer alteração significativa no código, para garantir que as correções não introduzam novos erros. 
+* **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função.  
+O testes após qualquer alteração significativa no código serão apenas aqueles que envolvem a parte em desenvolvimento.  
+Os testes completos deverão ser executados antes de cada _pull request_.  
 * **Análise dos Resultados:**  Os resultados serão analisados para identificar erros e realizar as correções necessárias.
-* **Ao encontrar os erros, o time deverá seguir os passos abaixo:**  
+* **Ao encontrar os erros, o desenvolvedor deverá seguir os passos abaixo:**  
     1. Executar novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
     2. Analisar as causas do erro, a partir de logs e mensagens de erro para entender o contexto.    
     3. Verificar se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.    
