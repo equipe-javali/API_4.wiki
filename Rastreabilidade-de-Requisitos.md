@@ -53,17 +53,17 @@ As **User Stories** são criadas a partir dos requisitos funcionais e não funci
 
 [Backlog Total](https://github.com/equipe-javali/API_4?tab=readme-ov-file#backlog-total)
 
-## Definição de Pronto (DoD)
+## Definição de Pronto (DoR)
 
-A **Definição de Pronto (DoD)** é a lista de atividades que uma funcionalidade precisa passar para ser considerada completa e pronta para ser lançada.
-
-[DoD](https://github.com/equipe-javali/API_4/wiki/Planejamento#dod)
-
-## Definição de Feito (DoR)
-
-A **Definição de Feito (DoR)** garante que uma user story tem todos os detalhes necessários antes de começar a ser desenvolvida.
+A **Definição de Pronto (DoR)** garante que uma user story tem todos os detalhes necessários antes de começar a ser desenvolvida.
 
 [DoR](https://github.com/equipe-javali/API_4/wiki/Planejamento#dor)
+
+## Definição de Feito (DoD)
+
+A **Definição de Feito (DoD)** é a lista de atividades que uma funcionalidade precisa passar para ser considerada completa e pronta para ser lançada.
+
+[DoD](https://github.com/equipe-javali/API_4/wiki/Planejamento#dod)
 
 ## Sprint
 
