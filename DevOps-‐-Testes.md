@@ -51,7 +51,8 @@ Utilizamos testes unitários para verificar o comportamento individual de cada c
 
 * **Criação de Testes:** Os testes unitários serão criados pelo desenvolvedor responsável por cada função importante, visando verificar se o código está funcionando como esperado.
 Os testes deverão ser independentes uns dos outros, evitando que a falha em um teste afete outros testes. O nome deverá seguir o padrão: **_nomedafuncaotestada.test.tsx_**.  
-Cada teste deve ser focado em uma única funcionalidade, o que facilita o entendimento e a manutenção. Ademais, é importante manter os testes atualizados, refletindo as mudanças no código-fonte. Sempre que houver alterações no código, os testes unitários devem ser revisados e atualizados, assegurando que continuem testando adequadamente a funcionalidade desejada. 
+Cada teste deve ser focado em uma única funcionalidade, o que facilita o entendimento e a manutenção. Ademais, é importante manter os testes atualizados, refletindo as mudanças no código-fonte. Sempre que houver alterações no código, os testes unitários devem ser revisados e atualizados, assegurando que continuem testando adequadamente a funcionalidade desejada.  
+Deverão conter mensagens sugestivas, apresentando o que era esperado e qual o retorno que está acontecendo, por exemplo: “Esperava-se 4, mas o retorno é 20”
 * **Armazenamento dos teste:** Os testes serão armazenados na pasta _tests_ dentro da raiz do projeto.
 * **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função, após qualquer alteração significativa no código, para garantir que as correções não introduzam novos erros. 
 * **Análise dos Resultados:**  Os resultados serão analisados para identificar erros e realizar as correções necessárias.
