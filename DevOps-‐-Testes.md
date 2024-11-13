@@ -1,6 +1,6 @@
 # Testes
 
-Este documento descreve os testes planejados para o sistema, com o objetivo de assegurar que a aplicação seja confiável, segura e de alta qualidade.
+Este documento descreve a aplicação dos testes, com o objetivo de assegurar que a aplicação seja confiável, segura e de alta qualidade.
 Os testes foram divididos em duas categorias principais: **testes unitários** e **testes de integração**.  
 
 ## Índice
@@ -18,6 +18,8 @@ Os testes foram divididos em duas categorias principais: **testes unitários** e
 **1. Introdução**
 
 Este documento detalha a estratégia de testes unitários, com foco em identificar e corrigir erros existentes para garantir a qualidade do código e a estabilidade da aplicação. 
+Os testes unitários são responsáveis por testar a menor unidade do nosso software de maneira isolada. Nesse caso, consideraremos as funções como menor unidade.  
+Esses testes validam o comportamento esperado de uma função: dada uma determinada execução espera-se uma saída.
 
 **2. Ferramentas e Tecnologias**
 
@@ -32,6 +34,9 @@ Utilizamos as seguintes ferramentas e tecnologias:
 
 **3. Estratégia de Testes Corretivos**
 
+A estratégia adotada é baseada em testes corretivos. 
+
+
 **3.1. Identificação de Erros**
 
 Nosso objetivo principal é identificar erros existentes no código para garantir a qualidade da aplicação. Para isso, seguimos estes passos:
@@ -44,10 +49,13 @@ Nosso objetivo principal é identificar erros existentes no código para garanti
 
 Utilizamos testes unitários para verificar o comportamento individual de cada componente da aplicação:
 
-* **Criação de Testes:** Desenvolvemos testes unitários para cada função ou componente importante da API, visando verificar se o código está funcionando como esperado.
-* **Execução de Testes:**  Executamos os testes unitários continuamente após qualquer alteração no código, para garantir que as correções não introduzam novos erros. Os testes serão executados pelo desenvolvedor responsável pelo componente, antes de cada _pull request_.
-* **Análise dos Resultados:**  Analisamos os resultados dos testes para identificar erros e realizar as correções necessárias.
-* **Ao encontrar os erros, seguiremos os seguintes passos:**  
+* **Criação de Testes:** Os testes unitários serão criados pelo desenvolvedor responsável por cada função importante, visando verificar se o código está funcionando como esperado.
+Os testes deverão ser independentes uns dos outros, evitando que a falha em um teste afete outros testes. O nome deverá seguir o padrão: **_nomedafuncaotestada.test.tsx_**.  
+Cada teste deve ser focado em uma única funcionalidade, o que facilita o entendimento e a manutenção. Ademais, é importante manter os testes atualizados, refletindo as mudanças no código-fonte. Sempre que houver alterações no código, os testes unitários devem ser revisados e atualizados, assegurando que continuem testando adequadamente a funcionalidade desejada. 
+* **Armazenamento dos teste:** Os testes serão armazenados na pasta _tests_ dentro da raiz do projeto.
+* **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função, após qualquer alteração significativa no código, para garantir que as correções não introduzam novos erros. 
+* **Análise dos Resultados:**  Os resultados serão analisados para identificar erros e realizar as correções necessárias.
+* **Ao encontrar os erros, o time deverá seguir os passos abaixo:**  
     1. Executar novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
     2. Analisar as causas do erro, a partir de logs e mensagens de erro para entender o contexto.    
     3. Verificar se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.    
