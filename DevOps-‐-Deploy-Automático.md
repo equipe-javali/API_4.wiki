@@ -1,20 +1,31 @@
-## Visão geral
+# Visão geral
 
-Essa sessão tem foco em mostrar as etapas do deploy automático da aplicação utilizando o GitHub Actions junto a uma instância EC2 na AWS. O processo consiste em configurar uma pipeline que assegura que mudanças no código sejam disponibilizadas no ambiente de produção de forma automática, melhorando o fluxo de entrega e reduzindo erros humanos nos processos de build e deploy das versões.
+O processo de deploy automático foi pensado de forma a possibilitar a escalabilidade do sistema como um todo durante sua vida útil, melhorar a frequência de deploys e garantir a consistência no ambiente de produção. Esse modelo reduz significativamente a possibilidade de erro humano durante as etapas de build e deploy.
 
+## Ambientes de deploy
 
-## Ambiente de deploy
+O sistema é dividido em 3 ambientes:
+* Amazon AWS: Back-end | Redis
+* Vercel: Front-end
+* Neon.tech: PostgreSQL
 
-Os pontos chave sobre o ambiente em que a aplicação será disponibilizada são:
-* O deploy é feito e uma máquina rodando o sistema operacional Linux Ubuntu.
-* O firewall na AWS é configurado para liberar a porta 3001 que é utilizada pela aplicação.
+## Linux
 
+As máquinas na AWS utilizam o sistema operacional Linux Ubuntu, a escolha pelo Linux foi feita pelo fato de ser o sistema operacional que o cliente já utilizava em seus ambientes na Amazon AWS. A distribuição Ubuntu foi escolhida por ser um sistema amplamente utilizado em servidores e por ser bem suportado pela maioria das ferramentas e aplicações modernas.
 
-## Pré-requisitos
+## AWS
 
-Como pré-requisitos, temos as chaves de acesso a instância em que o deploy será efetuado, essas são chaves utilizadas para fazer a conexão via SSH na máquina e são configuradas nos segredos do GitHub Actions.
-Sem elas, a pipeline do GitHub Actions não consegue fazer a conexão com a máquina para executar as etapas necessárias.
+A AWS foi escolhida para o deploy do back-end e do banco de dados não relacional Redis por, além de ser um ambiente já utilizado pelo cliente, ser flexivel e escalável quanto aos recursos de hardware e rede e proporcionar maior controle das máquinas utilizadas pela aplicação. O modelo de cobrança da AWS também é de importante consideração, pois pagamos pelos recursos utilizados, e podemos aumentar e diminuir esses recursos conforme a demanda do sistema.
 
+O Redis foi escolhido para armazenar dados temporários devido à sua capacidade de fornecer alta performance e baixa latência em operações de leitura e gravação. O Redis garante que informações críticas, como as últimas medições das estações sejam acessadas de forma rápida e eficiente. Hospedamos o Redis também em uma máquina na AWS, pois será acessado somente pelo back-end e poderá usufruir da escalabilidade.
+
+## Vercel
+
+O Vercel foi escolhido para o deploy do front-end React devido à sua integração direta com o framework e à simplicidade no processo de deploy. O Vercel é altamente escalável devido ao seu modelo de serverless. O Vercel cuida da infraestrutura automaticamente, servindo o frontend com base na demanda permitindo que o conteúdo estático seja entregue a partir de servidores mais próximos do usuário, otimizando a entrega de conteúdo e reduzindo a latência. Além disso, o Vercel possui integração contínua que facilita a atualização e o deploy de novas versões sem grandes custos operacionais, o que é um grande benefício em um ambiente de desenvolvimento ágil.
+
+## Neon
+
+A escolha pelo Neon.tech, que oferece um banco de dados PostgreSQL gerenciado, se deve à necessidade de um banco de dados robusto e escalável para armazenar os dados do sistema, como cadastros de estações, sensores, parâmetros, usuários, e também as medições de temperatura, umidade e outros parâmetros medidos pelas estações. O Neon.tech é uma solução moderna e altamente escalável, que garante a facilidade de integração com nossa aplicação, além de ter um gerenciamento simplificado em relação a bancos de dados tradicionais, como instalação e manutenção. Além disso, o PostgreSQL é amplamente utilizado em grandes empresas, o que torna essa escolha ainda mais pertinente em um cenário de crescimento futuro.
 
 ## Processo de Deploy
 
