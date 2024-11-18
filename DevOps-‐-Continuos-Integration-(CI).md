@@ -36,6 +36,7 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 6. **Deploy Automático**
    - Se todas as etapas do pipeline de CI forem bem-sucedidas, o processo de **deploy automático** é acionado.
    - O sistema é atualizado na nuvem, garantindo que a versão mais recente esteja no ar sem intervenção manual.
+   - O processo de deploy automático está detalhado na [documentação de Deploy Automático](./Deploy_Automático.md).
 
 7. **Manutenção da Branch `main`**
    - A branch `main` contém o código estável e pronto para produção.
@@ -47,7 +48,6 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 ## Configuração do Pipeline de CI no GitHub Actions
 
 A configuração do pipeline de CI está localizada no arquivo `.github/workflows/ci.yml`. A seguir, detalhamos as etapas configuradas neste arquivo:
-
 
 ### Descrição das Etapas
 
@@ -66,6 +66,58 @@ A configuração do pipeline de CI está localizada no arquivo `.github/workflow
    - **Simulate Test Success:** Simula a passagem dos testes com um comando `echo`.
    - **Build:** Executa o build do projeto com `npm run build`.
    - **Upload Test Results:** Faz o upload dos resultados dos testes, mesmo que falhem, utilizando `actions/upload-artifact@v3`.
+
+#### Exemplo de Configuração (`.github/workflows/ci.yml`)
+yaml:.github/workflows/ci.yml
+name: CI Pipeline
+on:
+push:
+branches: [ main ]
+pull_request:
+branches: [ main ]
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+name: Checkout code
+uses: actions/checkout@v3
+name: Setup Node.js
+uses: actions/setup-node@v3
+with:
+node-version: '18'
+name: Install dependencies
+run: npm install
+
+## Deploy Automático no Fluxo de CI
+
+Embora a seção de **Deploy Automático** já esteja detalhada na [documentação de Deploy Automático](./Deploy_Automático.md), é importante integrar e compreender como esse processo se encaixa no fluxo de CI. A seguir, descrevemos como o deploy automático é parte integrante do fluxo de CI:
+
+1. **Integração via Pull Request (PR)**
+   - Após a criação e aprovação do PR, o pipeline de CI é acionado.
+
+2. **Execução do Pipeline de CI**
+   - O pipeline realiza as etapas de checkout, configuração, instalação, testes, build e upload de artefatos.
+
+3. **Verificação do Pipeline**
+   - Se todas as etapas do CI forem concluídas com sucesso, o pipeline prossegue para o deploy automático.
+
+4. **Acionamento do Deploy Automático**
+   - O **GitHub Actions** utiliza workflows adicionais ou etapas dentro do mesmo workflow para realizar o deploy.
+   - O deploy automático utiliza configurações estabelecidas no arquivo de deploy (`.github/workflows/deploy.yml`) para atualizar o sistema na nuvem.
+
+5. **Atualização na Nuvem**
+   - O código é implantado nos ambientes de produção configurados (Amazon AWS, Vercel, Neon.tech), garantindo que a versão mais recente esteja disponível para os usuários finais.
+
+6. **Monitoramento e Feedback**
+   - Após o deploy, o sistema é monitorado para garantir que está operando conforme esperado.
+   - Logs e artefatos do build são analisados para identificar possíveis melhorias ou correções futuras.
+
+### Benefícios da Integração do Deploy Automático no Fluxo de CI
+
+- **Consistência:** Garantia de que cada deploy segue os mesmos passos, reduzindo variabilidade e possíveis erros manuais.
+- **Rapidez:** Acelera o processo de entrega de novas funcionalidades e correções para produção.
+- **Escalabilidade:** Facilita a manutenção e expansão do sistema, permitindo que a equipe se concentre no desenvolvimento em vez de nas tarefas de deploy.
+- **Feedback Imediato:** Permite identificar e resolver problemas rapidamente, aumentando a qualidade do software.
 
 ## Considerações Adicionais
 
