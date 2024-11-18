@@ -47,3 +47,41 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 ## Configuração do Pipeline de CI no GitHub Actions
 
 A configuração do pipeline de CI está localizada no arquivo `.github/workflows/ci.yml`. A seguir, detalhamos as etapas configuradas neste arquivo:
+
+
+### Descrição das Etapas
+
+1. **Gatilhos (`on`)**
+   - O pipeline é acionado em eventos de `push` e `pull_request` na branch `main`.
+
+2. **Jobs**
+   - **build:** Define um job chamado `build` que será executado em um ambiente `ubuntu-latest`.
+
+3. **Steps**
+   - **Checkout code:** Utiliza a ação `actions/checkout@v3` para obter o código-fonte do repositório.
+   - **Setup Node.js:** Configura o ambiente Node.js na versão 18 usando `actions/setup-node@v3`.
+   - **Install dependencies:** Instala as dependências do projeto com `npm install`.
+   - **Testes (Comentados):**
+     - As etapas de lint e testes estão atualmente comentadas e substituídas por uma simulação de sucesso.
+   - **Simulate Test Success:** Simula a passagem dos testes com um comando `echo`.
+   - **Build:** Executa o build do projeto com `npm run build`.
+   - **Upload Test Results:** Faz o upload dos resultados dos testes, mesmo que falhem, utilizando `actions/upload-artifact@v3`.
+
+## Considerações Adicionais
+
+- **Branches Existentes:**
+  - `main`: Branch principal para produção no backend e frontend.
+  - `Task-XX`: Branches específicas para cada tarefa.
+
+- **Frequência de Integração:**
+  - Recomenda-se que os desenvolvedores realizem integrações ao menos uma vez por dia para evitar acumulação de mudanças e facilitar a detecção de conflitos.
+
+- **Correções Rápidas:**
+  - Correções emergenciais são realizadas diretamente na branch `main` com commits claramente identificados como `fix`.
+
+## Benefícios da Integração Contínua no Projeto
+
+- **Detecção Precoce de Erros:** Automatizando as verificações a cada integração, é possível identificar e corrigir erros rapidamente.
+- **Automatização do Processo de Build:** Reduz a intervenção manual, aumentando a eficiência e a consistência dos builds.
+- **Facilidade no Deploy:** Com a CI bem configurada, o processo de deploy torna-se mais ágil e menos suscetível a falhas humanas.
+- **Melhoria na Colaboração:** Facilitando a integração frequente, os desenvolvedores colaboram de forma mais eficaz, minimizando conflitos de código.
