@@ -99,6 +99,10 @@ A ligação entre requisitos, user stories, critérios de aceitação e status d
 | --------- | ---------- | ------- | ------------- | ----------- | ------------------------- | --------- |
 | RF01      | US01       | Task-01 | Sprint 1      | Task-01     | Descrição do commit-TG 01 | Completo  |
 
+## Fluxo da Rastreabilidade de Requisitos
+
+![Visual Chart Page Iteration 7](https://github.com/user-attachments/assets/d75e2a8c-36ed-4e20-950e-94120bf8c2c6)
+
 ## Conclusão
 
 A documentação apresentada tem como objetivo fornecer uma visão clara e rastreável dos requisitos do projeto, garantindo que as funcionalidades sejam desenvolvidas de acordo com as expectativas dos usuários. Cada requisito pode ser rastreado, garantindo que o projeto mantenha um alto nível de controle e organização.
