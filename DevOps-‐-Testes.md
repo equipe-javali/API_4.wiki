@@ -83,55 +83,90 @@ Para garantir testes confiáveis e independentes, criamos um ambiente de teste s
 Este exemplo mostra um teste unitário para o componente `CadastroEstacao`. O teste verifica se o componente chama a função `cadastrarEstacao` com os dados corretos e se os campos de entrada são limpos após o envio bem-sucedido.
 
 ```javascript
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { CadastroEstacao } from './CadastroEstacao';
-import { cadastrarEstacao } from '../../services/estacaoServices';
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
+import axios from 'axios';
+import MockAdapter from 'axios-mock-adapter';
+import AlertView from '../components/AlertView';
+import { listarOcorrencia } from '../services/ocorrenciaServices';
+import { listarAlertas } from '../services/alertaServices';
+import { listarEstacoes } from '../services/estacaoServices';
 
-// Mock do serviço de cadastro
-jest.mock('../../services/estacaoServices', () => ({
-  cadastrarEstacao: jest.fn(),
+// Mocking axios
+const mock = new MockAdapter(axios);
+
+// Mocking the services
+jest.mock('../services/ocorrenciaServices', () => ({
+  listarOcorrencia: jest.fn(),
 }));
 
-describe('CadastroEstacao', () => {
-  it('deve chamar a função cadastrarEstacao com os dados corretos e limpar os campos após o envio', async () => {
-    // Configura o mock para retornar uma resposta bem-sucedida
-    cadastrarEstacao.mockResolvedValue({
+jest.mock('../services/alertaServices', () => ({
+  listarAlertas: jest.fn(),
+}));
+
+jest.mock('../services/estacaoServices', () => ({
+  listarEstacoes: jest.fn(() => Promise.resolve({ data: { rows: [] } })),
+}));
+
+describe('AlertView', () => {
+  beforeAll(() => {
+    process.env.REACT_APP_API_BACK = 'http://localhost:3001';
+  });
+
+  afterEach(() => {
+    mock.reset();
+  });
+
+  test('deve renderizar ocorrências, alertas e estações corretamente', async () => {
+    const mockOcorrencias = {
       data: {
-        id: 1,
-        nome: 'Estação Teste',
-        endereco: 'Rua Teste',
-        latitude: 10,
-        longitude: 20,
-        mac_address: '00:11:22:33:44:55',
-      },
-    });
+        rows: [
+          { id: 1, id_alerta: 1, valor: 10 },
+          { id: 2, id_alerta: 2, valor: 20 }
+        ]
+      }
+    };
+    const mockAlertas = {
+      data: {
+        rows: [
+          { id: 1, nome: 'Alerta 1', id_estacao: 1 },
+          { id: 2, nome: 'Alerta 2', id_estacao: 2 }
+        ]
+      }
+    };
+    const mockEstacoes = {
+      data: {
+        rows: [
+          { id: 1, nome: 'Estação 1' },
+          { id: 2, nome: 'Estação 2' }
+        ]
+      }
+    };
 
-    // Renderiza o componente
-    render(<CadastroEstacao />);
+    (listarOcorrencia as jest.Mock).mockResolvedValue(mockOcorrencias);
+    (listarAlertas as jest.Mock).mockResolvedValue(mockAlertas);
+    (listarEstacoes as jest.Mock).mockResolvedValue(mockEstacoes);
 
-    // Preenche os campos de entrada
-    fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação Teste' } });
-    fireEvent.change(screen.getByPlaceholderText('Digite o MAC adress UID...'), { target: { value: '00:11:22:33:44:55' } });
-    fireEvent.change(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...'), { target: { value: 'Rua Teste' } });
+    render(<AlertView />);
 
-    // Clica no botão de salvar
-    fireEvent.click(screen.getByText('Salvar'));
-
-    // Verifica se a função cadastrarEstacao foi chamada com os dados corretos
     await waitFor(() => {
-      expect(cadastrarEstacao).toHaveBeenCalledWith({
-        nome: 'Estação Teste',
-        endereco: 'Rua Teste',
-        latitude: 10,
-        longitude: 20,
-        mac_address: '00:11:22:33:44:55',
-      });
+      expect(screen.getByText('📢 Estação 1 : Alerta 1 10')).toBeInTheDocument();
+      expect(screen.getByText('📢 Estação 2 : Alerta 2 20')).toBeInTheDocument();
     });
+  });
 
-    // Verifica se os campos foram limpos após o envio
-    expect(screen.getByPlaceholderText('Digite o nome...').value).toBe('');
-    expect(screen.getByPlaceholderText('Digite o MAC adress UID...').value).toBe('');
-    expect(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...').value).toBe('');
+  test('deve lidar com erro na resposta da API', async () => {
+    (listarOcorrencia as jest.Mock).mockRejectedValue(new Error('Erro ao buscar dados'));
+    (listarAlertas as jest.Mock).mockRejectedValue(new Error('Erro ao buscar dados'));
+    (listarEstacoes as jest.Mock).mockRejectedValue(new Error('Erro ao buscar dados'));
+
+    render(<AlertView />);
+
+    await waitFor(() => {
+      const errorMessage = screen.getByTestId('error-message');
+      expect(errorMessage).toBeInTheDocument();
+      expect(errorMessage).toHaveTextContent('Erro ao buscar dados');
+    });
   });
 });
 ``` 
