@@ -34,8 +34,13 @@ Utilizamos as seguintes ferramentas e tecnologias:
 
 **3. Estratégia de Testes Corretivos**
 
-A estratégia adotada é baseada em testes corretivos. 
+Optamos por adotar testes corretivos em vez de uma abordagem TDD (Test-Driven Development) devido às características do projeto e às seguintes razões:  
 
+* **Cenário de Projeto:** O sistema já possui uma base de código consolidada e a prioridade é identificar e corrigir problemas em funcionalidades existentes.  
+* **Foco na Qualidade do Código Atual:** Os testes corretivos nos permitem assegurar que o código existente funcione conforme esperado antes de implementar novas funcionalidades.  
+* **Agilidade na Correção de Erros:** Em projetos com prazos curtos, os testes corretivos permitem um ciclo rápido de identificação e solução de problemas, o que é essencial para entregar resultados de alta qualidade em menor tempo.  
+
+Embora o TDD seja útil para novos projetos ou funcionalidades, a abordagem corretiva é mais eficaz no contexto atual para priorizar a estabilidade da aplicação. 
 
 **3.1. Identificação de Erros**
 
@@ -73,14 +78,26 @@ Os testes completos deverão ser executados antes de cada _pull request_.
 
 Para garantir testes confiáveis e independentes, criamos um ambiente de teste separado:
 
-* **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado, com uma configuração próxima à do ambiente de produção.
+* **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado, numa _branch_ nomeada "Devops-Testes" com uma configuração próxima à do ambiente de produção.
 * **Dados de Teste:** Desenvolvemos dados específicos para testes unitários, de modo que os testes não interfiram na produção.
 
 **4.2. Implementação dos Testes**
 
-**Teste Unitário para Cadastro de Estação**
+**Teste Unitário para Visualização de Alertas**
 
-Este exemplo mostra um teste unitário para o componente `CadastroEstacao`. O teste verifica se o componente chama a função `cadastrarEstacao` com os dados corretos e se os campos de entrada são limpos após o envio bem-sucedido.
+Este exemplo demonstra um teste unitário para o componente AlertView, que é responsável por exibir ocorrências, alertas e estações. O teste verifica dois cenários principais:  
+1. Renderização correta dos dados:  
+   - Mock dos serviços de API (ocorrências, alertas e estações)  
+   - Verificação da exibição correta dos dados na interface  
+   - Validação do formato específico da mensagem (emoji + estação + alerta + valor)  
+  
+
+2. Tratamento de erro:  
+   - Simulação de falha nas chamadas da API  
+   - Verificação da exibição da mensagem de erro  
+   - Validação do comportamento do componente em caso de erro  
+  
+**Exemplo de implementação:**
 
 ```javascript
 import React from 'react';
@@ -173,12 +190,19 @@ describe('AlertView', () => {
 
 **Explicação do Teste:**  
 
-  **Mock do Serviço:** Mockamos cadastrarEstacao para garantir que o teste não faça uma chamada real à API, mas sim simule uma resposta bem-sucedida.  
-  **Renderização do Componente:** Renderizamos o componente CadastroEstacao isoladamente, sem outros componentes ou contexto externo.  
-  **Simulação de Entrada de Dados:** Preenchemos os campos de entrada com dados simulados.  
-  **Ação de Cadastro:** Simulamos o clique no botão "Salvar" para enviar o formulário.  
-  **Verificação do Cadastro:** Usamos waitFor para garantir que a função cadastrarEstacao foi chamada com os parâmetros corretos.  
-  **Verificação dos Campos:** Checamos se os campos de entrada foram limpos após o envio, validando o comportamento esperado do componente após o cadastro.
+  * **Mock do Serviço:** Mockamos as funções `listarOcorrencia`, `listarAlertas` e `listarEstacoes` para evitar chamadas reais à API, simulando respostas específicas, sejam dados válidos ou erros.  
+  * **Renderização do Componente:** Renderizamos o componente _AlertView_ isoladamente, sem interferência de outros componentes ou do contexto externo.  
+  * **Cenário 1: Renderização Correta dos Dados** Simulamos respostas bem-sucedidas das APIs e verificamos se os dados fornecidos são exibidos corretamente na interface. Exemplo: O teste valida que as ocorrências, alertas e estações são renderizados no formato esperado, como: `📢 Estação 1 : Alerta 1 10`.  
+  * **Cenário 2: Tratamento de Erros:** Simulamos falhas nas chamadas às APIs e verificamos se o componente exibe uma mensagem de erro apropriada. Exemplo: Garantimos que, em caso de erro, o componente exibe um elemento específico com a mensagem: `"Erro ao buscar dados"`.  
+
+**Resposta do teste:**  
+![image](https://github.com/user-attachments/assets/f2bb0151-e020-4a88-a18c-d3c856f07902)
+![image](https://github.com/user-attachments/assets/d0d03216-f3d5-4939-bcff-5c2ac943bc9b)
+
+
+   
+
+
 
 <span id='integracao'>
 
