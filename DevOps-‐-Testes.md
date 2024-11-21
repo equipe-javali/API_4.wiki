@@ -61,7 +61,7 @@ Deverão conter mensagens sugestivas, apresentando o que era esperado e qual o r
 * **Armazenamento dos teste:** Os testes serão armazenados na pasta **_tests_** dentro da raiz do projeto.
 * **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função.  
 Os testes realizados após qualquer alteração significativa no código serão apenas aqueles que envolvem a parte em desenvolvimento, usando o comando "**_npm test nomedafuncaotestada.test.tsx_**"  
-Os testes completos serão executados, de forma automatizada, conforme nosso plano de integração contínua.  
+Os testes completos serão executados de forma automatizada, após o _pull request_,  conforme nosso plano de integração contínua.  
 * **Análise dos Resultados:**  Os resultados serão analisados para identificar erros e realizar as correções necessárias.
 * **Ao encontrar os erros, o desenvolvedor deverá seguir os passos abaixo:**  
     1. Executar novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
