@@ -58,10 +58,10 @@ Utilizamos testes unitários para verificar o comportamento individual de cada c
 Os testes deverão ser independentes uns dos outros, evitando que a falha em um teste afete outros testes. O nome deverá seguir o padrão: **_nomedafuncaotestada.test.tsx_**.  
 Cada teste deve ser focado em uma única funcionalidade, o que facilita o entendimento e a manutenção. Ademais, é importante manter os testes atualizados, refletindo as mudanças no código-fonte. Sempre que houver alterações no código, os testes unitários devem ser revisados e atualizados, assegurando que continuem testando adequadamente a funcionalidade desejada.  
 Deverão conter mensagens sugestivas, apresentando o que era esperado e qual o retorno que está acontecendo, por exemplo: “Esperava-se 4, mas o retorno é 20”
-* **Armazenamento dos teste:** Os testes serão armazenados na pasta _tests_ dentro da raiz do projeto.
+* **Armazenamento dos teste:** Os testes serão armazenados na pasta **_tests_** dentro da raiz do projeto.
 * **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função.  
-O testes após qualquer alteração significativa no código serão apenas aqueles que envolvem a parte em desenvolvimento.  
-Os testes completos deverão ser executados antes de cada _pull request_.  
+Os testes realizados após qualquer alteração significativa no código serão apenas aqueles que envolvem a parte em desenvolvimento, usando o comando "**_npm test nomedafuncaotestada.test.tsx_**"  
+Os testes completos serão executados, de forma automatizada, conforme nosso plano de integração contínua.  
 * **Análise dos Resultados:**  Os resultados serão analisados para identificar erros e realizar as correções necessárias.
 * **Ao encontrar os erros, o desenvolvedor deverá seguir os passos abaixo:**  
     1. Executar novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
@@ -69,7 +69,7 @@ Os testes completos deverão ser executados antes de cada _pull request_.
     3. Verificar se o erro está relacionado a um bug no código, na lógica ou em problemas de configuração do ambiente de teste.    
     4. Corrigir o erro: 
         1. **Erros de Lógica:** Nesse caso o desenvolvedor deverá fazer a correção da lógica.   
-        2. **Erros de Configuração:** Problemas na configuração do ambiente de teste, como banco de dados ou variáveis de ambiente deverão ser relatados à equipe responsável para a devida correção.  
+        2. **Erros de Configuração:** Problemas na configuração do ambiente de teste deverão ser relatados à equipe responsável para a devida correção.  
     5. Após a correção deve-se executar o teste novamente, até que não apresente erro algum.
 
 **4. Implementação**
@@ -78,14 +78,15 @@ Os testes completos deverão ser executados antes de cada _pull request_.
 
 Para garantir testes confiáveis e independentes, criamos um ambiente de teste separado:
 
-* **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado, numa _branch_ nomeada "Devops-Testes" com uma configuração próxima à do ambiente de produção.
+* **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado, numa _branch_ nomeada **_"Devops-Testes"_** com uma configuração próxima à do ambiente de produção.
 * **Dados de Teste:** Desenvolvemos dados específicos para testes unitários, de modo que os testes não interfiram na produção.
 
 **4.2. Implementação dos Testes**
 
 **Teste Unitário para Visualização de Alertas**
 
-Este exemplo demonstra um teste unitário para o componente AlertView, que é responsável por exibir ocorrências, alertas e estações. O teste verifica dois cenários principais:  
+Este exemplo demonstra um teste unitário para o componente AlertView, que é responsável por exibir os alertas gerados no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica dois cenários principais:  
+
 1. Renderização correta dos dados:  
    - Mock dos serviços de API (ocorrências, alertas e estações)  
    - Verificação da exibição correta dos dados na interface  
@@ -192,7 +193,7 @@ describe('AlertView', () => {
 
   * **Mock do Serviço:** Mockamos as funções `listarOcorrencia`, `listarAlertas` e `listarEstacoes` para evitar chamadas reais à API, simulando respostas específicas, sejam dados válidos ou erros.  
   * **Renderização do Componente:** Renderizamos o componente _AlertView_ isoladamente, sem interferência de outros componentes ou do contexto externo.  
-  * **Cenário 1: Renderização Correta dos Dados** Simulamos respostas bem-sucedidas das APIs e verificamos se os dados fornecidos são exibidos corretamente na interface. Exemplo: O teste valida que as ocorrências, alertas e estações são renderizados no formato esperado, como: `📢 Estação 1 : Alerta 1 10`.  
+  * **Cenário 1: Renderização Correta dos Dados:** Simulamos respostas bem-sucedidas das APIs e verificamos se os dados fornecidos são exibidos corretamente na interface. Exemplo: O teste valida que as ocorrências, alertas e estações são renderizados no formato esperado, como: `📢 Estação 1 : Alerta 1 10`.  
   * **Cenário 2: Tratamento de Erros:** Simulamos falhas nas chamadas às APIs e verificamos se o componente exibe uma mensagem de erro apropriada. Exemplo: Garantimos que, em caso de erro, o componente exibe um elemento específico com a mensagem: `"Erro ao buscar dados"`.  
 
 **Resposta do teste:**  
