@@ -119,10 +119,9 @@ jobs:
 name: CI Backend Integration Tests
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC
+  workflow_dispatch:       # Permite acionamento manual do workflow
 
 jobs:
   test-unit:
