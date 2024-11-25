@@ -33,26 +33,54 @@ As atividades relacionadas ao QA, incluem garantir a qualidade das práticas té
 
 A definição de métricas é essencial para monitorar e garantir a qualidade de cada etapa no desenvolvimento de software. Elas proporcionam uma base objetiva para avaliar o desempenho das práticas implementadas e identificar áreas de melhoria. Abaixo estão as métricas propostas para cada um dos processos mencionados.
 
-### Métricas do Objetivo do Produto
-1. **Quantidade de requisitos atendidos**
+### Métricas de resultado
+1. **Quantidade de requisitos atendidos por sprint**
   * Descrição: Percentual de requisitos cumpridos com sucesso durante a sprint.
-  * Indicador: _`(Número de requisitos atendidos / Total de requisitos) * 100`_
+  * Indicador: _`(Número de requisitos atendidos / Total de requisitos prometidos) * 100`_
+  * Importância: Avalia a capacidade da equipe de entregar os requisitos prometidos no prazo
+
+2. **Quantidade média de erros por requisições**
+  * Descrição: Percentual de requisitos com erros ao durante a sprint.
+  * Indicador: _`(Requisições com erros / Total de requisições) * 100`_
+  * Importância: Ajuda a identificar a qualidade das entregas realizadas
+
+### Métricas para Atendimento do Requisito
+1. **Velocidade de Entrega**
+  * Descrição: Percentual de pontos entregues em relação ao planejado por sprint.
+  * Indicador: _`(Número de pontos de historia / Total de pontos de historia) / Total de sprint * 100`_
+  * Importância: Ajuda a medir a capacidade da equipe de entregar as funcionalidades previstas no prazo.
+
+2. **Taxa de Detecção Precoce de Bugs**
+  * Descrição: Percentual de bugs detectados nas fases de testes unitários, antes da fase de integração.
+  * Indicador: _`(Número de bugs detectados em testes unitários / Total de bugs detectados) * 100`_
+  * Importância: Indica a qualidade dos testes unitários e reduz retrabalhos e custos com correções.
+
+3. **Taxa de Passagem de Testes de Integração**
+  * Descrição: Percentual de testes de integração bem-sucedidos dentro do ciclo atual.
+  * Indicador: _`(Número de testes de integração bem-sucedidos / Total de testes de integração) * 100`_
+  * Importância: Indica a qualidade e a confiabilidade dos testes de integração do sistema.
 
 ### Métricas do Objetivo da Equipe
 1. **Participação equilibrada no projeto**:
-  * Descrição: Percentual que indica o equilíbrio da participação dos membros no projeto, baseado no número de pontos realizados.
+  * Descrição: Mede a equidade da participação de cada membro da equipe.
   * Indicador: _`(1 - ( ∑((Pontos_Membro - Média_Membro) / Média_Membro * 100) / Total_Membros)) * 100`_
-  * Exemplo:
+  * Importância: Garanti que todos contribuíram de maneira justa para o progresso do projeto.
 
-![Quantidade de Testes de Ponto por Pessoa na 1ª Sprint](https://github.com/user-attachments/assets/084b9951-a465-4efa-a32e-a1e3e2c15695)
+2. **Eficiência do Fluxo**
+  * Descrição: Percentual de tempo ativo de trabalho em relação ao tempo total da sprint.
+  * Indicador: _`(Tempo produtivo / Total de tempo da sprint) * 100`_
+  * Importância: Ajuda a medir a produtividade e eliminar tempos ociosos.
 
-### Métricas para Atendimento do Requisito
-1. **Taxa de Detecção Precoce de Bugs**
-  * Descrição: Percentual de bugs identificados nos testes unitários, antes de chegarem à fase de integração.
-  * Indicador: _`(Número de bugs detectados em testes unitários / Total de bugs detectados) * 100`_
-2. **Taxa de Passagem de Testes de Integração**
-  * Descrição: Percentual de testes de integração que são concluídos sem falhas.
-  * Indicador: _`(Número de testes de integração bem-sucedidos / Total de testes de integração) * 100`_
+### Métricas de Conformidade
+1. **Cumprimento de Prazos**
+  * Descrição: Percentual de tarefas ou funcionalidades concluídas dentro do prazo estabelecido na sprint.
+  * Indicador: _`(Tarefas ou funcionalidades dentro do prazo / Total de tarefas ou funcionalidades da sprint) * 100`_
+  * Importância: Refleti a pontualidade da equipe na entrega de funcionalidades.
+
+2. **Conformidade com Padrões**
+  * Descrição: Percentual de código e processos que atendem aos padrões definidos.
+  * Indicador: _`(Código dentro do padrão / Total de códigos) * 100`_
+  * Importância: Refleti a conformidade da equipe com os padrões Estabelecidos.
 
 ## Plano de Garantia de Qualidade do Software
 
