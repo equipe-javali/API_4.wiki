@@ -53,11 +53,11 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
    - **Pipelines Separados para Backend e Frontend**:
      - **Backend (`API_4_BACK`)**
        - **Testes Unitários**: Executados em cada pull request.
-       - **Testes de Integração**: Executados em pushs para a `main` ou em uma frequência menor (ex.: nightly builds).
+       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
        - **Build e Análise de Código**: Compila o código TypeScript e executa análises de qualidade com o SonarCloud.
      - **Frontend (`API_4_FRONT`)**
        - **Testes Unitários**: Executados em cada pull request.
-       - **Testes de Integração**: Executados em pushs para a `main` ou em uma frequência menor.
+       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
        - **Build e Análise de Código**: Compila o código React e, opcionalmente, executa ferramentas como ESLint e Prettier.
 
 6. **Deploy Automático**
@@ -264,10 +264,9 @@ jobs:
 name: CI Frontend Integration Tests
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC
+  workflow_dispatch:       # Permite acionamento manual do workflow
 
 jobs:
   test-unit:
