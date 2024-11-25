@@ -6,8 +6,8 @@ Para este projeto os documentos foram divididos em 3 categorias, que fazem senti
 ## Documentos de produto
 | Documento | Responsável |
 | --------- | ----------- |
-| Tutorial escrito para alunos do ensino médio | Dev Team - Equipe do front |
-| Relatório exportados | Dev Team - Equipe do backend |
+| Tutorial escrito para alunos do ensino médio | Dev Team - Equipe Frontend |
+| Relatório exportados | Dev Team - Equipe Backend |
 | [Requisitos](https://github.com/equipe-javali/API_4?tab=readme-ov-file#clipboard-requisitos-funcionais) | PO, DevOps Requisito e cliente |
 
 
