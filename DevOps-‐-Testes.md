@@ -209,69 +209,409 @@ describe('AlertView', () => {
 
 ## Testes de Integração
 
-### 1. Introdução
+### 1. Contexto do Projeto
 
-Este documento apresenta o relatório de testes de integração realizados para a API 4, um sistema de coleta de dados de estações meteorológicas desenvolvido pela equipe Javali. Os testes de integração visam verificar o funcionamento conjunto dos diferentes componentes da API, garantindo que eles interagem corretamente entre si e que o sistema como um todo opera como esperado.
+A **API 4** é responsável por coletar dados de estações meteorológicas, realizando operações como cadastro de dados, monitoramento de condições meteorológicas e geração de alertas. Para garantir que os componentes dessa API funcionem corretamente quando integrados, realizamos uma série de testes de integração, com foco em validar a interação entre as diferentes unidades e a comunicação entre os serviços e o banco de dados.
 
-### 2. Objetivo dos Testes
+### 2. Objetivo dos Testes de Integração
 
-Os testes de integração foram realizados com o objetivo de:
+Os testes de integração têm o objetivo de validar que os componentes da API interagem corretamente entre si, garantindo que os fluxos de dados funcionem como esperado. No caso específico da **API 4**, o foco dos testes foi:
 
-* **Validar a comunicação e interação entre diferentes componentes da API**, como controladores, serviços, repositórios e banco de dados.
-* **Garantir que os dados fluem corretamente entre os diferentes componentes do sistema.**
-* **Simular cenários reais de uso da API**, incluindo diferentes tipos de requisições e fluxos de dados.
-* **Identificar e corrigir erros relacionados à integração entre os componentes**, antes da implementação em produção.
+- Validar o funcionamento da comunicação entre a camada de controle, serviço, repositório e banco de dados.
+- Garantir que dados inseridos na API sejam corretamente persistidos e retornados ao usuário.
+- Testar a exibição de informações dinâmicas, como alertas, após interações com a base de dados.
 
-### 3. Metodologia
+### 3. Descrição dos Testes Realizados
 
-A metodologia utilizada nos testes de integração seguiu os seguintes passos:
+### 3.1 Envio de Dados e Captação Coerente
 
-* **Identificação de Componentes:** Foram selecionados os componentes da API que precisam ser integrados para realizar os testes, incluindo controladores, serviços, repositórios e banco de dados.
-* **Criação de Cenários de Teste:** Foram definidos cenários de teste que simulam diferentes fluxos de dados e interações entre os componentes, incluindo cenários de sucesso e falha.
-* **Implementação de Testes de Integração:** Os cenários de teste foram implementados utilizando o framework Jest e ferramentas de mock para simular o comportamento de componentes externos, como o banco de dados.
-* **Execução dos Testes:** Os testes foram executados em ambiente de integração, que simula o ambiente de produção da API.
-* **Análise dos Resultados:** Os resultados dos testes foram analisados cuidadosamente para identificar erros, falhas, comportamentos inesperados ou inconsistências nos dados.
+- **Objetivo**: Garantir que, após o cadastro de um item (como estação, parâmetro, alerta ou sensor), os dados sejam corretamente capturados e exibidos na listagem.
+- **Cenário de Teste**:
+    - Cadastrar um item (estação, parâmetro, alerta ou sensor).
+    - Após o cadastro, acessar a página de listagem e verificar se o item foi adicionado corretamente.
+- **Resultado Esperado**: O item (estação, parâmetro, alerta ou sensor) deve ser exibido na lista de itens cadastrados.
+- **Falha Esperada**: O item não aparece na listagem após o cadastro, indicando que os dados não foram devidamente capturados ou exibidos.
 
-### 4. Descrição Detalhada dos Testes
+---
 
-#### 4.1. Teste de Integração do Fluxo de Dados de Sensores
+### 3.2 CRUD das Entidades
 
-* **Objetivo:** Validar a integração entre o controlador `SensorDataController`, o serviço `SensorDataService`, o repositório `SensorDataRepository` e o banco de dados.
-* **Cenários de Teste:**
-    * **Caso de Sucesso:** Dados válidos de um sensor são recebidos pelo controlador, processados pelo serviço, persistidos no banco de dados pelo repositório e o controlador retorna uma resposta de sucesso (HttpStatus 201 - Created).
-    * **Caso de Falha: Dados Inválidos:** Dados com formato incorreto ou valores inválidos são recebidos pelo controlador e o serviço retorna um erro (HttpStatus 400 - Bad Request) para o controlador.
-    * **Caso de Falha: Banco de Dados Indisponível:** O serviço não consegue se conectar ao banco de dados e retorna um erro (HttpStatus 500 - Internal Server Error) para o controlador.
+- **Objetivo**: Validar o processo completo de **criação**, **listagem**, **edição** e **exclusão** das entidades, assegurando que todas as operações sejam realizadas de forma consistente.
+- **Cenário de Teste**:
+    - Cadastrar um novo item (ex.: estação, parâmetro, alerta ou sensor).
+    - Verificar se o item aparece corretamente na listagem.
+    - Editar o item cadastrado e verificar se as alterações são refletidas na listagem.
+    - Excluir o item e verificar se ele desaparece da listagem.
+- **Resultado Esperado**:
+    - O item deve ser cadastrado e listado corretamente.
+    - As alterações feitas ao item devem ser refletidas após a edição.
+    - O item deve ser removido da lista após a exclusão.
+- **Falha Esperada**:
+    - Alguma das operações não é realizada corretamente: o item não aparece na lista após o cadastro, não é possível editar as informações, o item não é removido da lista após a exclusão, ou ele permanece visível após a exclusão.
 
-#### 4.2. Teste de Integração do Cálculo da Temperatura Média
+---
 
-* **Objetivo:** Validar a integração entre o serviço `WeatherStationService` e o repositório `SensorDataRepository`.
-* **Cenários de Teste:**
-    * **Caso de Sucesso:** O serviço `WeatherStationService` consulta os dados de temperatura no banco de dados através do repositório e calcula a temperatura média corretamente, retornando o valor para o controlador.
-    * **Caso de Falha: Período Inválido:** O período de cálculo da temperatura média é inválido (data inicial maior que a data final) e o serviço retorna um erro (HttpStatus 400 - Bad Request) para o controlador.
-    * **Caso de Falha: Falta de Dados:** A estação meteorológica não possui dados de temperatura no período especificado e o serviço retorna um erro (HttpStatus 404 - Not Found) para o controlador.
+### 3.3 Integração Geral do Sistema
 
-#### 4.3. Teste de Integração do Envio de Alertas
+- **Objetivo**: Validar o fluxo completo de cadastros das entidades e a interação entre elas, garantindo que o processo de cadastro ocorra na ordem correta e que o alerta seja disparado adequadamente conforme as condições definidas.
+- **Cenário de Teste**:
+    - Cadastrar as entidades na ordem correta: primeiro o parâmetro, depois o sensor, em seguida a estação e, por fim, o alerta.
+    - Cadastrar um alerta com base em uma condição meteorológica (por exemplo, temperatura superior a 30°C).
+    - Monitorar a página inicial para verificar se o alerta é exibido quando as condições são atendidas por uma estação.
+- **Resultado Esperado**:
+    - O alerta deve ser exibido na página inicial sempre que as condições definidas (ex.: temperatura acima de 30°C) forem atendidas por alguma estação.
+- **Falha Esperada**: O alerta não aparece, mesmo que as condições para dispará-lo sejam atendidas por uma estação, indicando uma falha na integração entre os componentes ou na lógica de exibição do alerta.
 
-* **Objetivo:** Validar a integração entre o serviço `AlertService`, o repositório `SensorDataRepository` e o serviço de envio de emails.
-* **Cenários de Teste:**
-    * **Caso de Sucesso:** O serviço `AlertService` monitora os dados de um sensor no banco de dados através do repositório e envia um alerta por email para o usuário cadastrado quando o valor do sensor atinge o valor crítico.
-    * **Caso de Falha: Usuário Inexistente:** O usuário para quem o alerta deve ser enviado não está cadastrado no sistema e o serviço retorna um erro (HttpStatus 404 - Not Found) para o controlador.
-    * **Caso de Falha: Serviço de Email Indisponível:** O serviço de envio de emails está indisponível e o serviço `AlertService` retorna um erro (HttpStatus 500 - Internal Server Error) para o controlador.
+### 4. Ferramentas e Tecnologias Utilizadas
 
-### 5. Resultados dos Testes
+- **Linguagem de Programação**: TypeScript
+- **Framework de Testes**: Jest
+- **Banco de Dados**: PostgreSQL
+- **Gerenciador de Pacotes**: npm
+- **Controle de Versão**: Git
 
-Os testes de integração foram executados com sucesso, atingindo uma cobertura de integração de **[INSERIR PORCENTAGEM DE COBERTURA DE INTEGRACAO]**. Durante a execução dos testes, foram identificados **[INSERIR NÚMERO DE ERROS] erros** e **[INSERIR NÚMERO DE FALHAS] falhas**. Todos os erros e falhas foram corrigidos e os testes reexecutados, garantindo que os componentes da API funcionem corretamente em conjunto.
+### 5. Detalhamento dos Fluxos de Teste
 
-### 6. Discussão
+### 5.1 Envio de Dados e Captação Coerente
 
-Os testes de integração realizados demonstraram a robustez e a confiabilidade do sistema da API 4. A cobertura de integração alcançada é considerada satisfatória, porém, novas implementações de testes de integração serão adicionadas para aumentar a cobertura e garantir que os novos recursos desenvolvidos também sejam testados de forma eficiente.
+- **Objetivo**: Garantir que os dados cadastrados sejam captados corretamente e exibidos de forma consistente na aplicação.
+- **Cenário de Teste**:
+    1. Cadastrar um item (estação, parâmetro, alerta ou sensor) por meio da interface de cadastro.
+    2. Após o cadastro, acessar a página de listagem para verificar se o item foi adicionado corretamente.
+- **Passos**:
+    - Enviar uma requisição de cadastro para um item (por exemplo, cadastrar uma estação meteorológica).
+    - Verificar a resposta para garantir que o item foi cadastrado corretamente, incluindo a atribuição de um identificador único.
+    - Acessar a página de listagem e conferir se o item recém cadastrado aparece corretamente, com todas as informações esperadas.
+- **Resultado Esperado**: O item (estação, parâmetro, alerta ou sensor) deve ser corretamente exibido na página de listagem, com todos os dados relacionados (nome, tipo, etc.).
+- **Falha Esperada**: Caso o item não apareça na listagem ou os dados não estejam corretos, indicando que houve falha na persistência ou exibição dos dados.
+- **Teste:**
 
-### 7. Conclusões
+`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { CadastroEstacao } from './CadastroEstacao';
+import { ListaEstacoes } from './ListaEstacoes'; 
+import { BrowserRouter as Router } from 'react-router-dom';
+import { cadastrarEstacao, listarEstacoes } from '../../services/estacaoServices';
+jest.mock('../../services/estacaoServices', () => ({
+cadastrarEstacao: jest.fn(),
+listarEstacoes: jest.fn(),
+}));`
 
-Os testes de integração realizados foram essenciais para validar a interação entre os componentes da API 4 e garantir que o sistema como um todo opera como esperado.  Os resultados obtidos demonstram a qualidade do sistema e a eficiência do processo de desenvolvimento da equipe Javali.
+`test('Cadastro de estação deve refletir na lista de estações', async () => {
+listarEstacoes.mockResolvedValue({
+data: {
+rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],},});
+cadastrarEstacao.mockResolvedValue({
+data: { id: 2, nome: 'Estação 2', endereco: 'Rua 2', latitude: 30, longitude: 40, mac_address: '66:77:88:99:00:11' },
+});
+render(
+<Router>
+<ListaEstacoes />
+<CadastroEstacao />
+</Router>
+);
+await waitFor(() => screen.getByText('Estação 1'));
+expect(screen.getByText('Estação 1')).toBeInTheDocument();
+fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação 2' } });
+fireEvent.change(screen.getByPlaceholderText('Digite o MAC adress UID...'), { target: { value: '66:77:88:99:00:11' } });
+fireEvent.change(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...'), { target: { value: 'Rua 2' } });
+fireEvent.click(screen.getByText('Salvar'));
+await waitFor(() => screen.getByText('Estação 2'));
+expect(screen.getByText('Estação 2')).toBeInTheDocument();
+expect(screen.getByText('Estação 1')).toBeInTheDocument();
+});`
 
-### 8. Próximos Passos
+---
 
-* **Aumentar a cobertura de testes de integração:**  Os testes de integração existentes serão revisados e ampliados para cobrir mais cenários de uso e interações entre os componentes.
-* **Implementar testes de desempenho:** Serão realizados testes de desempenho para avaliar o desempenho da API em situações de carga real e identificar possíveis gargalos.
-* **Implementar testes de segurança:** Serão realizados testes de segurança para avaliar a vulnerabilidade da API a ataques e garantir a proteção dos dados.
+### 5.2 CRUD das Entidades
+
+- **Objetivo**: Validar que as operações completas de **criação**, **listagem**, **edição** e **exclusão** das entidades (estação, parâmetro, alerta, sensor, etc.) funcionem corretamente e de maneira coesa.
+- **Cenário de Teste**:
+    1. Cadastrar uma nova entidade (ex.: estação meteorológica ou alerta).
+    2. Verificar se a entidade aparece na lista de entidades cadastradas.
+    3. Editar as informações da entidade cadastrada e verificar se a alteração é refletida corretamente.
+    4. Excluir a entidade e confirmar que ela foi removida da lista.
+- **Passos**:
+    - Enviar uma requisição para criar uma nova entidade (ex.: cadastrar um parâmetro ou sensor).
+    - Acessar a página de listagem e confirmar se o item foi listado corretamente.
+    - Realizar uma operação de edição na entidade (ex.: alterar o nome ou outro atributo).
+    - Confirmar se a atualização é refletida na página de listagem.
+    - Excluir a entidade e verificar se ela desaparece corretamente da listagem.
+- **Resultado Esperado**:
+    - O item deve ser corretamente exibido na listagem após o cadastro.
+    - As edições realizadas devem ser refletidas na listagem.
+    - O item excluído não deve mais aparecer na listagem.
+- **Falha Esperada**:
+    - O item não aparece após o cadastro ou não é possível editá-lo ou excluí-lo. Caso o item seja excluído, ele ainda deve aparecer na listagem, o que indicaria uma falha na operação de exclusão.
+- **Teste:**
+
+`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { CadastroEstacao } from './CadastroEstacao';
+import { ListaEstacoes } from './ListaEstacoes';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { cadastrarEstacao, listarEstacoes, editarEstacao, deletarEstacao } from '../../services/estacaoServices';`
+
+`jest.mock('../../services/estacaoServices', () => ({
+cadastrarEstacao: jest.fn(),
+listarEstacoes: jest.fn(),
+editarEstacao: jest.fn(),
+deletarEstacao: jest.fn(),
+}));`
+
+`test('Cadastro de estação deve refletir na lista de estações', async () => {
+listarEstacoes.mockResolvedValue({
+data: {
+rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],},});`
+
+`cadastrarEstacao.mockResolvedValue({
+data: { id: 2, nome: 'Estação 2', endereco: 'Rua 2', latitude: 30, longitude: 40, mac_address: '66:77:88:99:00:11' },`
+
+`});`
+
+`render(
+<Router>
+<ListaEstacoes />
+<CadastroEstacao />
+</Router>
+);`
+
+`await waitFor(() => screen.getByText('Estação 1'));
+expect(screen.getByText('Estação 1')).toBeInTheDocument();`
+
+`fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação 2' } });
+fireEvent.change(screen.getByPlaceholderText('Digite o MAC adress UID...'), { target: { value: '66:77:88:99:00:11' } });
+fireEvent.change(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...'), { target: { value: 'Rua 2' } });
+fireEvent.click(screen.getByText('Salvar'));`
+
+`await waitFor(() => screen.getByText('Estação 2'));
+expect(screen.getByText('Estação 2')).toBeInTheDocument();
+expect(screen.getByText('Estação 1')).toBeInTheDocument();
+});`
+
+`test('Editar estação deve refletir as mudanças na lista de estações', async () => {
+listarEstacoes.mockResolvedValue({
+data: {
+rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],},});`
+
+`editarEstacao.mockResolvedValue({
+data: { id: 1, nome: 'Estação Editada', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' },
+});`
+
+`render(
+<Router>
+<ListaEstacoes />
+<CadastroEstacao />
+</Router>
+);`
+
+`await waitFor(() => screen.getByText('Estação 1'));
+expect(screen.getByText('Estação 1')).toBeInTheDocument();`
+
+`fireEvent.click(screen.getByText('Editar'));
+await waitFor(() => screen.getByText('Estação Editada'));`
+
+`fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação Editada' } });
+fireEvent.click(screen.getByText('Salvar'));`
+
+`await waitFor(() => screen.getByText('Estação Editada'));
+expect(screen.getByText('Estação Editada')).toBeInTheDocument();
+expect(screen.queryByText('Estação 1')).not.toBeInTheDocument();
+});`
+
+`test('Excluir estação deve removê-la da lista de estações', async () => {
+listarEstacoes.mockResolvedValue({
+data: {
+rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],
+},
+});`
+
+`deletarEstacao.mockResolvedValue({
+data: { message: 'Estação deletada com sucesso!' },
+});`
+
+`render(
+<Router>
+<ListaEstacoes />
+<CadastroEstacao />
+</Router>
+);`
+
+`await waitFor(() => screen.getByText('Estação 1'));
+expect(screen.getByText('Estação 1')).toBeInTheDocument();`
+
+`fireEvent.click(screen.getByText('Excluir'));
+await waitFor(() => expect(screen.queryByText('Estação 1')).not.toBeInTheDocument());
+});`
+
+---
+
+### 5.3 Integração Geral do Sistema
+
+- **Objetivo**: Validar a integração e o fluxo de dados entre os componentes, garantindo que a sequência de operações de cadastro (parâmetro → sensor → estação → alerta) funcione conforme esperado e que o alerta seja disparado quando as condições forem atendidas.
+- **Cenário de Teste**:
+    1. Cadastrar um parâmetro (ex.: temperatura).
+    2. Cadastrar um sensor que utilizará o parâmetro cadastrado.
+    3. Cadastrar uma estação e associá-la ao sensor.
+    4. Cadastrar um alerta baseado em uma condição meteorológica (ex.: temperatura superior a 30°C).
+    5. Verificar se, quando a condição do alerta é atendida por uma estação, o alerta é disparado e exibido na página inicial.
+- **Passos**:
+    - Primeiramente, cadastrar o parâmetro (ex.: temperatura).
+    - Criar um sensor, vinculando-o ao parâmetro previamente cadastrado.
+    - Criar uma estação meteorológica e associá-la ao sensor.
+    - Cadastrar um alerta com a condição de que a temperatura seja superior a 30°C.
+    - Criar uma estação meteorológica com uma temperatura superior a 30°C.
+    - Monitorar a página inicial para verificar se o alerta é exibido quando a condição for atendida.
+- **Resultado Esperado**:
+    - O alerta deve ser exibido na página inicial quando a temperatura da estação ultrapassar o limite definido no alerta (ex.: temperatura acima de 30°C).
+- **Falha Esperada**:
+    - O alerta não é exibido na página inicial, mesmo quando as condições para dispará-lo são atendidas, indicando que houve falha na lógica de integração entre as entidades e a exibição do alerta.
+- **Teste:**
+
+`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { CadastroParametro } from './CadastroParametro';
+import { CadastroSensor } from './CadastroSensor';
+import { CadastroEstacao } from './CadastroEstacao';
+import { CadastroAlerta } from './CadastroAlerta';
+import { ListaAlertas } from './ListaAlertas';
+import {
+cadastrarParametro,
+listarParametros,
+cadastrarSensor,
+listarSensores,
+cadastrarEstacao,
+listarEstacoes,
+cadastrarAlerta,
+listarAlertas,
+} from '../../services/alertaServices';`
+
+`// Mock dos serviços de API
+jest.mock('../../services/alertaServices', () => ({
+cadastrarParametro: jest.fn(),
+listarParametros: jest.fn(),
+cadastrarSensor: jest.fn(),
+listarSensores: jest.fn(),
+cadastrarEstacao: jest.fn(),
+listarEstacoes: jest.fn(),
+cadastrarAlerta: jest.fn(),
+listarAlertas: jest.fn(),
+}));`
+
+`test('Cadastro integrado (parâmetro → sensor → estação → alerta) validando relações', async () => {`
+
+`// Mock dos dados iniciais vazios
+listarParametros.mockResolvedValue({ data: { rows: [] } });
+listarSensores.mockResolvedValue({ data: { rows: [] } });
+listarEstacoes.mockResolvedValue({ data: { rows: [] } });
+listarAlertas.mockResolvedValue({ data: { rows: [] } });`
+
+`// Mock dos cadastros
+cadastrarParametro.mockResolvedValue({
+data: { id: 1, nome: 'Temperatura', unidade_medida: '°C', fator: 1, offset: 0 },
+});
+listarParametros.mockResolvedValueOnce({
+data: { rows: [{ id: 1, nome: 'Temperatura', unidade_medida: '°C' }] },
+});`
+
+`cadastrarSensor.mockResolvedValue({
+data: { id: 1, nome: 'Sensor 1', parametro_id: 1 },
+});
+listarSensores.mockResolvedValueOnce({
+data: { rows: [{ id: 1, nome: 'Sensor 1', parametro_id: 1 }] },
+});`
+
+`cadastrarEstacao.mockResolvedValue({
+data: { id: 1, nome: 'Estação 1', endereco: 'Rua 1', mac_address: '00:11:22:33:44:55' },
+});
+listarEstacoes.mockResolvedValueOnce({
+data: { rows: [{ id: 1, nome: 'Estação 1', mac_address: '00:11:22:33:44:55' }] },
+});`
+
+`cadastrarAlerta.mockResolvedValue({
+data: { id: 1, mensagem: 'Alerta de temperatura alta!', estacao_id: 1, sensor_id: 1 },
+});
+listarAlertas.mockResolvedValueOnce({
+data: {
+rows: [
+{ id: 1, mensagem: 'Alerta de temperatura alta!', estacao_id: 1, sensor_id: 1 },
+],
+},
+});`
+
+`// Render dos componentes
+render(
+<Router>
+<ListaAlertas />
+<CadastroParametro />
+<CadastroSensor />
+<CadastroEstacao />
+<CadastroAlerta />
+</Router>
+);`
+
+`// Cadastro de Parâmetro
+fireEvent.change(screen.getByPlaceholderText('Nome do parâmetro'), {
+target: { value: 'Temperatura' },
+});
+fireEvent.change(screen.getByPlaceholderText('Unidade de medida'), {
+target: { value: '°C' },
+});
+fireEvent.click(screen.getByText('Salvar Parâmetro'));
+await waitFor(() => screen.getByText('Temperatura'));`
+
+`// Cadastro de Sensor (puxa o parâmetro cadastrado)
+await waitFor(() => screen.getByText('Temperatura'));
+fireEvent.change(screen.getByPlaceholderText('Nome do sensor'), {
+target: { value: 'Sensor 1' },
+});
+fireEvent.change(screen.getByLabelText('Parâmetro associado'), {
+target: { value: '1' }, // ID do parâmetro
+});
+fireEvent.click(screen.getByText('Salvar Sensor'));
+await waitFor(() => screen.getByText('Sensor 1'));`
+
+`// Cadastro de Estação (puxa o sensor cadastrado)
+await waitFor(() => screen.getByText('Sensor 1'));
+fireEvent.change(screen.getByPlaceholderText('Nome da estação'), {
+target: { value: 'Estação 1' },
+});
+fireEvent.change(screen.getByPlaceholderText('Endereço'), {
+target: { value: 'Rua 1' },
+});
+fireEvent.change(screen.getByPlaceholderText('MAC address'), {
+target: { value: '00:11:22:33:44:55' },
+});
+fireEvent.change(screen.getByLabelText('Sensor associado'), {
+target: { value: '1' }, // ID do sensor
+});
+fireEvent.click(screen.getByText('Salvar Estação'));
+await waitFor(() => screen.getByText('Estação 1'));`
+
+`// Cadastro de Alerta (puxa a estação e o sensor cadastrados)
+await waitFor(() => screen.getByText('Estação 1'));
+fireEvent.change(screen.getByPlaceholderText('Mensagem do alerta'), {
+target: { value: 'Alerta de temperatura alta!' },
+});
+fireEvent.change(screen.getByLabelText('Estação associada'), {
+target: { value: '1' }, // ID da estação
+});
+fireEvent.change(screen.getByLabelText('Sensor associado'), {
+target: { value: '1' }, // ID do sensor
+});
+fireEvent.click(screen.getByText('Salvar Alerta'));
+await waitFor(() => screen.getByText('Alerta de temperatura alta!'));`
+
+`// Validação do alerta na lista
+expect(screen.getByText('Alerta de temperatura alta!')).toBeInTheDocument();
+expect(screen.getByText('Estação 1')).toBeInTheDocument();
+expect(screen.getByText('Sensor 1')).toBeInTheDocument();
+});`
+
+### 6. Quando Executar os Testes de Integração?
+
+- **Após os Testes Unitários**: Os testes de integração devem ser executados para verificar se as interações entre os módulos estão funcionando corretamente.
+- **Após Merge de Código**: Sempre que um merge for realizado no código, os testes de integração devem ser executados para garantir que a combinação das alterações com o código existente não cause problemas de compatibilidade.
+- **Durante o Desenvolvimento**: Os testes de integração devem ser realizados regularmente durante o desenvolvimento de novas funcionalidades ou alterações significativas.
+
+### 7. Responsáveis pela Execução dos Testes
+
+Os testes de integração devem ser executados pela mesma pessoa que fez o merge, uma vez que ela tem o melhor entendimento do contexto das mudanças. Caso haja falhas, a pessoa responsável pode investigar rapidamente, corrigir problemas e realizar uma nova rodada de testes. Se necessário, outros membros da equipe podem ser envolvidos na correção de problemas específicos.
