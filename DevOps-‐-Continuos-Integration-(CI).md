@@ -16,7 +16,7 @@
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração-1)
             - [Pipeline de Build e Análise de Código](#pipeline-de-build-e-análise-de-código-1)
             - [Pipeline de Deploy do Frontend](#deploy-frontend)
-    - [3. Pipeline de Testes End-to-End (E2E)](#3-pipeline-de-testes-end-to-end-e2e)
+    - [2. Pipeline de Testes Pós-deploy End-to-End (E2E)](#3-pipeline-de-testes-end-to-end-e2e)
 4. [SonarCloud no Fluxo de CI](#sonarcloud-no-fluxo-de-ci)
 5. [Considerações Adicionais](#considerações-adicionais)
 6. [Benefícios da Integração Contínua no Projeto](#benefícios-da-integração-continua-no-projeto)
