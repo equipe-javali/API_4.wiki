@@ -20,7 +20,6 @@
 4. [SonarCloud no Fluxo de CI](#sonarcloud-no-fluxo-de-ci)
 5. [Considerações Adicionais](#considerações-adicionais)
 6. [Benefícios da Integração Contínua no Projeto](#benefícios-da-integração-continua-no-projeto)
-7. [Referências](#referências)
 
 ---
 
@@ -480,9 +479,6 @@ O **SonarCloud** é integrado aos pipelines de CI do backend e frontend para gar
 - **Correções Rápidas**:
   - Correções emergenciais são realizadas diretamente na branch `main` com commits claramente identificados como `fix`.
 
-- **Segurança**:
-  - As chaves e tokens sensíveis devem ser armazenados como [Secrets no GitHub](https://docs.github.com/pt/actions/security-guides/encrypted-secrets) para garantir a segurança durante os processos de build e deploy.
-
 ## Benefícios da Integração Contínua no Projeto
 
 - **Detecção Precoce de Erros**: Automatizando as verificações a cada integração, é possível identificar e corrigir erros rapidamente.
@@ -490,14 +486,6 @@ O **SonarCloud** é integrado aos pipelines de CI do backend e frontend para gar
 - **Facilidade no Deploy**: Com a CI bem configurada, o processo de deploy torna-se mais ágil e menos suscetível a falhas humanas.
 - **Melhoria na Colaboração**: Facilitando a integração frequente, os desenvolvedores colaboram de forma mais eficaz, minimizando conflitos de código.
 - **Qualidade do Código**: Ferramentas como o SonarCloud asseguram que o código mantenha padrões elevados de qualidade e segurança.
-
-## Referências
-
-- [GitHub Actions Documentation](https://docs.github.com/actions)
-- [SonarCloud GitHub Action](https://github.com/SonarSource/sonarcloud-github-action)
-- [Vercel CLI](https://vercel.com/docs/cli)
-- [Cypress Documentation](https://docs.cypress.io)
-- [Encrypted Secrets in GitHub](https://docs.github.com/pt/actions/security-guides/encrypted-secrets)
 
 ---
 
