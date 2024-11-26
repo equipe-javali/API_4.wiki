@@ -361,7 +361,8 @@ jobs:
             echo "Iniciando a aplicação..."
             nohup node build/main.js > output.log 2>&1 &
             echo "Deploy concluído com sucesso."
-          EOF```
+          EOF
+```
 
 #### Deploy Frontend
 (***em desenvolvimento***)
