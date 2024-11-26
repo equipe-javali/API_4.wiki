@@ -7,7 +7,7 @@
 3. [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
-            - [Pipeline de Testes Unitários (integrada à análise de código com **SonarCloud**)] (#pipeline-de-testes-unitários)
+            - [Pipeline de Testes Unitários (integrada à análise de código com **SonarCloud**)](#pipeline-de-testes-unitários)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
             - [Pipeline de Deploy do Backend](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
