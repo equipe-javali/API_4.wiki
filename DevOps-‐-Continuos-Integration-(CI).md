@@ -7,9 +7,8 @@
 3. [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
-            - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários)
+            - [Pipeline de Testes Unitários (integrada à análise de código com [SonarCloud](https://www.sonarsource.com/products/sonarcloud/))](#pipeline-de-testes-unitários)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
-            - [Pipeline de Build e Análise de Código](#pipeline-de-build-e-análise-de-código)
             - [Pipeline de Deploy do Backend](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários-1)
@@ -51,23 +50,23 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
    - **GitHub Actions** monitora a branch `main` para eventos de `push` e `pull_request`.
    - **Pipelines Separados para Backend e Frontend**:
      - **Backend (`API_4_BACK`)**
-       - **Testes Unitários**: Executados em cada pull request.
+       - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
-       - **Build e Análise de Código**: Compila o código TypeScript e executa análises de qualidade com o SonarCloud.
+![image](https://github.com/user-attachments/assets/0c8fede8-4a78-4b64-a78c-d6a40295e0c4)
+
      - **Frontend (`API_4_FRONT`)**
-       - **Testes Unitários**: Executados em cada pull request.
+       - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
-       - **Build e Análise de Código**: Compila o código React e, opcionalmente, executa ferramentas como ESLint e Prettier.
 
 6. **Deploy Automático**
    - **Deploy Separado para Backend e Frontend**:
-     - **Backend**: Deploy automático após aprovação nos testes.
-     - **Frontend**: Deploy automático ou manual após aprovação nos testes.
+     - **Backend**: Deploy automático disparado após aprovação nos testes de integração.
+     - **Frontend**: Deploy automático disparado após aprovação nos testes de integração.
    - **Verificação Pós-Deploy**: Utiliza comandos `curl` para assegurar que os serviços estão respondendo conforme o esperado após o deploy.
 
 7. **Testes End-to-End (E2E)**
    - Implementação de testes E2E para garantir que o frontend está corretamente interagindo com o backend após o deploy.
-   - **Ferramentas Utilizadas**: Cypress ou Selenium.
+   - **Ferramentas Utilizadas**: Cypress.
    - **Execução dos Testes**: Realizados após o deploy de ambos os componentes, garantindo a integração completa do sistema.
 
 8. **Monitoramento e Feedback**
@@ -82,17 +81,19 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 
 ##### Pipeline de Testes Unitários
 
-```yaml:API_4_BACK/.github/workflows/ci-unit-tests.yml
+```yaml:API_4_BACK/.github/workflows/ci-unit-test.yml
 name: CI Unit Tests
 
 on:
+  push:
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
 jobs:
-  test-unit:
+  build-and-test:
     runs-on: ubuntu-latest
-
+    
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -107,9 +108,29 @@ jobs:
 
       - name: Run unit tests
         run: npm run test:unit
-
       - name: Build
         run: npm run build
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results
+          path: test-results.xml
+
+  sonarcloud:
+    name: SonarQube Cloud
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
 ##### Pipeline de Testes de Integração
@@ -122,30 +143,10 @@ on:
     - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC
   workflow_dispatch:       # Permite acionamento manual do workflow
 
-jobs:
-  test-unit:
-    name: Testes Unitários
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run unit tests
-        run: npm run test:unit
-
+  jobs:
   test-integration:
     name: Testes de Integração
     runs-on: ubuntu-latest
-    needs: test-unit
 
     steps:
       - name: Checkout code
@@ -161,69 +162,9 @@ jobs:
 
       - name: Run integration tests
         run: npm run test:integration
-```
-
-##### Pipeline de Build e Análise de Código
-
-```yaml:API_4_BACK/.github/workflows/ci-build-analyze.yml
-name: CI Backend Build and SonarCloud Analysis
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  build:
-    name: Build Backend
-    runs-on: ubuntu-latest
-    needs: [test-unit, test-integration]
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
 
       - name: Build
         run: npm run build
-
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v3
-        with:
-          name: backend-build
-          path: build/
-
-  sonarcloud:
-    name: Análise de Código com SonarCloud
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
 #### Frontend (`API_4_FRONT`)
