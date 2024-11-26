@@ -53,7 +53,6 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
-
      - **Frontend (`API_4_FRONT`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
