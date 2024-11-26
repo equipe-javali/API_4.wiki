@@ -8,12 +8,12 @@
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários)
-            - [Pipeline de análise de código **SonarCloud**](#pipeline-sonarcloud)
+            - [Pipeline de análise de código SonarCloud](#pipeline-sonarcloud)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
             - [Pipeline de Deploy do Backend](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários-1)
-            - [Pipeline de análise de código **SonarCloud**](#pipeline-sonarcloud-1)
+            - [Pipeline de análise de código SonarCloud](#pipeline-sonarcloud-1)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração-1)
             - [Pipeline de Deploy do Frontend](#deploy-frontend)
     - [2. Pipeline de Testes Pós-deploy End-to-End (E2E)](#3-pipeline-de-testes-end-to-end-e2e)
@@ -40,6 +40,7 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
    - As tarefas no Taiga são atribuídas aos desenvolvedores responsáveis.
 
 3. **Desenvolvimento em Branches de Tarefa**
+   - Trabalhamos com uma estrutura de branches trunk-based.
    - Cada desenvolvedor cria uma branch específica para a tarefa, identificada pelo nome, por exemplo, `Task-77`.
    - O desenvolvimento da funcionalidade acontece nessa branch, com commits frequentes que refletem o progresso.
 
@@ -53,12 +54,12 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
      - **Backend (`API_4_BACK`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
-       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. A execução automática diária pode ser comentada conforme as necessidades da equipe de desenvolvimento. Assim, os desenvolvedores determinam quando o todo código a ser testado no teste de integração está pronto e acionam o teste manualmente na aba Github Actions:
+       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. A execução automática diária pode ser comentada conforme as necessidades da equipe de desenvolvimento. Assim, os desenvolvedores determinam quando todo código a ser testado no teste de integração está pronto e acionam o teste manualmente pela aba Github Actions:
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
      - **Frontend (`API_4_FRONT`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
-       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. Configurados da mesma forma que os testes de integração do backend. Cabe aos desenvolvedores usar a configuração automática ou manual de forma adequada. O acionamento manual pode ser feito na aba Github Actions:
+       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. Configurados da mesma forma que os testes de integração do backend. Cabe aos desenvolvedores usar a configuração automática ou manual de forma adequada. O acionamento manual pode ser feito pela aba Github Actions:
 ![AcionManualFront_Integration_Tests](https://github.com/user-attachments/assets/27471df4-4e4e-4fd3-9659-19c11d736cd4)
 6. **Deploy Automático**
    - **Deploy Separado para Backend e Frontend**:
@@ -67,7 +68,7 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
    - **Verificação Pós-Deploy**: Utiliza comandos `curl` para assegurar que os serviços estão respondendo conforme o esperado após o deploy.
 
 7. **Testes End-to-End (E2E)**
-   - Implementação de testes E2E para garantir que o frontend está corretamente interagindo com o backend após o deploy.
+   - Implementação de testes E2E para garantir que o frontend está interagindo corretamente com o backend após o deploy.
    - **Ferramentas Utilizadas**: Cypress.
    - **Execução dos Testes**: Realizados após o deploy de ambos os componentes, garantindo a integração completa do sistema.
 
@@ -164,7 +165,7 @@ name: CI Backend Integration Tests
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC
+    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC - COMENTE SE NECESSÁRIO
   workflow_dispatch:       # Permite acionamento manual do workflow
 
   jobs:
@@ -199,12 +200,18 @@ on:
 name: CI Frontend Unit Tests
 
 on:
+  push:
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
 jobs:
   test-unit:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: api4  # Define o diretório de trabalho padrão
 
     steps:
       - name: Checkout code
@@ -220,6 +227,9 @@ jobs:
 
       - name: Run unit tests
         run: npm run test:unit
+
+      - name: Build
+        run: npm run build
 ```
 
 ##### Pipeline SonarCloud
@@ -270,33 +280,17 @@ name: CI Frontend Integration Tests
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC
+    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC - COMENTE SE NECESSÁRIO
   workflow_dispatch:       # Permite acionamento manual do workflow
 
 jobs:
-  test-unit:
-    name: Testes Unitários
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run unit tests
-        run: npm run test:unit
-
   test-integration:
     name: Testes de Integração
     runs-on: ubuntu-latest
-    needs: test-unit
+
+    defaults:
+      run:
+        working-directory: api4  # Define o diretório de trabalho padrão
 
     steps:
       - name: Checkout code
@@ -312,6 +306,9 @@ jobs:
 
       - name: Run integration tests
         run: npm run test:integration
+
+      - name: Build
+        run: npm run build
 ```
 
 ### 2. Pipeline de Deploy Automático
@@ -319,42 +316,54 @@ jobs:
 #### Deploy Backend
 
 ```yaml:API_4_BACK/.github/workflows/deploy.yml
-name: Deploy Backend
+name: Deploy
 
 on:
-  push:
-    branches: [ main ]
-  workflow_dispatch: # Permite o deploy manual
+  workflow_run:
+    workflows: ["CI Backend Integration Tests"]  # Nome exato do workflow de CI
+    types:
+      - completed
 
 jobs:
   deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.5.4
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      - name: Deploy to Production
+      - name: SSH Setup
         run: |
-          ssh ubuntu@${{ secrets.AWS_HOST }} 'bash -s' <<'EOF'
-            cd /path/to/API_4_BACK
+          mkdir -p ~/.ssh
+          echo "${{ secrets.AWS_SSH_PUB_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          echo "StrictHostKeyChecking no" >> ~/.ssh/config
+          echo "Host *" >> ~/.ssh/config
+          echo "    ServerAliveInterval 20" >> ~/.ssh/config
+          echo "    TCPKeepAlive no" >> ~/.ssh/config
+          eval "$(ssh-agent -s)"
+          ssh-add ~/.ssh/id_rsa
+
+      - name: Deploy
+        run: |
+          echo "Iniciando o processo de deploy..."
+          ssh -i ~/.ssh/id_rsa -o "StrictHostKeyChecking=no" ubuntu@"${{ secrets.AWS_HOST }}" << 'EOF'
+            echo "Finalizando processos Node.js existentes..."
+            pkill -f "node build/main.js" || echo "Processo Node.js não está rodando."
+            echo "Atualizando o repositório..."
+            cd API_4_BACK
             git pull origin main
+            echo "Instalando dependências..."
             npm install
+            echo "Compilando o código TypeScript..."
             npx tsc
-            pm2 restart main.js
-          EOF
+            echo "Iniciando a aplicação..."
+            nohup node build/main.js > output.log 2>&1 &
+            echo "Deploy concluído com sucesso."
+          EOF```
 
-      - name: Verify Deployment
-        run: |
-          curl -f https://backend.yourdomain.com/health || exit 1
-```
-
-#### Deploy Frontend
+#### Deploy Frontend (***em desenvolvimento***)
 
 ```yaml:API_4_FRONT/.github/workflows/deploy.yml
 name: Deploy Frontend
@@ -393,7 +402,7 @@ jobs:
           curl -f https://frontend.yourdomain.com || exit 1
 ```
 
-### 3. Pipeline de Testes End-to-End (E2E)
+### 3. Pipeline de Testes End-to-End (E2E) (***em desenvolvimento***)
 
 ```yaml:API_4/.github/workflows/e2e-tests.yml
 name: E2E Tests
@@ -447,7 +456,7 @@ jobs:
 
 ## SonarCloud no Fluxo de CI
 
-O **SonarCloud** é integrado aos pipelines de CI do backend e frontend para garantir a qualidade do código e identificar potenciais vulnerabilidades. A análise de código é realizada após a etapa de build nos pipelines de CI de cada módulo.
+O **SonarCloud** é integrado aos pipelines de CI do backend e frontend para garantir a qualidade do código e identificar potenciais vulnerabilidades. A análise de código é realizada após a etapa de testes unitários do Frontend e do Backend.
 
 ### Benefícios do SonarCloud
 
