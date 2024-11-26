@@ -40,7 +40,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
   * Importância: Avalia a capacidade da equipe de entregar os requisitos prometidos no prazo
 
 2. **Quantidade média de erros por requisições**
-  * Descrição: Percentual de requisitos com erros ao durante a sprint.
+  * Descrição: Percentual de requisitos com erros durante a sprint.
   * Indicador: _`(Requisições com erros / Total de requisições) * 100`_
   * Importância: Ajuda a identificar a qualidade das entregas realizadas
 
@@ -64,7 +64,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 1. **Participação equilibrada no projeto**:
   * Descrição: Mede a equidade da participação de cada membro da equipe.
   * Indicador: _`(1 - ( ∑((Pontos_Membro - Média_Membro) / Média_Membro * 100) / Total_Membros)) * 100`_
-  * Importância: Garanti que todos contribuíram de maneira justa para o progresso do projeto.
+  * Importância: Garante que todos contribuíram de maneira justa para o progresso do projeto.
 
 2. **Eficiência do Fluxo**
   * Descrição: Percentual de tempo ativo de trabalho em relação ao tempo total da sprint.
@@ -75,12 +75,25 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 1. **Cumprimento de Prazos**
   * Descrição: Percentual de tarefas ou funcionalidades concluídas dentro do prazo estabelecido na sprint.
   * Indicador: _`(Tarefas ou funcionalidades dentro do prazo / Total de tarefas ou funcionalidades da sprint) * 100`_
-  * Importância: Refleti a pontualidade da equipe na entrega de funcionalidades.
+  * Importância: Reflete a conformidade da equipe na entrega de funcionalidades.
 
 2. **Conformidade com Padrões**
   * Descrição: Percentual de código e processos que atendem aos padrões definidos.
   * Indicador: _`(Código dentro do padrão / Total de códigos) * 100`_
-  * Importância: Refleti a conformidade da equipe com os padrões Estabelecidos.
+  * Importância: Reflete a conformidade da equipe com os padrões estabelecidos.
+
+### Métricas dos repositórios:
+1. **Duplicação de Código**
+  * Descrição: Percentual de código duplicado no projeto.
+  * Indicador: (Linhas de código duplicadas / Total de linhas de código) * 100
+  * Importância: Reflete a necessidade de refatoração e remoção de código redundante, o que melhora a manutenção do projeto.
+  * Automatização: Possui, Através do SonarCloud.
+
+2. **Erros e Vulnerabilidades**
+  * Descrição: Número de erros, vulnerabilidades e "code smells" no código.
+  * Indicador: Contagem de erros e vulnerabilidades identificados pelo SonarCloud
+  * Importância: Ajuda a detectar falhas de segurança e erros de programação que podem afetar o desempenho e a segurança do back-end.
+  * Automatização: Possui, Através do SonarCloud.
 
 ## Plano de Garantia de Qualidade do Software
 
