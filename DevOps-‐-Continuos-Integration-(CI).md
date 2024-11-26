@@ -8,13 +8,13 @@
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários)
-             - [Pipeline de análise de código **SonarCloud**]
+            - [Pipeline de análise de código **SonarCloud**](#pipeline-sonarcloud)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
             - [Pipeline de Deploy do Backend](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários-1)
+            - [Pipeline de análise de código **SonarCloud**](#pipeline-sonarcloud-1)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração-1)
-            - [Pipeline de Build e Análise de Código](#pipeline-de-build-e-análise-de-código-1)
             - [Pipeline de Deploy do Frontend](#deploy-frontend)
     - [2. Pipeline de Testes Pós-deploy End-to-End (E2E)](#3-pipeline-de-testes-end-to-end-e2e)
 4. [SonarCloud no Fluxo de CI](#sonarcloud-no-fluxo-de-ci)
@@ -45,19 +45,21 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 
 4. **Integração via Pull Request (PR)**
    - Quando há progresso significativo na funcionalidade (idealmente a cada dia), o desenvolvedor cria um **Pull Request** (PR) para integrar a branch da tarefa (`Task-XX`) à branch `main`.
-   - O próprio desenvolvedor revisa e aprova o PR, desencadeando o processo de CI.
+   - O próprio desenvolvedor revisa e aprova o PR, desencadeando o pipeline de testes unitários (tanto no backend quanto no frontend).
 
 5. **Execução dos Pipelines de CI**
    - **GitHub Actions** monitora a branch `main` para eventos de `push` e `pull_request`.
    - **Pipelines Separados para Backend e Frontend**:
      - **Backend (`API_4_BACK`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
-       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
+       - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
+       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. A execução automática diária pode ser comentada conforme as necessidades da equipe de desenvolvimento. Assim, os desenvolvedores determinam quando o todo código a ser testado no teste de integração está pronto e acionam o teste manualmente na aba Github Actions:
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
      - **Frontend (`API_4_FRONT`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
-       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
-
+       - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
+       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. Configurados da mesma forma que os testes de integração do backend. Cabe aos desenvolvedores usar a configuração automática ou manual de forma adequada. O acionamento manual pode ser feito na aba Github Actions:
+![AcionManualFront_Integration_Tests](https://github.com/user-attachments/assets/27471df4-4e4e-4fd3-9659-19c11d736cd4)
 6. **Deploy Automático**
    - **Deploy Separado para Backend e Frontend**:
      - **Backend**: Deploy automático disparado após aprovação nos testes de integração.
@@ -117,20 +119,6 @@ jobs:
         with:
           name: test-results
           path: test-results.xml
-
-  sonarcloud:
-    name: SonarQube Cloud
-    needs: build-and-test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
 ##### Pipeline de Testes de Integração
