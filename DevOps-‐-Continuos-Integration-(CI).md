@@ -120,6 +120,42 @@ jobs:
           name: test-results
           path: test-results.xml
 ```
+##### Pipeline SonarCloud
+
+```
+name: SonarCloud Analysis
+
+on:
+  workflow_run:
+    workflows: ["CI Unit Tests"]
+    types:
+      - completed
+
+jobs:
+  sonarcloud:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+```
 
 ##### Pipeline de Testes de Integração
 
@@ -235,69 +271,6 @@ jobs:
 
       - name: Run integration tests
         run: npm run test:integration
-```
-
-##### Pipeline de Build e Análise de Código
-
-```yaml:API_4_FRONT/.github/workflows/ci-build-analyze.yml
-name: CI Frontend Build and SonarCloud Analysis
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  build:
-    name: Build Frontend
-    runs-on: ubuntu-latest
-    needs: [test-unit, test-integration]
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v3
-        with:
-          name: frontend-build
-          path: build/
-
-  sonarcloud:
-    name: Análise de Código com SonarCloud
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
 ### 2. Pipeline de Deploy Automático
