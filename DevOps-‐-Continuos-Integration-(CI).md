@@ -7,7 +7,7 @@
 3. [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
-            - [Pipeline de Testes Unitários (integrada à análise de código com [SonarCloud](https://www.sonarsource.com/products/sonarcloud/))](#pipeline-de-testes-unitários)
+            - [Pipeline de Testes Unitários (integrada à análise de código com **SonarCloud**) (#pipeline-de-testes-unitários)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
             - [Pipeline de Deploy do Backend](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
@@ -52,7 +52,7 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
      - **Backend (`API_4_BACK`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
        - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow.
-![image](https://github.com/user-attachments/assets/0c8fede8-4a78-4b64-a78c-d6a40295e0c4)
+![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
 
      - **Frontend (`API_4_FRONT`)**
        - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
