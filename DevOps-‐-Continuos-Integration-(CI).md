@@ -363,7 +363,8 @@ jobs:
             echo "Deploy concluído com sucesso."
           EOF```
 
-#### Deploy Frontend (***em desenvolvimento***)
+(***em desenvolvimento***)
+#### Deploy Frontend
 
 ```yaml:API_4_FRONT/.github/workflows/deploy.yml
 name: Deploy Frontend
@@ -402,7 +403,8 @@ jobs:
           curl -f https://frontend.yourdomain.com || exit 1
 ```
 
-### 3. Pipeline de Testes End-to-End (E2E) (***em desenvolvimento***)
+(***em desenvolvimento***)
+### 3. Pipeline de Testes End-to-End (E2E) 
 
 ```yaml:API_4/.github/workflows/e2e-tests.yml
 name: E2E Tests
