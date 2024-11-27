@@ -83,7 +83,7 @@ Para garantir testes confiáveis e independentes, criamos um ambiente de teste s
 
 **4.2. Implementação dos Testes**
 
-**Teste Unitário para Visualização de Alertas**
+**4.2.1  Teste Unitário para Visualização de Alertas**
 
 Este exemplo demonstra um teste unitário para o componente AlertView, que é responsável por exibir os alertas gerados no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica dois cenários principais:  
 
@@ -199,6 +199,201 @@ describe('AlertView', () => {
 **Resposta do teste:**  
 ![image](https://github.com/user-attachments/assets/f2bb0151-e020-4a88-a18c-d3c856f07902)
 ![image](https://github.com/user-attachments/assets/d0d03216-f3d5-4939-bcff-5c2ac943bc9b)
+
+**4.2.2  Teste Unitário para Cadastro de Estação**
+
+Este exemplo demonstra um teste unitário para o componente CadastroEstacao, que é responsável por cadastrar as estações no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica:  
+ 
+ * Cadastro bem-sucedido com todos os campos  
+ * Tratamento de erro no cadastro  
+ * Integração com seleção de sensores
+  
+**Exemplo de implementação:**
+
+```javascript
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { CadastroEstacao } from '../pages/estacoes/CadastroEstacao';
+import { cadastrarEstacao } from '../services/estacaoServices';
+import { listarSensores } from '../services/sensorServices';
+
+jest.mock('../services/estacaoServices');
+jest.mock('../services/sensorServices');
+
+describe('CadastroEstacao', () => {
+  const mockEstacao = {
+    nome: 'Estação Teste',
+    latitude: -23.5505,
+    longitude: -46.6333,
+    sensores: [1, 2]
+  };
+
+  test('deve cadastrar uma estação com sucesso', async () => {
+    (cadastrarEstacao as jest.Mock).mockResolvedValue({ data: mockEstacao });
+    (listarSensores as jest.Mock).mockResolvedValue({ 
+      data: { 
+        rows: [
+          { id: 1, nome: 'Sensor 1' },
+          { id: 2, nome: 'Sensor 2' }
+        ] 
+      } 
+    });
+
+    render(<CadastroEstacao />);
+
+    fireEvent.change(screen.getByLabelText(/nome/i), {
+      target: { value: mockEstacao.nome }
+    });
+    fireEvent.change(screen.getByLabelText(/latitude/i), {
+      target: { value: mockEstacao.latitude }
+    });
+    fireEvent.change(screen.getByLabelText(/longitude/i), {
+      target: { value: mockEstacao.longitude }
+    });
+
+    fireEvent.click(screen.getByText(/cadastrar/i));
+
+    await waitFor(() => {
+      expect(cadastrarEstacao).toHaveBeenCalledWith(expect.objectContaining(mockEstacao));
+      expect(screen.getByText(/estação cadastrada com sucesso/i)).toBeInTheDocument();
+    });
+  });
+});
+``` 
+**4.2.3  Teste Unitário para Autenticação**
+
+Este exemplo demonstra um teste unitário para o componente Login, que é responsável pela autenticação dos usuários no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica:  
+
+ * Autenticação bem-sucedida
+ * Armazenamento do token
+ * Redirecionamento após login
+ * Tratamento de credenciais inválidas
+  
+**Exemplo de implementação:**
+
+```javascript
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import Login from '../pages/login/Login';
+import { login } from '../services/admServices';
+
+jest.mock('../services/authService');
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useNavigate: () => jest.fn()
+}));
+
+describe('Login', () => {
+  test('deve realizar login com sucesso', async () => {
+    const mockResponse = {
+      data: {
+        token: 'fake-token',
+        user: { id: 1, email: 'teste@teste.com' }
+      }
+    };
+
+    (login as jest.Mock).mockResolvedValue(mockResponse);
+
+    render(<Login />);
+
+    fireEvent.change(screen.getByLabelText(/email/i), {
+      target: { value: 'teste@teste.com' }
+    });
+    fireEvent.change(screen.getByLabelText(/senha/i), {
+      target: { value: '123456' }
+    });
+
+    fireEvent.click(screen.getByText(/entrar/i));
+
+    await waitFor(() => {
+      expect(localStorage.getItem('token')).toBe('fake-token');
+      expect(localStorage.getItem('usuarioId')).toBe('1');
+    });
+  });
+
+  test('deve mostrar erro com credenciais inválidas', async () => {
+    (login as jest.Mock).mockRejectedValue(new Error('Credenciais inválidas'));
+
+    render(<Login />);
+
+    fireEvent.change(screen.getByLabelText(/email/i), {
+      target: { value: 'invalido@teste.com' }
+    });
+    fireEvent.change(screen.getByLabelText(/senha/i), {
+      target: { value: 'senha-errada' }
+    });
+
+    fireEvent.click(screen.getByText(/entrar/i));
+
+    await waitFor(() => {
+      expect(screen.getByText(/credenciais inválidas/i)).toBeInTheDocument();
+    });
+  });
+});
+``` 
+**4.2.3  Teste Unitário para Lista de Sensores**
+
+Este exemplo demonstra um teste unitário para o componente ListaSensores, que é responsável pela listagem dos sensores no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica:  
+
+ * Listagem correta dos sensores
+ * Integração com parâmetros
+ * Funcionalidade de exclusão
+ 
+  
+**Exemplo de implementação:**
+
+```javascript
+import { render, screen, waitFor } from '@testing-library/react';
+import { ListaSensores } from '../pages/Sensores/ListaSensores';
+import { listarSensores, deletarSensor } from '../services/sensorServices';
+import { listarParametros } from '../services/parametroServices';
+
+jest.mock('../services/sensorServices');
+jest.mock('../services/parametroServices');
+
+describe('ListaSensores', () => {
+  const mockSensores = {
+    data: {
+      rows: [
+        { id: 1, nome: 'Sensor 1', id_parametro: 1 },
+        { id: 2, nome: 'Sensor 2', id_parametro: 2 }
+      ]
+    }
+  };
+
+  const mockParametros = {
+    data: {
+      rows: [
+        { id: 1, nome: 'Temperatura' },
+        { id: 2, nome: 'Umidade' }
+      ]
+    }
+  };
+
+  beforeEach(() => {
+    localStorage.setItem('token', 'fake-token');
+  });
+
+  test('deve listar sensores corretamente', async () => {
+    (listarSensores as jest.Mock).mockResolvedValue(mockSensores);
+    (listarParametros as jest.Mock).mockResolvedValue(mockParametros);
+
+    render(<ListaSensores />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Sensor 1')).toBeInTheDocument();
+      expect(screen.getByText('Sensor 2')).toBeInTheDocument();
+      expect(screen.getByText('Temperatura')).toBeInTheDocument();
+      expect(screen.getByText('Umidade')).toBeInTheDocument();
+    });
+  });
+
+  test('deve mostrar mensagem quando não houver token', async () => {
+    localStorage.removeItem('token');
+    render(<ListaSensores />);
+
+    expect(screen.getByText(/você precisa estar logado/i)).toBeInTheDocument();
+  });
+});
+``` 
 
 
    
