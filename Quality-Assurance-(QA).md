@@ -38,32 +38,38 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
   * Descrição: Percentual de requisitos cumpridos com sucesso durante a sprint.
   * Indicador: _`(Número de requisitos atendidos / Total de requisitos prometidos) * 100`_
   * Importância: Avalia a capacidade da equipe de entregar os requisitos prometidos no prazo
+  * Automatização: Não possui, feita de modo manual.
 
 2. **Quantidade média de erros por requisições**
   * Descrição: Percentual de requisitos com erros durante a sprint.
   * Indicador: _`(Requisições com erros / Total de requisições) * 100`_
   * Importância: Ajuda a identificar a qualidade das entregas realizadas.
+  * Automatização: Não possui, feita de modo manual.
 
 ### Métricas para Atendimento do Requisito
-1. **Velocidade de Entregas do Total**
+1. **Progresso de Entregas do Total**
   * Descrição: Pontos entregues em relação ao total.
   * Indicador: ![PontosEntreguesNaSprint + ( ∑_{i=1}^TotalDeSprints TotaldePontos / TotalDeSprints](https://latex.codecogs.com/png.latex?PontosEntreguesNaSprint%2B%5Cleft(%20%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalDeSprints}%20TotaldePontos%7D%7BTotalDeSprints%7D%20%5Cright))
   * Importância: Ajuda a compreender o quão avançados ou atrasados cada sprint se encontra em relação a entrega total.
   * Automatização: Possui, Através do Python.
-1. **Velocidade de Entregas da Sprint**
+
+2. **Progresso de Entregas da Sprint**
   * Descrição: Pontos entregues em relação ao total.
   * Indicador: ![PontosEntreguesNaSprint / ](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Pontos%20Entregues%20na%20Sprint}}{\text{Pontos%20Planejados%20na%20Sprint}}%20\right)%20\times%20100)
   * Importância: Ajuda a compreender o quão avançados ou atrasados o desenvolvimento se encontra em relação a sprint.
   * Automatização: Possui, Através do Python.
+
 2. **Taxa de Detecção Precoce de Bugs**
   * Descrição: Percentual de bugs detectados nas fases de testes unitários, antes da fase de integração.
   * Indicador: _`(Número de bugs detectados em testes unitários / Total de bugs detectados) * 100`_
   * Importância: Indica a qualidade dos testes unitários e reduz retrabalhos e custos com correções.
+  * Automatização: Não possui, feita de modo manual.
 
 3. **Taxa de Passagem de Testes de Integração**
   * Descrição: Percentual de testes de integração bem-sucedidos dentro do ciclo atual.
   * Indicador: _`(Número de testes de integração bem-sucedidos / Total de testes de integração) * 100`_
   * Importância: Indica a qualidade e a confiabilidade dos testes de integração do sistema.
+  * Automatização: Não possui, feita de modo manual.
 
 ### Métricas do Objetivo da Equipe
 1. **Participação equilibrada no projeto**:
@@ -77,17 +83,20 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
   * Descrição: Percentual de tempo ativo de trabalho em relação ao tempo total da sprint.
   * Indicador: ![Eficiência de Fluxo](https://latex.codecogs.com/png.latex?\text{Eficiência%20de%20Fluxo}%20%3D%20\left(%20\frac{\text{Tempo%20de%20Trabalho%20Ativo}}{\text{Tempo%20Total%20de%20Processamento}}%20\right)%20\times%20100)
   * Importância: Ajuda a medir a produtividade e eliminar tempos ociosos.
+  * Automatização: Possui, Através do Python.
 
 ### Métricas de Conformidade
 1. **Cumprimento de Prazos**
   * Descrição: Percentual de tarefas ou funcionalidades concluídas dentro do prazo estabelecido na sprint.
   * Indicador: _`(Tarefas ou funcionalidades dentro do prazo / Total de tarefas ou funcionalidades da sprint) * 100`_
   * Importância: Reflete a conformidade da equipe na entrega de funcionalidades.
+  * Automatização: Não possui, feita de modo manual.
 
 2. **Conformidade com Padrões**
   * Descrição: Percentual de código e processos que atendem aos padrões definidos.
   * Indicador: _`(Código dentro do padrão / Total de códigos) * 100`_
   * Importância: Reflete a conformidade da equipe com os padrões estabelecidos.
+  * Automatização: Não possui, feita de modo manual.
 
 ### Métricas dos repositórios:
 1. **Duplicação de Código**
