@@ -55,7 +55,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 
 2. **Progresso de Entregas da Sprint**
   * Descrição: Pontos entregues em relação ao total.
-  * Indicador: ![PontosEntreguesNaSprint / ](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Pontos%20Entregues%20na%20Sprint}}{\text{Pontos%20Planejados%20na%20Sprint}}%20\right)%20\times%20100)
+  * Indicador: ![PontosEntreguesNaSprint](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Pontos%20Entregues%20na%20Sprint}}{\text{Pontos%20Planejados%20na%20Sprint}}%20\right)%20\times%20100)
   * Importância: Ajuda a compreender o quão avançados ou atrasados o desenvolvimento se encontra em relação a sprint.
   * Automatização: Possui, Através do Python.
 
@@ -81,7 +81,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 
 2. **Eficiência do Fluxo**
   * Descrição: Percentual de tempo ativo de trabalho em relação ao tempo total da sprint.
-  * Indicador: ![Eficiência de Fluxo](https://latex.codecogs.com/png.latex?\text{Eficiência%20de%20Fluxo}%20%3D%20\left(%20\frac{\text{Tempo%20de%20Trabalho%20Ativo}}{\text{Tempo%20Total%20de%20Processamento}}%20\right)%20\times%20100)
+  * Indicador: ![∑_{i=1}^Total de Trabalhos (Tempo de Trabalho Ativo_i / Número de Dias da Sprint × Meta Diária) × 100](https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{\text{Total%20de%20Trabalhos}}%20{\text{Tempo%20de%20Trabalho%20Ativo}}_i%7D%7B{\text{Total%20de%20Dias}}%2B{\text{Meta%20diaria}}%7D%20)
   * Importância: Ajuda a medir a produtividade e eliminar tempos ociosos.
   * Automatização: Possui, Através do Python.
 
