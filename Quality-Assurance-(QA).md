@@ -75,7 +75,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 
 2. **Eficiência do Fluxo**
   * Descrição: Percentual de tempo ativo de trabalho em relação ao tempo total da sprint.
-  * Indicador: _`(Tempo produtivo / Total de tempo da sprint) * 100`_
+  * Indicador: ![Eficiência de Fluxo](https://latex.codecogs.com/png.latex?\text{Eficiência%20de%20Fluxo}%20%3D%20\left(%20\frac{\text{Tempo%20de%20Trabalho%20Ativo}}{\text{Tempo%20Total%20de%20Processamento}}%20\right)%20\times%20100)
   * Importância: Ajuda a medir a produtividade e eliminar tempos ociosos.
 
 ### Métricas de Conformidade
