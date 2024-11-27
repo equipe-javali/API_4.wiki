@@ -490,9 +490,9 @@ import { cadastrarEstacao, listarEstacoes } from '../../services/estacaoServices
 jest.mock('../../services/estacaoServices', () => ({
 cadastrarEstacao: jest.fn(),
 listarEstacoes: jest.fn(),
-}));`
+}));
 
-`test('Cadastro de estação deve refletir na lista de estações', async () => {
+test('Cadastro de estação deve refletir na lista de estações', async () => {
 listarEstacoes.mockResolvedValue({
 data: {
 rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],},});
@@ -542,102 +542,111 @@ expect(screen.getByText('Estação 1')).toBeInTheDocument();
 - **Teste:**
 
 ```javascript
-`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { CadastroEstacao } from './CadastroEstacao';
 import { ListaEstacoes } from './ListaEstacoes';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { cadastrarEstacao, listarEstacoes, editarEstacao, deletarEstacao } from '../../services/estacaoServices';`
+import { cadastrarEstacao, listarEstacoes, editarEstacao, deletarEstacao } from '../../services/estacaoServices';
 
-`jest.mock('../../services/estacaoServices', () => ({
-cadastrarEstacao: jest.fn(),
-listarEstacoes: jest.fn(),
-editarEstacao: jest.fn(),
-deletarEstacao: jest.fn(),
-}));`
+jest.mock('../../services/estacaoServices', () => ({
+  cadastrarEstacao: jest.fn(),
+  listarEstacoes: jest.fn(),
+  editarEstacao: jest.fn(),
+  deletarEstacao: jest.fn(),
+}));
 
-`test('Cadastro de estação deve refletir na lista de estações', async () => {
-listarEstacoes.mockResolvedValue({
-data: {
-rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],},});`
+test('Cadastro de estacao deve refletir na lista de estacoes', async () => {
+  listarEstacoes.mockResolvedValue({
+    data: {
+      rows: [
+        { id: 1, nome: 'Estacao 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' },
+      ],
+    },
+  });
 
-`cadastrarEstacao.mockResolvedValue({
-data: { id: 2, nome: 'Estação 2', endereco: 'Rua 2', latitude: 30, longitude: 40, mac_address: '66:77:88:99:00:11' },`
+  cadastrarEstacao.mockResolvedValue({
+    data: { id: 2, nome: 'Estacao 2', endereco: 'Rua 2', latitude: 30, longitude: 40, mac_address: '66:77:88:99:00:11' },
+  });
 
-`});`
+  render(
+    <Router>
+      <ListaEstacoes />
+      <CadastroEstacao />
+    </Router>
+  );
 
-`render(
-<Router>
-<ListaEstacoes />
-<CadastroEstacao />
-</Router>
-);`
+  await waitFor(() => screen.getByText('Estacao 1'));
+  expect(screen.getByText('Estacao 1')).toBeInTheDocument();
 
-`await waitFor(() => screen.getByText('Estação 1'));
-expect(screen.getByText('Estação 1')).toBeInTheDocument();`
+  fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estacao 2' } });
+  fireEvent.change(screen.getByPlaceholderText('Digite o MAC adress UID...'), { target: { value: '66:77:88:99:00:11' } });
+  fireEvent.change(screen.getByPlaceholderText('Digite a localizacao e/ou ponto de referencia...'), { target: { value: 'Rua 2' } });
+  fireEvent.click(screen.getByText('Salvar'));
 
-`fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação 2' } });
-fireEvent.change(screen.getByPlaceholderText('Digite o MAC adress UID...'), { target: { value: '66:77:88:99:00:11' } });
-fireEvent.change(screen.getByPlaceholderText('Digite a localização e/ou ponto de referência...'), { target: { value: 'Rua 2' } });
-fireEvent.click(screen.getByText('Salvar'));`
+  await waitFor(() => screen.getByText('Estacao 2'));
+  expect(screen.getByText('Estacao 2')).toBeInTheDocument();
+  expect(screen.getByText('Estacao 1')).toBeInTheDocument();
+});
 
-`await waitFor(() => screen.getByText('Estação 2'));
-expect(screen.getByText('Estação 2')).toBeInTheDocument();
-expect(screen.getByText('Estação 1')).toBeInTheDocument();
-});`
+test('Editar estacao deve refletir as mudancas na lista de estacoes', async () => {
+  listarEstacoes.mockResolvedValue({
+    data: {
+      rows: [
+        { id: 1, nome: 'Estacao 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' },
+      ],
+    },
+  });
 
-`test('Editar estação deve refletir as mudanças na lista de estações', async () => {
-listarEstacoes.mockResolvedValue({
-data: {
-rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],},});`
+  editarEstacao.mockResolvedValue({
+    data: { id: 1, nome: 'Estacao Editada', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' },
+  });
 
-`editarEstacao.mockResolvedValue({
-data: { id: 1, nome: 'Estação Editada', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' },
-});`
+  render(
+    <Router>
+      <ListaEstacoes />
+      <CadastroEstacao />
+    </Router>
+  );
 
-`render(
-<Router>
-<ListaEstacoes />
-<CadastroEstacao />
-</Router>
-);`
+  await waitFor(() => screen.getByText('Estacao 1'));
+  expect(screen.getByText('Estacao 1')).toBeInTheDocument();
 
-`await waitFor(() => screen.getByText('Estação 1'));
-expect(screen.getByText('Estação 1')).toBeInTheDocument();`
+  fireEvent.click(screen.getByText('Editar'));
+  await waitFor(() => screen.getByText('Estacao Editada'));
 
-`fireEvent.click(screen.getByText('Editar'));
-await waitFor(() => screen.getByText('Estação Editada'));`
+  fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estacao Editada' } });
+  fireEvent.click(screen.getByText('Salvar'));
 
-`fireEvent.change(screen.getByPlaceholderText('Digite o nome...'), { target: { value: 'Estação Editada' } });
-fireEvent.click(screen.getByText('Salvar'));`
+  await waitFor(() => screen.getByText('Estacao Editada'));
+  expect(screen.getByText('Estacao Editada')).toBeInTheDocument();
+  expect(screen.queryByText('Estacao 1')).not.toBeInTheDocument();
+});
 
-`await waitFor(() => screen.getByText('Estação Editada'));
-expect(screen.getByText('Estação Editada')).toBeInTheDocument();
-expect(screen.queryByText('Estação 1')).not.toBeInTheDocument();
-});`
+test('Excluir estacao deve remove-la da lista de estacoes', async () => {
+  listarEstacoes.mockResolvedValue({
+    data: {
+      rows: [
+        { id: 1, nome: 'Estacao 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' },
+      ],
+    },
+  });
 
-`test('Excluir estação deve removê-la da lista de estações', async () => {
-listarEstacoes.mockResolvedValue({
-data: {
-rows: [{ id: 1, nome: 'Estação 1', endereco: 'Rua 1', latitude: 10, longitude: 20, mac_address: '00:11:22:33:44:55' }],
-},
-});`
+  deletarEstacao.mockResolvedValue({
+    data: { message: 'Estacao deletada com sucesso!' },
+  });
 
-`deletarEstacao.mockResolvedValue({
-data: { message: 'Estação deletada com sucesso!' },
-});`
+  render(
+    <Router>
+      <ListaEstacoes />
+      <CadastroEstacao />
+    </Router>
+  );
 
-`render(
-<Router>
-<ListaEstacoes />
-<CadastroEstacao />
-</Router>
-);`
+  await waitFor(() => screen.getByText('Estacao 1'));
+  expect(screen.getByText('Estacao 1')).toBeInTheDocument();
 
-`await waitFor(() => screen.getByText('Estação 1'));
-expect(screen.getByText('Estação 1')).toBeInTheDocument();`
-
-`fireEvent.click(screen.getByText('Excluir'));
-await waitFor(() => expect(screen.queryByText('Estação 1')).not.toBeInTheDocument());
+  fireEvent.click(screen.getByText('Excluir'));
+  await waitFor(() => expect(screen.queryByText('Estacao 1')).not.toBeInTheDocument());
 });
 ``` 
 
@@ -666,7 +675,7 @@ await waitFor(() => expect(screen.queryByText('Estação 1')).not.toBeInTheDocum
 - **Teste:**
 
 ```javascript
-`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { CadastroParametro } from './CadastroParametro';
 import { CadastroSensor } from './CadastroSensor';
@@ -674,136 +683,135 @@ import { CadastroEstacao } from './CadastroEstacao';
 import { CadastroAlerta } from './CadastroAlerta';
 import { ListaAlertas } from './ListaAlertas';
 import {
-cadastrarParametro,
-listarParametros,
-cadastrarSensor,
-listarSensores,
-cadastrarEstacao,
-listarEstacoes,
-cadastrarAlerta,
-listarAlertas,
-} from '../../services/alertaServices';`
+  cadastrarParametro,
+  listarParametros,
+  cadastrarSensor,
+  listarSensores,
+  cadastrarEstacao,
+  listarEstacoes,
+  cadastrarAlerta,
+  listarAlertas,
+} from '../../services/alertaServices';
 
-`// Mock dos serviços de API
+// Mock dos servicos de API
 jest.mock('../../services/alertaServices', () => ({
-cadastrarParametro: jest.fn(),
-listarParametros: jest.fn(),
-cadastrarSensor: jest.fn(),
-listarSensores: jest.fn(),
-cadastrarEstacao: jest.fn(),
-listarEstacoes: jest.fn(),
-cadastrarAlerta: jest.fn(),
-listarAlertas: jest.fn(),
-}));`
+  cadastrarParametro: jest.fn(),
+  listarParametros: jest.fn(),
+  cadastrarSensor: jest.fn(),
+  listarSensores: jest.fn(),
+  cadastrarEstacao: jest.fn(),
+  listarEstacoes: jest.fn(),
+  cadastrarAlerta: jest.fn(),
+  listarAlertas: jest.fn(),
+}));
 
-`test('Cadastro integrado (parâmetro → sensor → estação → alerta) validando relações', async () => {`
+test('Cadastro integrado (parametro -> sensor -> estacao -> alerta) validando relacoes', async () => {
+  // Mock dos dados iniciais vazios
+  listarParametros.mockResolvedValue({ data: { rows: [] } });
+  listarSensores.mockResolvedValue({ data: { rows: [] } });
+  listarEstacoes.mockResolvedValue({ data: { rows: [] } });
+  listarAlertas.mockResolvedValue({ data: { rows: [] } });
 
-`// Mock dos dados iniciais vazios
-listarParametros.mockResolvedValue({ data: { rows: [] } });
-listarSensores.mockResolvedValue({ data: { rows: [] } });
-listarEstacoes.mockResolvedValue({ data: { rows: [] } });
-listarAlertas.mockResolvedValue({ data: { rows: [] } });`
+  // Mock dos cadastros
+  cadastrarParametro.mockResolvedValue({
+    data: { id: 1, nome: 'Temperatura', unidade_medida: '°C', fator: 1, offset: 0 },
+  });
+  listarParametros.mockResolvedValueOnce({
+    data: { rows: [{ id: 1, nome: 'Temperatura', unidade_medida: '°C' }] },
+  });
 
-`// Mock dos cadastros
-cadastrarParametro.mockResolvedValue({
-data: { id: 1, nome: 'Temperatura', unidade_medida: '°C', fator: 1, offset: 0 },
-});
-listarParametros.mockResolvedValueOnce({
-data: { rows: [{ id: 1, nome: 'Temperatura', unidade_medida: '°C' }] },
-});`
+  cadastrarSensor.mockResolvedValue({
+    data: { id: 1, nome: 'Sensor 1', parametro_id: 1 },
+  });
+  listarSensores.mockResolvedValueOnce({
+    data: { rows: [{ id: 1, nome: 'Sensor 1', parametro_id: 1 }] },
+  });
 
-`cadastrarSensor.mockResolvedValue({
-data: { id: 1, nome: 'Sensor 1', parametro_id: 1 },
-});
-listarSensores.mockResolvedValueOnce({
-data: { rows: [{ id: 1, nome: 'Sensor 1', parametro_id: 1 }] },
-});`
+  cadastrarEstacao.mockResolvedValue({
+    data: { id: 1, nome: 'Estacao 1', endereco: 'Rua 1', mac_address: '00:11:22:33:44:55' },
+  });
+  listarEstacoes.mockResolvedValueOnce({
+    data: { rows: [{ id: 1, nome: 'Estacao 1', mac_address: '00:11:22:33:44:55' }] },
+  });
 
-`cadastrarEstacao.mockResolvedValue({
-data: { id: 1, nome: 'Estação 1', endereco: 'Rua 1', mac_address: '00:11:22:33:44:55' },
-});
-listarEstacoes.mockResolvedValueOnce({
-data: { rows: [{ id: 1, nome: 'Estação 1', mac_address: '00:11:22:33:44:55' }] },
-});`
+  cadastrarAlerta.mockResolvedValue({
+    data: { id: 1, mensagem: 'Alerta de temperatura alta!', estacao_id: 1, sensor_id: 1 },
+  });
+  listarAlertas.mockResolvedValueOnce({
+    data: {
+      rows: [
+        { id: 1, mensagem: 'Alerta de temperatura alta!', estacao_id: 1, sensor_id: 1 },
+      ],
+    },
+  });
 
-`cadastrarAlerta.mockResolvedValue({
-data: { id: 1, mensagem: 'Alerta de temperatura alta!', estacao_id: 1, sensor_id: 1 },
-});
-listarAlertas.mockResolvedValueOnce({
-data: {
-rows: [
-{ id: 1, mensagem: 'Alerta de temperatura alta!', estacao_id: 1, sensor_id: 1 },
-],
-},
-});`
+  // Render dos componentes
+  render(
+    <Router>
+      <ListaAlertas />
+      <CadastroParametro />
+      <CadastroSensor />
+      <CadastroEstacao />
+      <CadastroAlerta />
+    </Router>
+  );
 
-`// Render dos componentes
-render(
-<Router>
-<ListaAlertas />
-<CadastroParametro />
-<CadastroSensor />
-<CadastroEstacao />
-<CadastroAlerta />
-</Router>
-);`
+  // Cadastro de Parametro
+  fireEvent.change(screen.getByPlaceholderText('Nome do parametro'), {
+    target: { value: 'Temperatura' },
+  });
+  fireEvent.change(screen.getByPlaceholderText('Unidade de medida'), {
+    target: { value: '°C' },
+  });
+  fireEvent.click(screen.getByText('Salvar Parametro'));
+  await waitFor(() => screen.getByText('Temperatura'));
 
-`// Cadastro de Parâmetro
-fireEvent.change(screen.getByPlaceholderText('Nome do parâmetro'), {
-target: { value: 'Temperatura' },
-});
-fireEvent.change(screen.getByPlaceholderText('Unidade de medida'), {
-target: { value: '°C' },
-});
-fireEvent.click(screen.getByText('Salvar Parâmetro'));
-await waitFor(() => screen.getByText('Temperatura'));`
+  // Cadastro de Sensor (puxa o parametro cadastrado)
+  await waitFor(() => screen.getByText('Temperatura'));
+  fireEvent.change(screen.getByPlaceholderText('Nome do sensor'), {
+    target: { value: 'Sensor 1' },
+  });
+  fireEvent.change(screen.getByLabelText('Parametro associado'), {
+    target: { value: '1' }, // ID do parametro
+  });
+  fireEvent.click(screen.getByText('Salvar Sensor'));
+  await waitFor(() => screen.getByText('Sensor 1'));
 
-`// Cadastro de Sensor (puxa o parâmetro cadastrado)
-await waitFor(() => screen.getByText('Temperatura'));
-fireEvent.change(screen.getByPlaceholderText('Nome do sensor'), {
-target: { value: 'Sensor 1' },
-});
-fireEvent.change(screen.getByLabelText('Parâmetro associado'), {
-target: { value: '1' }, // ID do parâmetro
-});
-fireEvent.click(screen.getByText('Salvar Sensor'));
-await waitFor(() => screen.getByText('Sensor 1'));`
+  // Cadastro de Estacao (puxa o sensor cadastrado)
+  await waitFor(() => screen.getByText('Sensor 1'));
+  fireEvent.change(screen.getByPlaceholderText('Nome da estacao'), {
+    target: { value: 'Estacao 1' },
+  });
+  fireEvent.change(screen.getByPlaceholderText('Endereco'), {
+    target: { value: 'Rua 1' },
+  });
+  fireEvent.change(screen.getByPlaceholderText('MAC address'), {
+    target: { value: '00:11:22:33:44:55' },
+  });
+  fireEvent.change(screen.getByLabelText('Sensor associado'), {
+    target: { value: '1' }, // ID do sensor
+  });
+  fireEvent.click(screen.getByText('Salvar Estacao'));
+  await waitFor(() => screen.getByText('Estacao 1'));
 
-`// Cadastro de Estação (puxa o sensor cadastrado)
-await waitFor(() => screen.getByText('Sensor 1'));
-fireEvent.change(screen.getByPlaceholderText('Nome da estação'), {
-target: { value: 'Estação 1' },
-});
-fireEvent.change(screen.getByPlaceholderText('Endereço'), {
-target: { value: 'Rua 1' },
-});
-fireEvent.change(screen.getByPlaceholderText('MAC address'), {
-target: { value: '00:11:22:33:44:55' },
-});
-fireEvent.change(screen.getByLabelText('Sensor associado'), {
-target: { value: '1' }, // ID do sensor
-});
-fireEvent.click(screen.getByText('Salvar Estação'));
-await waitFor(() => screen.getByText('Estação 1'));`
+  // Cadastro de Alerta (puxa a estacao e o sensor cadastrados)
+  await waitFor(() => screen.getByText('Estacao 1'));
+  fireEvent.change(screen.getByPlaceholderText('Mensagem do alerta'), {
+    target: { value: 'Alerta de temperatura alta!' },
+  });
+  fireEvent.change(screen.getByLabelText('Estacao associada'), {
+    target: { value: '1' }, // ID da estacao
+  });
+  fireEvent.change(screen.getByLabelText('Sensor associado'), {
+    target: { value: '1' }, // ID do sensor
+  });
+  fireEvent.click(screen.getByText('Salvar Alerta'));
+  await waitFor(() => screen.getByText('Alerta de temperatura alta!'));
 
-`// Cadastro de Alerta (puxa a estação e o sensor cadastrados)
-await waitFor(() => screen.getByText('Estação 1'));
-fireEvent.change(screen.getByPlaceholderText('Mensagem do alerta'), {
-target: { value: 'Alerta de temperatura alta!' },
-});
-fireEvent.change(screen.getByLabelText('Estação associada'), {
-target: { value: '1' }, // ID da estação
-});
-fireEvent.change(screen.getByLabelText('Sensor associado'), {
-target: { value: '1' }, // ID do sensor
-});
-fireEvent.click(screen.getByText('Salvar Alerta'));
-await waitFor(() => screen.getByText('Alerta de temperatura alta!'));`
-
-`// Validação do alerta na lista
-expect(screen.getByText('Alerta de temperatura alta!')).toBeInTheDocument();
-expect(screen.getByText('Estação 1')).toBeInTheDocument();
-expect(screen.getByText('Sensor 1')).toBeInTheDocument();
+  // Validacao do alerta na lista
+  expect(screen.getByText('Alerta de temperatura alta!')).toBeInTheDocument();
+  expect(screen.getByText('Estacao 1')).toBeInTheDocument();
+  expect(screen.getByText('Sensor 1')).toBeInTheDocument();
 });
 ``` 
 
