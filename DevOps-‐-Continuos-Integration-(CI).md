@@ -364,7 +364,6 @@ jobs:
 ```
 
 #### Deploy Frontend
-(***em desenvolvimento***)
 
 ```yaml:API_4_FRONT/.github/workflows/deploy.yml
 name: Deploy Frontend
@@ -403,7 +402,6 @@ jobs:
           curl -f https://frontend.yourdomain.com || exit 1
 ```
 
-(***em desenvolvimento***)
 ### 3. Pipeline de Testes End-to-End (E2E) 
 
 ```
