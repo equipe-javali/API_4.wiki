@@ -389,6 +389,90 @@ describe('ListaSensores', () => {
   });
 });
 ``` 
+**4.2.4  Teste Unitário para Tratamento de dados (BACK)**
+
+Este exemplo demonstra um teste unitário para a função TratarDados, que é responsável pela busca dos dados no redis e tratamento para envio ao BD no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica:  
+
+ * Processamento correto dos dados, verificando se todas as funções são chamadas com os parâmetros esperados.  
+ * Retorno imediato se a conexão com o Redis não for estabelecida.
+  
+**Exemplo de implementação:**
+
+```javascript
+import { TratarDados } from './tratamento';
+import { redisStartConnection } from './redis';
+import { ListagemAlertas, EstacaoPossuiSensorParametro, TratarParametro, CalcularDataCorrigida, PrepararMedicao, RegistrarMedicao, VerificarERegistrarAlertas } from './tratamento';
+import { IDadosEstacao, IAlertaParametro } from '../types/RecepcaoDados';
+
+jest.mock('./redis', () => ({
+  redisStartConnection: jest.fn(),
+}));
+
+jest.mock('./tratamento', () => ({
+  ListagemAlertas: jest.fn(),
+  EstacaoPossuiSensorParametro: jest.fn(),
+  TratarParametro: jest.fn(),
+  CalcularDataCorrigida: jest.fn(),
+  PrepararMedicao: jest.fn(),
+  RegistrarMedicao: jest.fn(),
+  VerificarERegistrarAlertas: jest.fn(),
+}));
+
+describe('TratarDados', () => {
+  let redisMock: any;
+
+  beforeEach(() => {
+    redisMock = {
+      keys: jest.fn(),
+      get: jest.fn(),
+      del: jest.fn(),
+      quit: jest.fn(),
+    };
+    (redisStartConnection as jest.Mock).mockResolvedValue(redisMock);
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('deve processar dados corretamente', async () => {
+    const mockChaves = ['chave1'];
+    const mockConteudoChave = JSON.stringify({ uid: 'uid1', uxt: 'uxt1', parametro1: '10' });
+    const mockAlertas: IAlertaParametro[] = [{ id: 1, nome_json: 'parametro1', condicao: '>', nome: 'Alerta 1', valor: 10 }];
+    const mockMedicao = { sensor: { id: 1 }, data_hora: 'data', valor_calculado: 10 };
+
+    redisMock.keys.mockResolvedValue(mockChaves);
+    redisMock.get.mockResolvedValue(mockConteudoChave);
+    (ListagemAlertas as jest.Mock).mockResolvedValue(mockAlertas);
+    (EstacaoPossuiSensorParametro as jest.Mock).mockResolvedValue(true);
+    (TratarParametro as jest.Mock).mockResolvedValue(10);
+    (CalcularDataCorrigida as jest.Mock).mockResolvedValue('dataCorrigida');
+    (PrepararMedicao as jest.Mock).mockResolvedValue(mockMedicao);
+
+    await TratarDados();
+
+    expect(redisMock.keys).toHaveBeenCalledWith('*');
+    expect(redisMock.get).toHaveBeenCalledWith('chave1');
+    expect(ListagemAlertas).toHaveBeenCalledWith('uid1');
+    expect(EstacaoPossuiSensorParametro).toHaveBeenCalledWith('uid1', 'parametro1');
+    expect(TratarParametro).toHaveBeenCalledWith('uid1', 'parametro1', 10);
+    expect(CalcularDataCorrigida).toHaveBeenCalledWith('uxt1');
+    expect(PrepararMedicao).toHaveBeenCalledWith('uid1', 'parametro1', 'dataCorrigida', 10);
+    expect(RegistrarMedicao).toHaveBeenCalledWith(mockMedicao);
+    expect(VerificarERegistrarAlertas).toHaveBeenCalledWith(mockAlertas, 'parametro1', 10, mockMedicao);
+    expect(redisMock.del).toHaveBeenCalledWith('chave1');
+    expect(redisMock.quit).toHaveBeenCalled();
+  });
+
+  test('deve retornar se não conseguir conectar ao redis', async () => {
+    (redisStartConnection as jest.Mock).mockResolvedValue(null);
+
+    await TratarDados();
+
+    expect(redisMock.keys).not.toHaveBeenCalled();
+  });
+});
+``` 
 
 
 
