@@ -415,6 +415,7 @@ Os testes de integração têm o objetivo de validar que os componentes da API i
 ### 2.1 Quem cria os testes e quando?
 
 Os testes são elaborados antes da criação da funcionalidade, utilizando mocks para simular o comportamento esperado e evitar falhas durante a execução. Assim que o desenvolvedor implementar a funcionalidade, ele deve substituir os mocks por chamadas reais e ajustar o teste para trabalhar com os dados efetivos.
+Essa tarefa é geralmente atribuída a um desenvolvedor focado na área ou a um profissional mais experiente em testes. Eles utilizam os critérios de aceitação das funcionalidades como referência para criar os testes, começando com o uso de mocks para simular comportamentos esperados.
 
 ### 3. Descrição dos Testes Realizados
 
