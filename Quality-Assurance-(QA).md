@@ -42,14 +42,19 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 2. **Quantidade média de erros por requisições**
   * Descrição: Percentual de requisitos com erros durante a sprint.
   * Indicador: _`(Requisições com erros / Total de requisições) * 100`_
-  * Importância: Ajuda a identificar a qualidade das entregas realizadas
+  * Importância: Ajuda a identificar a qualidade das entregas realizadas.
 
 ### Métricas para Atendimento do Requisito
-1. **Velocidade de Entrega**
-  * Descrição: Percentual de pontos entregues em relação ao planejado por sprint.
-  * Indicador: _`(Número de pontos de historia / Total de pontos de historia) / Total de sprint * 100`_
-  * Importância: Ajuda a medir a capacidade da equipe de entregar as funcionalidades previstas no prazo.
-
+1. **Velocidade de Entregas do Total**
+  * Descrição: Pontos entregues em relação ao total.
+  * Indicador: ![PontosEntreguesNaSprint + ( ∑_{i=1}^TotalDeSprints TotaldePontos / TotalDeSprints](https://latex.codecogs.com/png.latex?PontosEntreguesNaSprint%2B%5Cleft(%20%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalDeSprints}%20TotaldePontos%7D%7BTotalDeSprints%7D%20%5Cright))
+  * Importância: Ajuda a compreender o quão avançados ou atrasados cada sprint se encontra em relação a entrega total.
+  * Automatização: Possui, Através do Python.
+1. **Velocidade de Entregas da Sprint**
+  * Descrição: Pontos entregues em relação ao total.
+  * Indicador: ![PontosEntreguesNaSprint / ](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Pontos%20Entregues%20na%20Sprint}}{\text{Pontos%20Planejados%20na%20Sprint}}%20\right)%20\times%20100)
+  * Importância: Ajuda a compreender o quão avançados ou atrasados o desenvolvimento se encontra em relação a sprint.
+  * Automatização: Possui, Através do Python.
 2. **Taxa de Detecção Precoce de Bugs**
   * Descrição: Percentual de bugs detectados nas fases de testes unitários, antes da fase de integração.
   * Indicador: _`(Número de bugs detectados em testes unitários / Total de bugs detectados) * 100`_
@@ -63,8 +68,10 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 ### Métricas do Objetivo da Equipe
 1. **Participação equilibrada no projeto**:
   * Descrição: Mede a equidade da participação de cada membro da equipe.
-  * Indicador: _`(1 - ( ∑((Pontos_Membro - Média_Membro) / Média_Membro * 100) / Total_Membros)) * 100`_
+  * Indicador: 
+![1 - ( ∑_{i=1}^{TotalMembros} ∑_{j=1}^{TotalMembros} |PontosMembro_i - PontosMembro_j| ) / ( 2 * TotalMembros² * ( ∑_{i=1}^{TotalMembros} X_i / TotalMembros ) ) × 100](https://latex.codecogs.com/png.latex?%5Cleft(1%20-%20%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalMembros}%5Csum_%7Bj%3D1%7D%5E{TotalMembros}%20%7CPontosMembro_i%20-%20PontosMembro_j%7C%7D%7B2TotalMembros%5E2%5Cleft(%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalMembros}%20X_i%7D%7BTotalMembros%7D%5Cright)%7D%5Cright)%20%5Ctimes%20100)
   * Importância: Garante que todos contribuíram de maneira justa para o progresso do projeto.
+  * Automatização: Possui, Através do Python.
 
 2. **Eficiência do Fluxo**
   * Descrição: Percentual de tempo ativo de trabalho em relação ao tempo total da sprint.
