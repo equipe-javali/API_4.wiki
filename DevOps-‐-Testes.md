@@ -514,7 +514,7 @@ fireEvent.click(screen.getByText('Salvar'));
 await waitFor(() => screen.getByText('Estação 2'));
 expect(screen.getByText('Estação 2')).toBeInTheDocument();
 expect(screen.getByText('Estação 1')).toBeInTheDocument();
-});```
+});´´´
 
 ---
 
@@ -540,6 +540,7 @@ expect(screen.getByText('Estação 1')).toBeInTheDocument();
     - O item não aparece após o cadastro ou não é possível editá-lo ou excluí-lo. Caso o item seja excluído, ele ainda deve aparecer na listagem, o que indicaria uma falha na operação de exclusão.
 - **Teste:**
 
+```javascript
 `import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { CadastroEstacao } from './CadastroEstacao';
 import { ListaEstacoes } from './ListaEstacoes';
@@ -636,7 +637,7 @@ expect(screen.getByText('Estação 1')).toBeInTheDocument();`
 
 `fireEvent.click(screen.getByText('Excluir'));
 await waitFor(() => expect(screen.queryByText('Estação 1')).not.toBeInTheDocument());
-});`
+});´´´
 
 ---
 
@@ -662,6 +663,7 @@ await waitFor(() => expect(screen.queryByText('Estação 1')).not.toBeInTheDocum
     - O alerta não é exibido na página inicial, mesmo quando as condições para dispará-lo são atendidas, indicando que houve falha na lógica de integração entre as entidades e a exibição do alerta.
 - **Teste:**
 
+```javascript
 `import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { CadastroParametro } from './CadastroParametro';
@@ -800,7 +802,7 @@ await waitFor(() => screen.getByText('Alerta de temperatura alta!'));`
 expect(screen.getByText('Alerta de temperatura alta!')).toBeInTheDocument();
 expect(screen.getByText('Estação 1')).toBeInTheDocument();
 expect(screen.getByText('Sensor 1')).toBeInTheDocument();
-});`
+});´´´
 
 ### 6. Quando Executar os Testes de Integração?
 
