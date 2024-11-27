@@ -34,13 +34,7 @@ Utilizamos as seguintes ferramentas e tecnologias:
 
 **3. Estratégia de Testes Corretivos**
 
-Optamos por adotar testes corretivos em vez de uma abordagem TDD (Test-Driven Development) devido às características do projeto e às seguintes razões:  
-
-* **Cenário de Projeto:** O sistema já possui uma base de código consolidada e a prioridade é identificar e corrigir problemas em funcionalidades existentes.  
-* **Foco na Qualidade do Código Atual:** Os testes corretivos nos permitem assegurar que o código existente funcione conforme esperado antes de implementar novas funcionalidades.  
-* **Agilidade na Correção de Erros:** Em projetos com prazos curtos, os testes corretivos permitem um ciclo rápido de identificação e solução de problemas, o que é essencial para entregar resultados de alta qualidade em menor tempo.  
-
-Embora o TDD seja útil para novos projetos ou funcionalidades, a abordagem corretiva é mais eficaz no contexto atual para priorizar a estabilidade da aplicação. 
+Optamos por adotar testes corretivos.  
 
 **3.1. Identificação de Erros**
 
@@ -61,7 +55,7 @@ Deverão conter mensagens sugestivas, apresentando o que era esperado e qual o r
 * **Armazenamento dos teste:** Os testes serão armazenados na pasta **_tests_** dentro da raiz do projeto.
 * **Execução de Testes:**  Os testes unitários serão executados pelo desenvolvedor responsável pela criação da função.  
 Os testes realizados após qualquer alteração significativa no código serão apenas aqueles que envolvem a parte em desenvolvimento, usando o comando "**_npm test nomedafuncaotestada.test.tsx_**"  
-Os testes completos serão executados de forma automatizada, após o _pull request_,  conforme nosso plano de integração contínua.  
+  
 * **Análise dos Resultados:**  Os resultados serão analisados para identificar erros e realizar as correções necessárias.
 * **Ao encontrar os erros, o desenvolvedor deverá seguir os passos abaixo:**  
     1. Executar novamente o teste que falhou para analisar e documentar as condições em que o erro ocorre (entradas, estados dos componentes e mensagens de erro);
@@ -70,6 +64,7 @@ Os testes completos serão executados de forma automatizada, após o _pull reque
     4. Corrigir o erro: 
         1. **Erros de Lógica:** Nesse caso o desenvolvedor deverá fazer a correção da lógica.   
         2. **Erros de Configuração:** Problemas na configuração do ambiente de teste deverão ser relatados à equipe responsável para a devida correção.  
+    Se, ao executar o teste, o desenvolvedor encontrar erros em funcionalidades de outro desenvolvedor, caberá a ele corrigi-lo, se possível. Caso não consiga, deverá contatar o desenvolvedor responsável.  
     5. Após a correção deve-se executar o teste novamente, até que não apresente erro algum.
 
 **4. Implementação**
@@ -394,6 +389,7 @@ describe('ListaSensores', () => {
   });
 });
 ``` 
+
 
 
    
