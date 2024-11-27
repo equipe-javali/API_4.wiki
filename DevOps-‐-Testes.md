@@ -481,7 +481,8 @@ Os testes de integração têm o objetivo de validar que os componentes da API i
 - **Falha Esperada**: Caso o item não apareça na listagem ou os dados não estejam corretos, indicando que houve falha na persistência ou exibição dos dados.
 - **Teste:**
 
-`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+```javascript
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { CadastroEstacao } from './CadastroEstacao';
 import { ListaEstacoes } from './ListaEstacoes'; 
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -513,7 +514,7 @@ fireEvent.click(screen.getByText('Salvar'));
 await waitFor(() => screen.getByText('Estação 2'));
 expect(screen.getByText('Estação 2')).toBeInTheDocument();
 expect(screen.getByText('Estação 1')).toBeInTheDocument();
-});`
+});```
 
 ---
 
