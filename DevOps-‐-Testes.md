@@ -78,7 +78,7 @@ Os testes completos serão executados de forma automatizada, após o _pull reque
 
 Para garantir testes confiáveis e independentes, criamos um ambiente de teste separado:
 
-* **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado, numa _branch_ nomeada **_"Devops-Testes"_** com uma configuração próxima à do ambiente de produção.
+* **Configuração do Ambiente de Teste:** Criamos um ambiente de teste separado com uma configuração próxima à do ambiente de produção.
 * **Dados de Teste:** Desenvolvemos dados específicos para testes unitários, de modo que os testes não interfiram na produção.
 
 **4.2. Implementação dos Testes**
