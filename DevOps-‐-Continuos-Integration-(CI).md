@@ -369,9 +369,10 @@ jobs:
 name: Deploy Frontend
 
 on:
-  push:
-    branches: [ main ]
-  workflow_dispatch: # Permite o deploy manual
+  workflow_run:
+    workflows: ["CI Frontend Integration Tests"]  # Nome exato do workflow de CI
+    types:
+      - completed
 
 jobs:
   deploy:
