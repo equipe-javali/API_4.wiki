@@ -514,7 +514,8 @@ fireEvent.click(screen.getByText('Salvar'));
 await waitFor(() => screen.getByText('Estação 2'));
 expect(screen.getByText('Estação 2')).toBeInTheDocument();
 expect(screen.getByText('Estação 1')).toBeInTheDocument();
-});´´´
+});
+``` 
 
 ---
 
@@ -637,7 +638,8 @@ expect(screen.getByText('Estação 1')).toBeInTheDocument();`
 
 `fireEvent.click(screen.getByText('Excluir'));
 await waitFor(() => expect(screen.queryByText('Estação 1')).not.toBeInTheDocument());
-});´´´
+});
+``` 
 
 ---
 
@@ -802,7 +804,8 @@ await waitFor(() => screen.getByText('Alerta de temperatura alta!'));`
 expect(screen.getByText('Alerta de temperatura alta!')).toBeInTheDocument();
 expect(screen.getByText('Estação 1')).toBeInTheDocument();
 expect(screen.getByText('Sensor 1')).toBeInTheDocument();
-});´´´
+});
+``` 
 
 ### 6. Quando Executar os Testes de Integração?
 
