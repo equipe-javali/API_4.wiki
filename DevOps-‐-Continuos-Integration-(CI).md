@@ -406,54 +406,44 @@ jobs:
 (***em desenvolvimento***)
 ### 3. Pipeline de Testes End-to-End (E2E) 
 
-```yaml:API_4/.github/workflows/e2e-tests.yml
-name: E2E Tests
+```
+yaml:API_4/.github/workflows/e2e-tests.yml
+   name: E2E Tests
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+   on:
+     workflow_run:
+       workflows: ["Deploy Backend", "Deploy Frontend"]  # Nomes exatos dos workflows de deploy
+       types:
+         - completed
 
-jobs:
-  e2e:
-    runs-on: ubuntu-latest
+   jobs:
+     e2e:
+       if: |
+         (github.event.workflow_run.name == 'Deploy Backend' && 
+          github.event.workflow_run.conclusion == 'success') ||
+         (github.event.workflow_run.name == 'Deploy Frontend' && 
+          github.event.workflow_run.conclusion == 'success')
+       runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+       steps:
+         - name: Checkout code
+           uses: actions/checkout@v3
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
+         - name: Setup Node.js
+           uses: actions/setup-node@v3
+           with:
+             node-version: '18'
 
-      - name: Install dependencies
-        run: |
-          cd API_4_BACK
-          npm install
-          cd ../API_4_FRONT
-          npm install
+         - name: Install dependencies
+           run: |
+             npm install
 
-      - name: Start Backend
-        run: |
-          cd API_4_BACK
-          npm run build
-          nohup node build/main.js &
-
-      - name: Start Frontend
-        run: |
-          cd API_4_FRONT
-          npm run build
-          vercel --prod &
-
-      - name: Wait for Services
-        run: sleep 30 # Aguardar os serviços iniciarem
-
-      - name: Run E2E Tests
-        run: |
-          cd API_4_FRONT
-          npx cypress run
+         - name: Run E2E Tests
+           env:
+             BACKEND_URL: ${{ secrets.BACKEND_URL }}   # URL do Backend implantado no AWS
+             FRONTEND_URL: ${{ secrets.FRONTEND_URL }} # URL do Frontend implantado no Vercel
+           run: |
+             npx cypress run --env backendUrl=$BACKEND_URL,frontendUrl=$FRONTEND_URL
 ```
 
 ## SonarCloud no Fluxo de CI
