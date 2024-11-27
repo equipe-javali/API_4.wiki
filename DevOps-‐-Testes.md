@@ -412,6 +412,10 @@ Os testes de integração têm o objetivo de validar que os componentes da API i
 - Garantir que dados inseridos na API sejam corretamente persistidos e retornados ao usuário.
 - Testar a exibição de informações dinâmicas, como alertas, após interações com a base de dados.
 
+### 2.1 Quem cria os testes e quando?
+
+Os testes são elaborados antes da criação da funcionalidade, utilizando mocks para simular o comportamento esperado e evitar falhas durante a execução. Assim que o desenvolvedor implementar a funcionalidade, ele deve substituir os mocks por chamadas reais e ajustar o teste para trabalhar com os dados efetivos.
+
 ### 3. Descrição dos Testes Realizados
 
 ### 3.1 Envio de Dados e Captação Coerente
@@ -812,10 +816,9 @@ test('Cadastro integrado (parametro -> sensor -> estacao -> alerta) validando re
 ``` 
 
 ### 6. Quando Executar os Testes de Integração?
+- Manualmente, sempre que o desenvolvedor desejar, executando npm test localmente.
+- Após todas as funções serem feitas, pode descomentar a linha no CI, deixando o teste de integração automático.
 
-- **Após os Testes Unitários**: Os testes de integração devem ser executados para verificar se as interações entre os módulos estão funcionando corretamente.
-- **Após Merge de Código**: Sempre que um merge for realizado no código, os testes de integração devem ser executados para garantir que a combinação das alterações com o código existente não cause problemas de compatibilidade.
-- **Durante o Desenvolvimento**: Os testes de integração devem ser realizados regularmente durante o desenvolvimento de novas funcionalidades ou alterações significativas.
 
 ### 7. Responsáveis pela Execução dos Testes
 
