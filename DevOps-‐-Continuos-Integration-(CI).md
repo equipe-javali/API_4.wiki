@@ -49,31 +49,18 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 
 5. **Execução dos Pipelines de CI**
    - **GitHub Actions** monitora a branch `main` para eventos de `push` e `pull_request`.
-   - **Pipelines Separados para Backend e Frontend**:
-     - **Backend (`API_4_BACK`)**
-       - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
-       - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
-       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. A execução automática diária pode ser comentada conforme as necessidades da equipe de desenvolvimento. Assim, os desenvolvedores determinam quando todo código a ser testado no teste de integração está pronto e acionam o teste manualmente pela aba Github Actions:
+   - **Os pipelines abaixo são existem tanto para o Backend como para o Frontend**:
+      - **A cada pull request ou push para a branch *main*:
+          - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
+          - **Build**: Assim que os testes unitários são concluídos com sucesso, é feito o build da aplicação.
+          - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
+      - **Com acionamento manual**:
+          - **Testes de Integração**: O desenvolvedor responsável pelos testes de integração, alguém com conhecimentos mais amplos sobre o código do projeto, determina quando o código para a realização do teste já foi desenvolvido e quando é adequado que o teste de integração seja. Isso é feito por acionamento manual do workflow na aba Github Actions:
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
-     - **Frontend (`API_4_FRONT`)**
-       - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
-       - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
-       - **Testes de Integração**: Executados diariamente à meia-noite UTC ou por acionamento manual do workflow. Configurados da mesma forma que os testes de integração do backend. Cabe aos desenvolvedores usar a configuração automática ou manual de forma adequada. O acionamento manual pode ser feito pela aba Github Actions:
-![AcionManualFront_Integration_Tests](https://github.com/user-attachments/assets/27471df4-4e4e-4fd3-9659-19c11d736cd4)
-6. **Deploy Automático**
-   - **Deploy Separado para Backend e Frontend**:
-     - **Backend**: Deploy automático disparado após aprovação nos testes de integração.
-     - **Frontend**: Deploy automático disparado após aprovação nos testes de integração.
-   - **Verificação Pós-Deploy**: Utiliza comandos `curl` para assegurar que os serviços estão respondendo conforme o esperado após o deploy.
-
-7. **Testes End-to-End (E2E)**
-   - Implementação de testes E2E para garantir que o frontend está interagindo corretamente com o backend após o deploy.
-   - **Ferramentas Utilizadas**: Cypress.
-   - **Execução dos Testes**: Realizados após o deploy de ambos os componentes, garantindo a integração completa do sistema.
-
-8. **Monitoramento e Feedback**
-   - Ferramentas de monitoramento acompanham a saúde do sistema e alertam sobre possíveis problemas.
-   - Logs e artefatos do build são analisados para identificar possíveis melhorias ou correções futuras.
+   - **Deploy Automático**
+      - **Acionado automaticamente após os testes de integração:
+          - **Backend**: **explicar como funciona**.
+          - **Frontend**: **explicar como funciona**.
 
 ## Estrutura dos Pipelines de CI/CD
 
@@ -95,7 +82,7 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -109,9 +96,7 @@ jobs:
         run: npm install
 
       - name: Run unit tests
-        run: npm run test:unit
-      - name: Build
-        run: npm run build
+        run: npm test
 
       - name: Upload Test Results
         if: always()
@@ -119,7 +104,11 @@ jobs:
         with:
           name: test-results
           path: test-results.xml
+
+      - name: Build
+        run: npm run build
 ```
+
 ##### Pipeline SonarCloud
 
 ```
@@ -363,86 +352,9 @@ jobs:
           EOF
 ```
 
-#### Deploy Frontend
+#### Deploy Frontend **INSERIR AQUI SCRIPT DE DEPLOY AUTOMÁTICO DO FRONT**
 
 ```yaml:API_4_FRONT/.github/workflows/deploy.yml
-name: Deploy Frontend
-
-on:
-  workflow_run:
-    workflows: ["CI Frontend Integration Tests"]  # Nome exato do workflow de CI
-    types:
-      - completed
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      - name: Deploy to Vercel
-        run: vercel --prod
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
-      - name: Verify Deployment
-        run: |
-          curl -f https://frontend.yourdomain.com || exit 1
-```
-
-### 3. Pipeline de Testes End-to-End (E2E) 
-
-```
-yaml:API_4/.github/workflows/e2e-tests.yml
-   name: E2E Tests
-
-   on:
-     workflow_run:
-       workflows: ["Deploy Backend", "Deploy Frontend"]  # Nomes exatos dos workflows de deploy
-       types:
-         - completed
-
-   jobs:
-     e2e:
-       if: |
-         (github.event.workflow_run.name == 'Deploy Backend' && 
-          github.event.workflow_run.conclusion == 'success') ||
-         (github.event.workflow_run.name == 'Deploy Frontend' && 
-          github.event.workflow_run.conclusion == 'success')
-       runs-on: ubuntu-latest
-
-       steps:
-         - name: Checkout code
-           uses: actions/checkout@v3
-
-         - name: Setup Node.js
-           uses: actions/setup-node@v3
-           with:
-             node-version: '18'
-
-         - name: Install dependencies
-           run: |
-             npm install
-
-         - name: Run E2E Tests
-           env:
-             BACKEND_URL: ${{ secrets.BACKEND_URL }}   # URL do Backend implantado no AWS
-             FRONTEND_URL: ${{ secrets.FRONTEND_URL }} # URL do Frontend implantado no Vercel
-           run: |
-             npx cypress run --env backendUrl=$BACKEND_URL,frontendUrl=$FRONTEND_URL
 ```
 
 ## SonarCloud no Fluxo de CI
@@ -477,5 +389,3 @@ O **SonarCloud** é integrado aos pipelines de CI do backend e frontend para gar
 - **Qualidade do Código**: Ferramentas como o SonarCloud asseguram que o código mantenha padrões elevados de qualidade e segurança.
 
 ---
-
-*(fim da documentação)*
