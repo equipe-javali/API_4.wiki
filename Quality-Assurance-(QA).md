@@ -48,20 +48,20 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 
 ### Métricas para Atendimento do Requisito
 1. **Progresso de Entregas do Total**
-  * Descrição: Pontos entregues em relação ao total.
-  * Indicador: ![PontosEntreguesNaSprint + ( ∑_{i=1}^TotalDeSprints TotaldePontos / TotalDeSprints](https://latex.codecogs.com/png.latex?PontosEntreguesNaSprint%2B%5Cleft(%20%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalDeSprints}%20TotaldePontos%7D%7BTotalDeSprints%7D%20%5Cright))
-  * Importância: Ajuda a compreender o quão avançados ou atrasados cada sprint se encontra em relação a entrega total.
+  * Descrição: Quantidade de Pontos entregues na sprint menos a média de pontos das sprint.
+  * Indicador: ![Pontos entregues na Sprint - ( ∑_{i=1}^(Pontos das Sprints) Pontos da Sprint_i / Total de Sprints](https://latex.codecogs.com/png.latex?{\text{Pontos%20entregues%20na%20Sprint}}-%5Cleft(%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{\text{Pontos%20das%20Sprints}}%20{\text{Pontos%20da%20Sprint}}_i%7D%7B{\text{Total%20de%20Sprints}}%7D%5Cright))
+  * Importância: Ajuda a compreender o quão avançados ou atrasados cada sprint se encontra ou se encontrou em relação a entrega total.
   * Automatização: Possui, Através do Python.
 
-2. **Progresso de Entregas da Sprint**
-  * Descrição: Pontos entregues em relação ao total.
-  * Indicador: ![PontosEntreguesNaSprint](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Pontos%20Entregues%20na%20Sprint}}{\text{Pontos%20Planejados%20na%20Sprint}}%20\right)%20\times%20100)
+1. **Progresso de Entregas da Sprint**
+  * Descrição: Percentual de Pontos entregados em relação ao total de pontos planejados pontos planejados.
+  * Indicador: ![(Pontos entregues na Sprint / Pontos planejados na Sprint) × 100](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Pontos%20entregues%20na%20Sprint}}{\text{Pontos%20planejados%20na%20Sprint}}%20\right)%20\times%20100)
   * Importância: Ajuda a compreender o quão avançados ou atrasados o desenvolvimento se encontra em relação a sprint.
   * Automatização: Possui, Através do Python.
 
-2. **Taxa de Detecção Precoce de Bugs**
+3. **Taxa de Detecção Precoce de Bugs**
   * Descrição: Percentual de bugs detectados nas fases de testes unitários, antes da fase de integração.
-  * Indicador: _`(Número de bugs detectados em testes unitários / Total de bugs detectados) * 100`_
+  * Indicador: ![(Bugs detectados em testes unitários / Total de bugs detectados) × 100](https://latex.codecogs.com/png.latex?\left(%20\frac{\text{Bugs%20detectados%20em%20testes%20unitario}}{\text{Total%20de%20bugs%20detectados}}%20\right)%20\times%20100)
   * Importância: Indica a qualidade dos testes unitários e reduz retrabalhos e custos com correções.
   * Automatização: Não possui, feita de modo manual.
 
@@ -74,8 +74,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 ### Métricas do Objetivo da Equipe
 1. **Participação equilibrada no projeto**:
   * Descrição: Mede a equidade da participação de cada membro da equipe.
-  * Indicador: 
-![1 - ( ∑_{i=1}^{TotalMembros} ∑_{j=1}^{TotalMembros} |PontosMembro_i - PontosMembro_j| ) / ( 2 * TotalMembros² * ( ∑_{i=1}^{TotalMembros} X_i / TotalMembros ) ) × 100](https://latex.codecogs.com/png.latex?%5Cleft(1%20-%20%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalMembros}%5Csum_%7Bj%3D1%7D%5E{TotalMembros}%20%7CPontosMembro_i%20-%20PontosMembro_j%7C%7D%7B2TotalMembros%5E2%5Cleft(%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalMembros}%20X_i%7D%7BTotalMembros%7D%5Cright)%7D%5Cright)%20%5Ctimes%20100)
+  * Indicador: ![1 - ( ∑_{i=1}^{TotalMembros} ∑_{j=1}^{TotalMembros} |PontosMembro_i - PontosMembro_j| ) / ( 2 * TotalMembros² × ( ∑_{i=1}^{TotalMembros} X_i / TotalMembros ) ) × 100](https://latex.codecogs.com/png.latex?%5Cleft(1%20-%20%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalMembros}%5Csum_%7Bj%3D1%7D%5E{TotalMembros}%20%7CPontosMembro_i%20-%20PontosMembro_j%7C%7D%7B2TotalMembros%5E2%5Cleft(%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E{TotalMembros}%20X_i%7D%7BTotalMembros%7D%5Cright)%7D%5Cright)%20%5Ctimes%20100)
   * Importância: Garante que todos contribuíram de maneira justa para o progresso do projeto.
   * Automatização: Possui, Através do Python.
 
