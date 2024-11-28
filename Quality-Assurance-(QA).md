@@ -137,6 +137,8 @@ A seguir está a descrição detalhada das práticas de Garantia de Qualidade im
 - **Feedback Rápido:** Proporciona feedback imediato sobre a qualidade do código, assegurando altos padrões de qualidade.
 - **Automação de Tarefas Repetitivas:** Automatiza tarefas repetitivas, como testes e builds, aumentando a eficiência da equipe.
 
+> Para mais detalhes, consulte a página sobre [CI](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Continuos-Integration-(CI)).
+
 ### **3. Deploy**
 
 **Importância:** O deploy ocorre após as etapas da integração contínua, efetuando a instalação e atualização de dependências, o processo de build e a publicação da aplicação atualizada para o ambiente de produção, evitando erros durante o processo.
@@ -180,3 +182,5 @@ A seguir está a descrição detalhada das práticas de Garantia de Qualidade im
 - **Facilidade de Manutenção:** Torna a manutenção do software mais eficiente ao fornecer um guia claro sobre como o sistema funciona.
 - **Onboarding de Novos Desenvolvedores:** Facilita a integração de novos membros na equipe, tornando-os produtivos mais rapidamente.
 - **Redução de Erros:** Evita erros causados pela falta de compreensão sobre o funcionamento do sistema.
+
+> Para mais detalhes, consulte a página sobre [Documentação](https://github.com/equipe-javali/API_4/wiki/DevOps-‐-Documentação).
