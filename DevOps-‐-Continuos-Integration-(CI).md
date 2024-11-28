@@ -8,16 +8,13 @@
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários)
-            - [Pipeline de análise de código SonarCloud](#pipeline-sonarcloud)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
             - [Pipeline de Deploy do Backend](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
             - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários-1)
-            - [Pipeline de análise de código SonarCloud](#pipeline-sonarcloud-1)
             - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração-1)
             - [Pipeline de Deploy do Frontend](#deploy-frontend)
     - [2. Pipeline de Testes Pós-deploy End-to-End (E2E)](#3-pipeline-de-testes-end-to-end-e2e)
-4. [SonarCloud no Fluxo de CI](#sonarcloud-no-fluxo-de-ci)
 5. [Considerações Adicionais](#considerações-adicionais)
 6. [Benefícios da Integração Contínua no Projeto](#benefícios-da-integração-continua-no-projeto)
 
@@ -53,7 +50,6 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
       - **A cada pull request ou push para a branch *main*:
           - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
           - **Build**: Assim que os testes unitários são concluídos com sucesso, é feito o build da aplicação.
-          - **Análise de código SonarCloud**: Executado assim que os testes unitários são concluídos.
       - **Com acionamento manual**:
           - **Testes de Integração**: O desenvolvedor responsável pelos testes de integração, alguém com conhecimentos mais amplos sobre o código do projeto, determina quando o código para a realização do teste já foi desenvolvido e quando é adequado que o teste de integração seja. Isso é feito por acionamento manual do workflow na aba Github Actions:
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
@@ -109,51 +105,12 @@ jobs:
         run: npm run build
 ```
 
-##### Pipeline SonarCloud
-
-```
-name: SonarCloud Analysis
-
-on:
-  workflow_run:
-    workflows: ["CI Unit Tests"]
-    types:
-      - completed
-
-jobs:
-  sonarcloud:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-```
-
 ##### Pipeline de Testes de Integração
 
 ```yaml:API_4_BACK/.github/workflows/ci-integration-tests.yml
 name: CI Backend Integration Tests
 
 on:
-  schedule:
-    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC - COMENTE SE NECESSÁRIO
   workflow_dispatch:       # Permite acionamento manual do workflow
 
   jobs:
@@ -267,8 +224,6 @@ jobs:
 name: CI Frontend Integration Tests
 
 on:
-  schedule:
-    - cron: '0 0 * * *' # Executa diariamente à meia-noite UTC - COMENTE SE NECESSÁRIO
   workflow_dispatch:       # Permite acionamento manual do workflow
 
 jobs:
