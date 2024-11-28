@@ -389,96 +389,164 @@ describe('ListaSensores', () => {
   });
 });
 ``` 
-**4.2.4  Teste Unitário para Tratamento de dados (BACK)**
 
-Este exemplo demonstra um teste unitário para a função TratarDados, que é responsável pela busca dos dados no redis e tratamento para envio ao BD no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica:  
+**4.2.4 Teste Unitário para Checar Alerta (BACK)**
 
- * Processamento correto dos dados, verificando se todas as funções são chamadas com os parâmetros esperados.  
- * Retorno imediato se a conexão com o Redis não for estabelecida.
+Este exemplo demonstra um teste unitário para a função [ChecaAlerta](vscode-file://vscode-app/c:/Users/katia/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html), que é responsável por verificar se um valor atende a uma condição específica definida em um alerta no nosso sistema de coleta de dados de estações meteorológicas. O teste verifica:
+
+ * Condições corretas: Testa se a função [ChecaAlerta](vscode-file://vscode-app/c:/Users/katia/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) retorna o valor esperado para diferentes condições (<, >, <=, >=, =).  
+
+ * Condições desconhecidas: Testa se a função [ChecaAlerta](vscode-file://vscode-app/c:/Users/katia/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html) retorna false para condições não reconhecidas.
   
 **Exemplo de implementação:**
 
 ```javascript
-import { TratarDados } from './tratamento';
-import { redisStartConnection } from './redis';
-import { ListagemAlertas, EstacaoPossuiSensorParametro, TratarParametro, CalcularDataCorrigida, PrepararMedicao, RegistrarMedicao, VerificarERegistrarAlertas } from './tratamento';
-import { IDadosEstacao, IAlertaParametro } from '../types/RecepcaoDados';
+import { ChecaAlerta } from '../services/tratamento';
+import { IAlertaParametro } from '../types/RecepcaoDados';
 
-jest.mock('./redis', () => ({
-  redisStartConnection: jest.fn(),
-}));
-
-jest.mock('./tratamento', () => ({
-  ListagemAlertas: jest.fn(),
-  EstacaoPossuiSensorParametro: jest.fn(),
-  TratarParametro: jest.fn(),
-  CalcularDataCorrigida: jest.fn(),
-  PrepararMedicao: jest.fn(),
-  RegistrarMedicao: jest.fn(),
-  VerificarERegistrarAlertas: jest.fn(),
-}));
-
-describe('TratarDados', () => {
-  let redisMock: any;
-
-  beforeEach(() => {
-    redisMock = {
-      keys: jest.fn(),
-      get: jest.fn(),
-      del: jest.fn(),
-      quit: jest.fn(),
-    };
-    (redisStartConnection as jest.Mock).mockResolvedValue(redisMock);
+describe('ChecaAlerta', () => {
+  test('deve retornar true quando valor é menor que alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '<', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 5);
+    expect(resultado).toBe(true);
   });
 
-  afterEach(() => {
-    jest.clearAllMocks();
+  test('deve retornar false quando valor não é menor que alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '<', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 15);
+    expect(resultado).toBe(false);
   });
 
-  test('deve processar dados corretamente', async () => {
-    const mockChaves = ['chave1'];
-    const mockConteudoChave = JSON.stringify({ uid: 'uid1', uxt: 'uxt1', parametro1: '10' });
-    const mockAlertas: IAlertaParametro[] = [{ id: 1, nome_json: 'parametro1', condicao: '>', nome: 'Alerta 1', valor: 10 }];
-    const mockMedicao = { sensor: { id: 1 }, data_hora: 'data', valor_calculado: 10 };
-
-    redisMock.keys.mockResolvedValue(mockChaves);
-    redisMock.get.mockResolvedValue(mockConteudoChave);
-    (ListagemAlertas as jest.Mock).mockResolvedValue(mockAlertas);
-    (EstacaoPossuiSensorParametro as jest.Mock).mockResolvedValue(true);
-    (TratarParametro as jest.Mock).mockResolvedValue(10);
-    (CalcularDataCorrigida as jest.Mock).mockResolvedValue('dataCorrigida');
-    (PrepararMedicao as jest.Mock).mockResolvedValue(mockMedicao);
-
-    await TratarDados();
-
-    expect(redisMock.keys).toHaveBeenCalledWith('*');
-    expect(redisMock.get).toHaveBeenCalledWith('chave1');
-    expect(ListagemAlertas).toHaveBeenCalledWith('uid1');
-    expect(EstacaoPossuiSensorParametro).toHaveBeenCalledWith('uid1', 'parametro1');
-    expect(TratarParametro).toHaveBeenCalledWith('uid1', 'parametro1', 10);
-    expect(CalcularDataCorrigida).toHaveBeenCalledWith('uxt1');
-    expect(PrepararMedicao).toHaveBeenCalledWith('uid1', 'parametro1', 'dataCorrigida', 10);
-    expect(RegistrarMedicao).toHaveBeenCalledWith(mockMedicao);
-    expect(VerificarERegistrarAlertas).toHaveBeenCalledWith(mockAlertas, 'parametro1', 10, mockMedicao);
-    expect(redisMock.del).toHaveBeenCalledWith('chave1');
-    expect(redisMock.quit).toHaveBeenCalled();
+  test('deve retornar true quando valor é maior que alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '>', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 15);
+    expect(resultado).toBe(true);
   });
 
-  test('deve retornar se não conseguir conectar ao redis', async () => {
-    (redisStartConnection as jest.Mock).mockResolvedValue(null);
+  test('deve retornar false quando valor não é maior que alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '>', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 5);
+    expect(resultado).toBe(false);
+  });
 
-    await TratarDados();
+  test('deve retornar true quando valor é menor ou igual a alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '<=', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 10);
+    expect(resultado).toBe(true);
+  });
 
-    expect(redisMock.keys).not.toHaveBeenCalled();
+  test('deve retornar false quando valor não é menor ou igual a alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '<=', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 15);
+    expect(resultado).toBe(false);
+  });
+
+  test('deve retornar true quando valor é maior ou igual a alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '>=', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 10);
+    expect(resultado).toBe(true);
+  });
+
+  test('deve retornar false quando valor não é maior ou igual a alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '>=', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 5);
+    expect(resultado).toBe(false);
+  });
+
+  test('deve retornar true quando valor é igual a alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '=', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 10);
+    expect(resultado).toBe(true);
+  });
+
+  test('deve retornar false quando valor não é igual a alerta.valor', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: '=', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 5);
+    expect(resultado).toBe(false);
+  });
+
+  test('deve retornar false para condição desconhecida', () => {
+    const alerta: IAlertaParametro = { id: 1, nome_json: 'parametro1', condicao: 'desconhecida', nome: 'Alerta 1', valor: 10 };
+    const resultado = ChecaAlerta(alerta, 10);
+    expect(resultado).toBe(false);
   });
 });
 ``` 
 
+Não é necessário mockar serviços externos, pois a função **ChecaAlerta** é uma função pura que não depende de serviços externos.
+
+**<u>Cenário 1: Verificação correta das condições<u>**  
+ Testamos se a função **ChecaAlerta** retorna `true` ou `false` corretamente para diferentes condições (`<`, `>`, `<=`, `>=`, `=`). Por exemplo:
+
+- **Para a condição `<`**:
+  - Retorna `true` quando o valor é menor que `alerta.valor`.
+  - Retorna `false` caso contrário.
+
+- **Para a condição `>`**:
+  - Retorna `true` quando o valor é maior que `alerta.valor`.
+  - Retorna `false` caso contrário.
+
+- **Para a condição `<=`**:
+  - Retorna `true` quando o valor é menor ou igual a `alerta.valor`.
+  - Retorna `false` caso contrário.
+
+- **Para a condição `>=`**:
+  - Retorna `true` quando o valor é maior ou igual a `alerta.valor`.
+  - Retorna `false` caso contrário.
+
+- **Para a condição `=`**:
+  - Retorna `true` quando o valor é igual a `alerta.valor`.
+  - Retorna `false` caso contrário.
+
+**<u>Cenário 2: Tratamento de condições desconhecidas<u>**  
+Testamos se a função **ChecaAlerta** retorna `false` para condições não reconhecidas. Por exemplo, se a condição é desconhecida, a função deve retornar `false`.
+
+**Estratégia de Testes**
+
+1. **Cobertura Completa de Condições Reconhecidas:**
+   - Garantir que todas as condições esperadas (`<`, `>`, `<=`, `>=`, `=`) sejam testadas com diferentes valores de entrada.
+   - Validar os cenários positivos (onde a condição é verdadeira) e negativos (onde a condição é falsa).
+
+2. **Tratamento de Condições Inválidas:**
+   - Testar entradas onde a condição fornecida é desconhecida, como valores inválidos (`"???"`, `"abc"`, etc.).
+   - Confirmar que a função retorna sempre `false` nesses casos.
+
+3. **Validação com Diferentes Tipos de Dados:**
+   - Garantir que a função se comporte corretamente com tipos de dados válidos (números inteiros e decimais).
+   - Testar cenários com entradas inesperadas (como strings ou valores `null`) para verificar robustez.
+
+**Exemplos de Casos de Teste**
+
+ * Cenário 1: Condições Reconhecidas
+
+| Condição | `valor` | `alerta.valor` | Resultado Esperado |
+|----------|---------|----------------|--------------------|
+| `<`      | 5       | 10             | `true`             |
+| `<`      | 10      | 5              | `false`            |
+| `>`      | 15      | 10             | `true`             |
+| `>`      | 5       | 10             | `false`            |
+| `<=`     | 5       | 5              | `true`             |
+| `<=`     | 6       | 5              | `false`            |
+| `>=`     | 10      | 10             | `true`             |
+| `>=`     | 9       | 10             | `false`            |
+| `=`      | 20      | 20             | `true`             |
+| `=`      | 15      | 20             | `false`            |
+
+ * Cenário 2: Condições Desconhecidas
+
+| Condição   | `valor` | `alerta.valor` | Resultado Esperado |
+|------------|---------|----------------|--------------------|
+| `???`      | 5       | 10             | `false`            |
+| `"abc"`    | 10      | 10             | `false`            |
+| `null`     | 10      | 5              | `false`            |
 
 
-   
+**Resposta do teste:**  
+![image](https://github.com/user-attachments/assets/85fdb1b9-20e5-4081-84f3-bb9bc0ef7f87)
 
+ * **Conclusão**  
 
+A função **ChecaAlerta** é validada para garantir que opere corretamente em todos os cenários esperados e que seja robusta contra entradas inválidas. A estratégia de testes cobre tanto os casos positivos quanto os negativos, além de tratar condições desconhecidas de forma previsível e segura.
 
 <span id='integracao'>
 
