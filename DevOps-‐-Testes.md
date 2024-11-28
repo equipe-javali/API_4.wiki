@@ -544,7 +544,7 @@ Testamos se a função **ChecaAlerta** retorna `false` para condições não rec
 **Resposta do teste:**  
 ![image](https://github.com/user-attachments/assets/85fdb1b9-20e5-4081-84f3-bb9bc0ef7f87)
 
- * **Conclusão**  
+**Conclusão**  
 
 A função **ChecaAlerta** é validada para garantir que opere corretamente em todos os cenários esperados e que seja robusta contra entradas inválidas. A estratégia de testes cobre tanto os casos positivos quanto os negativos, além de tratar condições desconhecidas de forma previsível e segura.
 
