@@ -7,14 +7,13 @@
 3. [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
     - [1. Pipelines Separados para Backend e Frontend](#1-pipelines-separados-para-backend-e-frontend)
         - [Backend (`API_4_BACK`)](#backend-api_4_back)
-            - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários)
-            - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração)
-            - [Pipeline de Deploy do Backend](#deploy-backend)
+            - [Pipeline de CI](#pipeline-de-testes-unitários)
+            - [Testes de Integração](#pipeline-de-testes-de-integração)
+            - [Deploy](#deploy-backend)
         - [Frontend (`API_4_FRONT`)](#frontend-api_4_front)
-            - [Pipeline de Testes Unitários](#pipeline-de-testes-unitários-1)
-            - [Pipeline de Testes de Integração](#pipeline-de-testes-de-integração-1)
-            - [Pipeline de Deploy do Frontend](#deploy-frontend)
-    - [2. Pipeline de Testes Pós-deploy End-to-End (E2E)](#3-pipeline-de-testes-end-to-end-e2e)
+            - [Pipeline de CI](#pipeline-de-testes-unitários-1)
+            - [Testes de Integração](#pipeline-de-testes-de-integração-1)
+            - [Deploy](#deploy-frontend)
 5. [Considerações Adicionais](#considerações-adicionais)
 6. [Benefícios da Integração Contínua no Projeto](#benefícios-da-integração-continua-no-projeto)
 
@@ -28,35 +27,46 @@ A **Integração Contínua (CI)** é uma prática essencial no processo de desen
 
 O fluxo de integração contínua no **API_4** segue os seguintes passos:
 
-1. **Planejamento e Criação do Backlog**
-   - Em contato com o cliente e reuniões com a equipe de desenvolvimento, o **Product Owner (PO)** elabora o backlog total e o backlog da sprint atual.
-
-2. **Gerenciamento de Tarefas no Taiga**
-   - A branch `main` é utilizada para criar as tarefas no **Taiga**.
+1. **Gerenciamento de Tarefas no Taiga**
+   - A partir do backlog, as tarefas a serem desenvolvidas são criadas no **Taiga**.
    - As tarefas no Taiga são atribuídas aos desenvolvedores responsáveis.
 
-3. **Desenvolvimento em Branches de Tarefa**
+2. **Desenvolvimento em Branches de Tarefa**
    - Trabalhamos com uma estrutura de branches trunk-based.
    - Cada desenvolvedor cria uma branch específica para a tarefa, identificada pelo nome, por exemplo, `Task-77`.
    - O desenvolvimento da funcionalidade acontece nessa branch, com commits frequentes que refletem o progresso.
 
 4. **Integração via Pull Request (PR)**
-   - Quando há progresso significativo na funcionalidade (idealmente a cada dia), o desenvolvedor cria um **Pull Request** (PR) para integrar a branch da tarefa (`Task-XX`) à branch `main`.
-   - O próprio desenvolvedor revisa e aprova o PR, desencadeando o pipeline de testes unitários (tanto no backend quanto no frontend).
+   - Quando há progresso significativo na funcionalidade (idealmente a cada dia), o desenvolvedor deve criar um **Pull Request** (PR) para integrar a branch da tarefa (`Task-XX`) à branch `main`.
+   - O próprio desenvolvedor revisa e aprova o PR, desencadeando a pipeline principal de CI (seja no backend ou no frontend).
 
-5. **Execução dos Pipelines de CI**
-   - **GitHub Actions** monitora a branch `main` para eventos de `push` e `pull_request`.
-   - **Os pipelines abaixo são existem tanto para o Backend como para o Frontend**:
-      - **A cada pull request ou push para a branch *main*:
-          - **Testes Unitários**: Executados em cada pull request e pushes para a branch main.
-          - **Build**: Assim que os testes unitários são concluídos com sucesso, é feito o build da aplicação.
-      - **Com acionamento manual**:
-          - **Testes de Integração**: O desenvolvedor responsável pelos testes de integração, alguém com conhecimentos mais amplos sobre o código do projeto, determina quando o código para a realização do teste já foi desenvolvido e quando é adequado que o teste de integração seja. Isso é feito por acionamento manual do workflow na aba Github Actions:
+5. **Integração por commit diretamente na branch main**
+   - Se houver necessidade de alterar algo no código e for feito um commit na branch main, a pipeline principal de CI também é acionada.
+
+5. **Pipeline principal de Ci (main-ci.yml)**
+   - Este pipeline é acionado por pushes ou pull requests na branch main
+   - Instala todas as dependências do projeto
+   - Verifica a qualidade do código com ESLint
+   - Executa os testes unitários
+   - Armazena os resultados dos testes como artefato
+   - Realiza o build do projeto
+
+O pipeline é importante pois:
+Garante que o código está seguindo os padrões de qualidade
+Verifica se os testes estão passando
+Confirma que o projeto pode ser buildado
+Mantém um histórico dos resultados dos testes
+Previne que código com problemas seja integrado à branch main
+Ao fazer um pull request ou commit na branch main, o desenvolvedor deve observar se os processos do Pipeline Principal de CI são concluídos com sucesso. Se houver erros, ele cabe a ele tratar **falar em detalhes sobre isso**
+Se qualquer etapa falhar, o pipeline é interrompido e o desenvolvedor é notificado, permitindo correções antes da integração do código.
+
+    - **Testes de Integração** (por **acionamento manual**): O desenvolvedor responsável pelos testes de integração, alguém com conhecimentos mais amplos sobre o código do projeto, determina quando o código para a realização do teste já foi desenvolvido e quando é adequado que o teste de integração seja executado. Ao acionar os Testes de Integração, o desenvolvedor deve observar se o processo é concluído sem erros e é responsável por tratar de possíveis erros. (detalhar isso). Seu acionamento é feito na aba Github Actions:
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
-   - **Deploy Automático**
-      - **Acionado automaticamente após os testes de integração:
-          - **Backend**: **explicar como funciona**.
-          - **Frontend**: **explicar como funciona**.
+   
+   - **Deploy Automático** **colocar link para os deploys**
+      - Após a execução bem sucedida dos testes de integração (seja do backend ou do frontend), o respectivo deploy é disparado automaticamente. Veja os detalhes sobre o deploy do backend e do frontend (links no texto).
+      - Como o deploy é desencadeado pelos testes de integração, o desenvolvedor que aciona os testes de integração também é responsável por observar se o deploy acionado em seguida é executado sem erros, e por tratar de eventuais erros.
+
 
 ## Estrutura dos Pipelines de CI/CD
 
