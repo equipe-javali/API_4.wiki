@@ -97,7 +97,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
   * Importância: Reflete a conformidade da equipe com os padrões estabelecidos.
   * Automatização: Não possui, feita de modo manual.
 
-### Métricas dos repositórios:
+### Métricas do Código:
 1. **Duplicação de Código**
   * Descrição: Percentual de código duplicado no projeto.
   * Indicador: ![(Linhas dentro do padrão / Total de Códigos) × 100](https://latex.codecogs.com/png.latex?%20\frac{\text{Linhas%20de%20codigo%20duplicadas}}{\text{Total%20de%20codigo}}%20%20\times100)
