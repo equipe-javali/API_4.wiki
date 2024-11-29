@@ -54,7 +54,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
   * Automatização: Possui, Através do Python.
 
 2. **Progresso na Entregas da Sprint**
-  * Descrição: Percentual de Pontos entregados em relação ao total de pontos planejados pontos planejados.
+  * Descrição: Percentual de Pontos entregados em relação ao total de pontos planejados.
   * Indicador: ![(Pontos entregues na Sprint / Pontos planejados na Sprint) × 100](https://latex.codecogs.com/png.latex?\frac{\text{Pontos%20entregues%20na%20Sprint}}{\text{Pontos%20planejados%20na%20Sprint}}\times100)
   * Importância: Ajuda a compreender o quão avançados ou atrasados o desenvolvimento se encontra em relação a sprint.
   * Automatização: Possui, Através do Python.
