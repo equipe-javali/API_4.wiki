@@ -47,13 +47,13 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
   * Automatização: Não possui, feita de modo manual.
 
 ### Métricas para Atendimento do Requisito
-1. **Progresso de Entregas do Total**
+1. **Progresso na Entrega Total**
   * Descrição: Quantidade de Pontos entregues na sprint menos a média de pontos das sprints.
   * Indicador: ![Pontos entregues na Sprint - ( ∑_{i=1}^(Pontos das Sprints) Pontos da Sprint_i / Total de Sprints](https://latex.codecogs.com/png.latex?{\text{Pontos%20entregues%20na%20Sprint}}-\frac%7B\sum_%7Bi%3D1%7D%5E{\text{Pontos%20das%20Sprints}}{\text{Pontos%20da%20Sprint}}_i%7D%7B{\text{Total%20de%20Sprints}})
   * Importância: Ajuda a compreender o quão avançados ou atrasados cada sprint se encontra ou se encontrou em relação a entrega total.
   * Automatização: Possui, Através do Python.
 
-2. **Progresso de Entregas da Sprint**
+2. **Progresso na Entregas da Sprint**
   * Descrição: Percentual de Pontos entregados em relação ao total de pontos planejados pontos planejados.
   * Indicador: ![(Pontos entregues na Sprint / Pontos planejados na Sprint) × 100](https://latex.codecogs.com/png.latex?\frac{\text{Pontos%20entregues%20na%20Sprint}}{\text{Pontos%20planejados%20na%20Sprint}}\times100)
   * Importância: Ajuda a compreender o quão avançados ou atrasados o desenvolvimento se encontra em relação a sprint.
