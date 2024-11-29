@@ -106,7 +106,7 @@ A definição de métricas é essencial para monitorar e garantir a qualidade de
 
 2. **Erros e Vulnerabilidades**
   * Descrição: Número de erros, vulnerabilidades e "code smells" no código.
-  * Indicador: ![(Linhas dentro do padrão / Total de Códigos) × 100](https://latex.codecogs.com/png.latex?Erros+Vulnerabilidades)
+  * Indicador: ![(Erros + Vulnerabilidades + Code smells](https://latex.codecogs.com/png.latex?{\text{Erros}}+{\text{Vulnerabilidades}}+{\text{Code%20smells}})
   * Contagem de erros e vulnerabilidades identificados pelo SonarCloud
   * Importância: Ajuda a detectar falhas de segurança e erros de programação que podem afetar o desempenho e a segurança do código.
   * Automatização: Possui, Através do SonarCloud.
