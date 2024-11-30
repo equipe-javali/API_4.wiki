@@ -43,29 +43,44 @@ O fluxo de integração contínua no **API_4** segue os seguintes passos:
 5. **Integração por commit diretamente na branch main**
    - Se houver necessidade de alterar algo no código e for feito um commit na branch main, a pipeline principal de CI também é acionada.
 
-5. **Pipeline principal de Ci (main-ci.yml)**
+5. **Pipeline Principal de CI (main-ci-pipeline.yml)**
    - Este pipeline é acionado por pushes ou pull requests na branch main
-   - Instala todas as dependências do projeto
-   - Verifica a qualidade do código com ESLint
-   - Executa os testes unitários
+   - Instala todas as **dependências** do projeto
+   - Verifica a qualidade do código com **ESLint**
+   - Executa os **testes unitários**
    - Armazena os resultados dos testes como artefato
-   - Realiza o build do projeto
+   - Realiza o **build** do projeto
 
 O pipeline é importante pois:
-Garante que o código está seguindo os padrões de qualidade
-Verifica se os testes estão passando
-Confirma que o projeto pode ser buildado
-Mantém um histórico dos resultados dos testes
-Previne que código com problemas seja integrado à branch main
-Ao fazer um pull request ou commit na branch main, o desenvolvedor deve observar se os processos do Pipeline Principal de CI são concluídos com sucesso. Se houver erros, ele cabe a ele tratar **falar em detalhes sobre isso**
-Se qualquer etapa falhar, o pipeline é interrompido e o desenvolvedor é notificado, permitindo correções antes da integração do código.
+- Garante que o código está seguindo os padrões de qualidade
+- Verifica se os testes estão passando
+- Confirma que o build do projeto pode ser feito
+- Mantém um histórico dos resultados dos testes
+- Previne que código com problemas seja integrado à branch main
 
-    - **Testes de Integração** (por **acionamento manual**): O desenvolvedor responsável pelos testes de integração, alguém com conhecimentos mais amplos sobre o código do projeto, determina quando o código para a realização do teste já foi desenvolvido e quando é adequado que o teste de integração seja executado. Ao acionar os Testes de Integração, o desenvolvedor deve observar se o processo é concluído sem erros e é responsável por tratar de possíveis erros. (detalhar isso). Seu acionamento é feito na aba Github Actions:
+Ao fazer um pull request ou commit na branch main, o desenvolvedor deve observar se os processos do Pipeline Principal de CI são concluídos com sucesso. Se houver erros, ele precisa corrigi-los e refazer o pull request ou push para a branch main. Tipos de erros:
+- 1. **Instalação de Dependências**: Conflito de versões das dependências
+   Solução: Verificar a compatibilidade das dependências no package.json
+- 2. **Verificação de Qualidade (ESLint)**: Descumprimento de padrões de código (como formatação)
+   Solução: Verificar os logs do ESLint e corrigir o código
+- 3. **Testes Unitários**:         
+    - Falha nos testes
+       Solução: Verificar logs e corrigir implementação
+    - Cobertura insuficiente
+       Solução: Adicionar mais casos de teste
+- 4. **Build do Projeto**:
+    Solução: verificar os logs do build e fazer as correções necessárias
+
+
+    - **Testes de Integração** por **acionamento manual** (veja detalhes sobre os [testes de integração](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Testes#testes-de-integra%C3%A7%C3%A3o)):
+O desenvolvedor que estiver responsável pelos testes de integração, alguém com conhecimentos mais amplos sobre o código do projeto, determina quando o código para a realização do teste já foi desenvolvido e quando é adequado que o teste de integração seja executado. 
+Ao acionar os estes de integração, o desenvolvedor deve observar se há erros durante o processo. Caso necessário, ele deve encaminhar o problema ao desenvolvedor (ou desenvolvedores) que criou a funcionalidade que está causando os problemas. 
+Seu acionamento é feito na aba Github Actions:
 ![AcionManual_Integration_Tests](https://github.com/user-attachments/assets/a8e74001-395e-4196-b062-b5c98e6f6d5c)
    
-   - **Deploy Automático** **colocar link para os deploys**
-      - Após a execução bem sucedida dos testes de integração (seja do backend ou do frontend), o respectivo deploy é disparado automaticamente. Veja os detalhes sobre o deploy do backend e do frontend (links no texto).
-      - Como o deploy é desencadeado pelos testes de integração, o desenvolvedor que aciona os testes de integração também é responsável por observar se o deploy acionado em seguida é executado sem erros, e por tratar de eventuais erros.
+   - **Deploy Automático** (veja detalhes sobre os [**deploys do backend e frontend**](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Deploy-Autom%C3%A1tico):
+      - Após a execução bem sucedida dos testes de integração (seja do backend ou do frontend), o respectivo deploy é disparado automaticamente. 
+      - Como o deploy é desencadeado pelos testes de integração, o desenvolvedor que aciona os testes de integração também deve observar se o deploy acionado em seguida é executado sem erros. Se houver erros, deve investigar sua causa e comunicar o desenvolvedor da funcionalidade ou comunicar à equipe para que a causa dos erros seja identificada.
 
 
 ## Estrutura dos Pipelines de CI/CD
