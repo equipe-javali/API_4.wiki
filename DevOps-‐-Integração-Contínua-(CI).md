@@ -1,6 +1,6 @@
 ### [Fluxo de Trabalho da CI](#fluxo-de-trabalho-da-ci)
 
-### [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
+### [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-ci)
 
 ## Visão Geral
 
@@ -105,7 +105,7 @@ O acionamento é feito na aba Github Actions:
 - **Melhoria na colaboração**: Facilitando a integração frequente, os desenvolvedores colaboram de forma mais eficaz, minimizando conflitos de código.
 - **Qualidade do código**: Ferramentas como o SonarCloud asseguram que o código mantenha padrões elevados de qualidade e segurança.
 
-## Estrutura dos Pipelines de CI/CD
+## Estrutura dos Pipelines de CI
 ### Pipelines utilizados no Backend (`API_4_BACK`)
 
 #### [Pipeline Principal](#pipeline-principal)
