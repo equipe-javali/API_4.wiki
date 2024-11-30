@@ -1,6 +1,6 @@
-## [Fluxo de Trabalho da CI](#fluxo-de-trabalho-da-ci)
+### [Fluxo de Trabalho da CI](#fluxo-de-trabalho-da-ci)
 
-## [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
+### [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
 
 ## Visão Geral
 
