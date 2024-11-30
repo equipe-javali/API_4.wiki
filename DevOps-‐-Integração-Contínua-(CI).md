@@ -28,7 +28,7 @@ O fluxo de integração contínua no *API_4* segue os seguintes passos:
 
   - Quando há progresso significativo na funcionalidade, o desenvolvedor deve criar um **Pull Request** (PR) para integrar a branch da tarefa (`Task-XX`) à branch `main`.    
    
-   Recomenda-se que os desenvolvedores realizem integrações ao menos uma vez por dia para evitar acúmulo de mudanças e facilitar a detecção de conflitos.
+   Recomenda-se que os desenvolvedores realizem integrações, ao menos uma vez por dia, para evitar acúmulo de mudanças e facilitar a detecção de conflitos.
 
   - O próprio desenvolvedor revisa e aprova o PR, desencadeando o pipeline principal de CI (seja no backend ou no frontend).
 
