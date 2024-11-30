@@ -15,15 +15,14 @@ O fluxo de integração contínua no *API_4* segue os seguintes passos:
    - A partir do backlog, as tarefas a serem desenvolvidas são criadas no **Taiga**.
    - As tarefas no Taiga são atribuídas aos desenvolvedores responsáveis.
 
-**Desenvolvimento em branches de tarefa**
-
    Trabalhamos com uma estrutura de branches *trunk-based*. As branches existentes são:
    - `main`: Branch principal para produção no backend e frontend.
    - `Task-XX`: Branches específicas para cada tarefa.
 
-   O desenvolvedor cria uma branch específica para cada tarefa, identificada pelo nome, por exemplo, `Task-77`.
+**Desenvolvimento em branches de tarefa**
+- O desenvolvedor cria uma branch específica para cada tarefa, identificada pelo nome, por exemplo, `Task-77`.
 
-   O desenvolvimento da funcionalidade acontece nessa branch, com commits frequentes que refletem o progresso.
+- O desenvolvimento da funcionalidade acontece nessa branch, com commits frequentes que refletem o progresso.
 
 **Integração via Pull Request (PR)**
 
