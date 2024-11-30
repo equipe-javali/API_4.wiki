@@ -1,3 +1,5 @@
+# Integração Contínua (CI)
+
 - [Fluxo de Trabalho da CI](#fluxo-de-trabalho-da-ci)
 
 - [Estrutura dos Pipelines de CI/CD](#estrutura-dos-pipelines-de-cicd)
@@ -50,9 +52,12 @@ O fluxo de integração contínua no *API_4* segue os seguintes passos:
    - Verifica se os testes estão passando
    - Confirma que o build do projeto pode ser feito
    - Mantém um histórico dos resultados dos testes
-   - Previne que código com problemas seja integrado à branch main
+   - Previne que código com problemas seja integrado à branch main  
 
-   Ao fazer um pull request ou commit na branch main, o desenvolvedor deve observar se os processos do Pipeline Principal de CI são concluídos com sucesso. Se houver erros, ele precisa corrigi-los e refazer o *pull request* ou *push* para a branch main. Tipos de erros:
+**Acompanhamento da execução do pipeline principal de CI**
+   - Ao fazer um pull request ou commit na branch main, o desenvolvedor deve observar se os processos do Pipeline Principal de CI são concluídos com sucesso. Se houver erros, ele precisa corrigi-los e refazer o *pull request* ou *push* para a branch main. 
+  
+**Tipos de erros e soluções**
 
   - **Instalação de dependências**:
       - Conflito de versões das dependências  
@@ -88,13 +93,13 @@ O acionamento é feito na aba Github Actions:
 
 ![image](https://github.com/user-attachments/assets/df19cda7-229d-45ee-ba13-42d5c0246cca)
 
-### Deploy Automático (veja detalhes sobre os [deploys do backend e frontend](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Deploy-Autom%C3%A1tico)):
+#### Deploy Automático (veja detalhes sobre os [deploys do backend e frontend](https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Deploy-Autom%C3%A1tico)):
 
 - Após a execução bem sucedida dos testes de integração (seja do backend ou do frontend), o respectivo deploy é disparado automaticamente.
 - Como o deploy é desencadeado pelos testes de integração, o desenvolvedor que aciona os testes de integração também deve observar se o deploy acionado em seguida é executado sem erros. 
 - Se houver erros, deve investigar sua causa e comunicar o desenvolvedor da funcionalidade ou comunicar à equipe para que a causa dos erros seja identificada.  
 
-### Benefícios da Integração Contínua no Projeto
+#### Benefícios da Integração Contínua no Projeto
 
 - **Detecção precoce de erros**: Automatizando as verificações a cada integração, é possível identificar e corrigir erros rapidamente.
 - **Automatização do processo de build**: Reduz a intervenção manual, aumentando a eficiência e a consistência dos builds.
