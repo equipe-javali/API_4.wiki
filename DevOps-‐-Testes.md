@@ -567,6 +567,28 @@ Os testes de integração têm o objetivo de validar que os componentes da API i
 Os testes são elaborados antes da criação da funcionalidade, utilizando mocks para simular o comportamento esperado e evitar falhas durante a execução. Assim que o desenvolvedor implementar a funcionalidade, ele deve substituir os mocks por chamadas reais e ajustar o teste para trabalhar com os dados efetivos.
 Essa tarefa é geralmente atribuída a um desenvolvedor focado na área ou a um profissional mais experiente em testes. Eles utilizam os critérios de aceitação das funcionalidades como referência para criar os testes, começando com o uso de mocks para simular comportamentos esperados.
 
+### 2.2 Documentação de testes
+
+### 2.3 Carregamento de banco para testes
+
+Quando um teste necessitar de uma carga para que o teste seja executado, será utilizado o TypeORM, que gera uma carga de acordo com as necessidades do teste. 
+
+Exemplo: 
+
+```javascript
+import { DataSource } from "typeorm";
+import { User } from "./entities/User";
+
+const seedUsers = async (dataSource: DataSource) => {
+  const userRepository = dataSource.getRepository(User);
+  const users = Array.from({ length: 10 }, (_, i) => ({
+    name: `User ${i}`,
+    email: `user${i}@example.com`,
+  }));
+  await userRepository.save(users);
+};
+```
+
 ### 3. Descrição dos Testes Realizados
 
 ### 3.1 Envio de Dados e Captação Coerente
