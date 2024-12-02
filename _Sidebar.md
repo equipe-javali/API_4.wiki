@@ -29,7 +29,8 @@
 </details>
 
 <details>
-  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Continuos-Integration-(CI)">DevOps - CI</a> </summary>
+  <summary> <a href="https://github.com/equipe-javali/API_4/wiki/DevOps-%E2%80%90-Integra%C3%A7%C3%A3o-Cont%C3%ADnua-(CI)">DevOps - CI</a> </summary>
+
 
 </details>
 
