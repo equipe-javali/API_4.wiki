@@ -1,4 +1,14 @@
-# Visão geral
+# Arquitetura do Projeto
+
+Para suprir as necessidades do cliente, o sistema deve suportar ao menos 100 usuários simultâneos utilizando o sistema e ser capaz de receber os dados enviados pelas estações sem que haja perda de informações. Para cumprir tais demandas, o projeto foi estruturado de forma a otimizar a forma como os dados são tratados, fazendo assim com que o sistema seja escalável.
+
+Considerando as diferentes partes do projeto, front-end, back-end, bancos de dados notamos que o peso maior seria colocado em cima do back-end e da forma como ele se comunica com os bancos de dados, pois há a possibilidade de haverem muitas requisições em curtos períodos de tempo, não só pelo requisito mínimo de 100 usuários simultâneos, mas também das diversas estações enviando seus dados.
+
+O back-end funciona como uma API normal para servir os dados que são consumidos no front-end e disponibilizar as funcionalidades de CRUD dos usuários, estações, alertas etc. Além dessa funcionalidade, o back-end também possui as rotas por onde as estações enviam os dados de suas medições, que são armazenadas primeiramente no Redis, um banco de dados não relacional com foco em rapidez na leitura e escrita. Por fim, a terceira parte do back-end, que é executada em paralelo com a API, e periodicamente pega os dados brutos que são armazenados no Redis, faz todo o tratamento desses dados e os armazena permanentemente no banco de dados relacional da aplicação. O fato de tratarmos os dados paralelamente, faz com que a demora no tratamento de grandes quantidades de dados recebidos pelas estações não afetem a performance e velocidade de resposta da API.
+
+Para não estourar o limite de conexões entre o back-end e os bancos de dados, considerando o possível grande volume de dados, nós utilizamos uma pool de conexões que ficam abertas em cada instância do back-end, em veze de abrir uma por requisição, dessa forma minimizamos a quantidade de conexões abertas entre cada instância do back-end e os bancos de dados.
+
+# Deploy Automático
 
 O processo de deploy automático foi pensado de forma a possibilitar a escalabilidade do sistema como um todo durante sua vida útil, melhorar a frequência de deploys e garantir a consistência no ambiente de produção. Esse modelo reduz significativamente a possibilidade de erro humano durante as etapas de build e deploy.
 
