@@ -1,12 +1,33 @@
 # Arquitetura do Projeto
 
-Para suprir as necessidades do cliente, o sistema deve suportar ao menos 100 usuários simultâneos utilizando o sistema e ser capaz de receber os dados enviados pelas estações sem que haja perda de informações. Para cumprir tais demandas, o projeto foi estruturado de forma a otimizar a forma como os dados são tratados, fazendo assim com que o sistema seja escalável.
+## Requisitos iniciais de escala
 
-Considerando as diferentes partes do projeto, front-end, back-end, bancos de dados notamos que o peso maior seria colocado em cima do back-end e da forma como ele se comunica com os bancos de dados, pois há a possibilidade de haverem muitas requisições em curtos períodos de tempo, não só pelo requisito mínimo de 100 usuários simultâneos, mas também das diversas estações enviando seus dados.
+Como ponto de partida para o projeto, foi requisitado que o sistema fosse capaz de lidar com pelo menos 100 usuários simultâneos, além de garantir não houvessem perdas dos dados recebidos das estações. O sistema deve ser também capaz de escalar conforme o número de acessos cresce.
 
-O back-end funciona como uma API normal para servir os dados que são consumidos no front-end e disponibilizar as funcionalidades de CRUD dos usuários, estações, alertas etc. Além dessa funcionalidade, o back-end também possui as rotas por onde as estações enviam os dados de suas medições, que são armazenadas primeiramente no Redis, um banco de dados não relacional com foco em rapidez na leitura e escrita. Por fim, a terceira parte do back-end, que é executada em paralelo com a API, e periodicamente pega os dados brutos que são armazenados no Redis, faz todo o tratamento desses dados e os armazena permanentemente no banco de dados relacional da aplicação. O fato de tratarmos os dados paralelamente, faz com que a demora no tratamento de grandes quantidades de dados recebidos pelas estações não afetem a performance e velocidade de resposta da API.
+## Gargalos
 
-Para não estourar o limite de conexões entre o back-end e os bancos de dados, considerando o possível grande volume de dados, nós utilizamos uma pool de conexões que ficam abertas em cada instância do back-end, em veze de abrir uma por requisição, dessa forma minimizamos a quantidade de conexões abertas entre cada instância do back-end e os bancos de dados.
+Para garantir que o sistema será capaz de escalar de acordo com os requisitos do cliente, precisamos identificar os pontos da arquitetura onde ocorreriam os gargalos.
+
+Considerando as diferentes partes do projeto, front-end, back-end e bancos de dados, notamos que o peso maior é colocado em cima do back-end e da forma como ele se comunica com os bancos de dados, pois há a possibilidade de haverem muitas requisições simultâneas em curtos períodos de tempo, não só pelo requisito mínimo de 100 usuários simultâneos, mas também pelas diversas estações enviando seus dados.
+
+* Em vermelho: Pontos principais de gargalo
+* Em amarelo: Pontos secundários de gargalo
+
+![Imagem gargalos](https://github.com/user-attachments/assets/f01bb0fc-9861-4dbb-aa37-72af4d848af5)
+
+O gargalo principal do sistema está na capacidade do back-end de tratar os dados brutos recebidos das estações e armazena-los no banco de dados permanente, mas devido ao grande número de acessos ao back-end, tanto por parte dos usuários quanto das estações, o número de conexões com o banco de dados como um todo acaba se tornando um ponto de atenção também.
+
+## Como o sistema garante a escalabilidade
+
+O projeto foi estruturado de forma a otimizar a forma como os dados são tratados e minimizando o número de conexões ativas entre o back-end e os bancos de dados, fazendo assim com que o sistema escale com as demandas do cliente.
+
+A solução para o gargalo no número máximo de conexões simultâneas nos bancos de dados foi otimizar ao máximo quando o back-end abre novas conexões com os bancos, abrindo uma pool de conexões que ficam abertas em cada instância do back-end, minimizando o número de conexões simultâneas, fazendo com que seja possível escalar verticalmente e horizontalmente com mais instâncias.
+
+Para solucionar o gargalo gerado pelo tratamento dos dados, nós separamos a tarefa de fazer o tratamento dos dados brutos das estações, da API que recebe tais dados e serve o front-end do sistema.
+
+## Testes de estresse
+
+# DESCREVER AQUI E MOSTRAR EXEMPLOS DO SISTEMA SENDO CARREGADO
 
 # Deploy Automático
 
