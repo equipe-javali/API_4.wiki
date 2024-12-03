@@ -46,9 +46,8 @@ O processo de deploy automático foi pensado de forma a possibilitar a escalabil
 ## Ambientes de deploy
 
 O sistema é dividido em 3 ambientes:
-* Amazon AWS: Back-end | Redis
-* Vercel: Front-end
-* Neon.tech: PostgreSQL
+* Amazon EC2: Back-end | Front-end | Redis
+* Amazon RDS: PostgreSQL
 
 ## Linux
 
@@ -56,17 +55,11 @@ As máquinas na AWS utilizam o sistema operacional Linux Ubuntu, a escolha pelo 
 
 ## AWS
 
-A AWS foi escolhida para o deploy do back-end e do banco de dados não relacional Redis por, além de ser um ambiente já utilizado pelo cliente, ser flexivel e escalável quanto aos recursos de hardware e rede e proporcionar maior controle das máquinas utilizadas pela aplicação. O modelo de cobrança da AWS também é de importante consideração, pois pagamos pelos recursos utilizados, e podemos aumentar e diminuir esses recursos conforme a demanda do sistema.
+A AWS foi escolhida para o deploy por, além de ser um ambiente já familiar para o cliente, ser flexivel e escalável quanto aos recursos de hardware e rede e proporcionar maior controle das máquinas utilizadas pela aplicação. O modelo de cobrança da AWS também é de importante consideração, pois pagamos pelos recursos utilizados, e podemos aumentar e diminuir esses recursos conforme a demanda do sistema.
 
-O Redis foi escolhido para armazenar dados temporários devido à sua capacidade de fornecer alta performance e baixa latência em operações de leitura e gravação. O Redis garante que informações críticas, como as últimas medições das estações sejam acessadas de forma rápida e eficiente. Hospedamos o Redis também em uma máquina na AWS, pois será acessado somente pelo back-end e poderá usufruir da escalabilidade.
+O Redis foi escolhido para armazenar dados temporários devido à sua capacidade de fornecer alta performance e baixa latência em operações de leitura e gravação. O Redis garante que informações críticas, como as últimas medições das estações sejam acessadas de forma rápida e eficiente.
 
-## Vercel
-
-O Vercel foi escolhido para o deploy do front-end React devido à sua integração direta com o framework e à simplicidade no processo de deploy. O Vercel é altamente escalável devido ao seu modelo de serverless. O Vercel cuida da infraestrutura automaticamente, servindo o frontend com base na demanda permitindo que o conteúdo estático seja entregue a partir de servidores mais próximos do usuário, otimizando a entrega de conteúdo e reduzindo a latência. Além disso, o Vercel possui integração contínua que facilita a atualização e o deploy de novas versões sem grandes custos operacionais, o que é um grande benefício em um ambiente de desenvolvimento ágil.
-
-## Neon
-
-A escolha pelo Neon.tech, que oferece um banco de dados PostgreSQL gerenciado, se deve à necessidade de um banco de dados robusto e escalável para armazenar os dados do sistema, como cadastros de estações, sensores, parâmetros, usuários, e também as medições de temperatura, umidade e outros parâmetros medidos pelas estações. O Neon.tech é uma solução moderna e altamente escalável, que garante a facilidade de integração com nossa aplicação, além de ter um gerenciamento simplificado em relação a bancos de dados tradicionais, como instalação e manutenção. Além disso, o PostgreSQL é amplamente utilizado em grandes empresas, o que torna essa escolha ainda mais pertinente em um cenário de crescimento futuro.
+O PostgreSQL foi escolhido para armazenar os dados do sistema devido à sua robustez e escalabilidade, sendo ideal para a aplicação. O fato de a AWS dar suporte direto ao Postgres através do Amazon RDS também foi um motivo forte na decisão da utilização da ferramenta.
 
 ## Processo de Deploy
 
