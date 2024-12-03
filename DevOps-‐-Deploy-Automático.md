@@ -25,9 +25,19 @@ A solução para o gargalo no número máximo de conexões simultâneas nos banc
 
 Para solucionar o gargalo gerado pelo tratamento dos dados, nós separamos a tarefa de fazer o tratamento dos dados brutos das estações, da API que recebe tais dados e serve o front-end do sistema.
 
-## Testes de estresse
+## Teste de estresse
 
-# DESCREVER AQUI E MOSTRAR EXEMPLOS DO SISTEMA SENDO CARREGADO
+Para testar as capacidades teóricas do sistema, utilizamos a ferramenta [Locust](https://locust.io) para simular um cenário em que a cada segundo o número de usuários acessando o sistema aumentasse em 10.
+
+Estressamos o sistema gerando relatórios para download, enquanto o back-end continuamente recebia e tratava novos dados de uma estação simulada.
+Nos gráficos abaixo estão:
+* Total de requisições por segundo
+* Tempo de resposta em milisegundos
+* Número de usuários simulados
+
+O teste foi feito adicionando 10 usuários por segundo, até que houvessem 1000 usuários ativos requisitando o download de relatórios.
+
+![Teste de estresse](https://github.com/user-attachments/assets/6a2ec441-ef5f-497e-a15d-f10279fe50f8)
 
 # Deploy Automático
 
