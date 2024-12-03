@@ -119,12 +119,13 @@ ssh -i ~/.ssh/id_rsa -o "StrictHostKeyChecking=no" ubuntu@"${{ secrets.AWS_HOST 
 
 ##### Termina o processo que está rodando
 ```
-pkill -f "node build/main.js" || echo "Processo Node.js nao esta rodando."
+pkill -f "node build/main.js" || echo "Processo Node.js nao esta rodando." # BACK
+pkill -f "serve" || echo "Processo Node.js nao esta rodando." # FRONT
 ```
 
 ##### Atualiza o código
 ```
-cd API_4_BACK
+cd <pasta do projeto>
 git pull origin main
 ```
 
@@ -135,10 +136,12 @@ npm install
 
 ##### Faz o build do código
 ```
-npx tsc
+npx tsc # BACK
+npm run build # FRONT
 ```
 
 ##### Inicia um processo com o projeto atualizado
 ```
-nohup node build/main.js > output.log 2>&1 &
+nohup node build/main.js > output.log 2>&1 & # BACK
+serve -s build -l 3000 # FRONT
 ```
