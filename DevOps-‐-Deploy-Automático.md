@@ -35,7 +35,7 @@ Nos gráficos abaixo estão:
 * Tempo de resposta em milisegundos
 * Número de usuários simulados
 
-O teste foi feito adicionando 10 usuários por segundo, até que houvessem 1000 usuários ativos requisitando o download de relatórios.
+O teste foi feito adicionando 10 usuários por segundo, até que houvessem 1000 usuários ativos requisitando o download de relatórios enquanto estações enviavam medições e o sistema de tratamento rodava em paralelo.
 
 ![Teste de estresse](https://github.com/user-attachments/assets/6a2ec441-ef5f-497e-a15d-f10279fe50f8)
 
