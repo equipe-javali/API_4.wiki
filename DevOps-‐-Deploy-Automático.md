@@ -45,7 +45,7 @@ O processo de deploy automático foi pensado de forma a possibilitar a escalabil
 
 ## Ambientes de deploy
 
-O sistema é dividido em 3 ambientes:
+O sistema é dividido em 2 ambientes:
 * Amazon EC2: Back-end | Front-end | Redis
 * Amazon RDS: PostgreSQL
 
