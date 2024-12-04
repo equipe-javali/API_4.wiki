@@ -1001,7 +1001,7 @@ test('Cadastro integrado (parametro -> sensor -> estacao -> alerta) validando re
 ``` 
 
 ### 6. Quando Executar os Testes de Integração?
-- Manualmente, sempre que o desenvolvedor desejar, executando npm test localmente.
+- Manualmente, sempre que o desenvolvedor desejar, porém essencialmente após alterações significativas, executando npm test localmente. 
 - Após todas as funções serem feitas, pode descomentar a linha no CI, deixando o teste de integração automático.
 
 
