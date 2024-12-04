@@ -1,4 +1,14 @@
-Olá! Seja bem-vindo(a) à nossa página de documentação do projeto. Aqui você encontrará informações detalhadas sobre o projeto e seu desenvolvimento.
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/fbccfa78-d4ee-46d0-997d-9de979496d28" 
+         alt="javali-logo"
+         height="200"
+         width="200">
+</div>
+
+<br/>
+
+> **Olá! Seja bem-vindo(a) à nossa página de documentação do projeto.**  
+> Aqui você encontrará informações detalhadas sobre o projeto e seu desenvolvimento.
 
 ## Sobre o projeto
 
