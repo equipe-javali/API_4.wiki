@@ -568,10 +568,22 @@ Os testes são elaborados antes da criação da funcionalidade, utilizando mocks
 Essa tarefa é geralmente atribuída a um desenvolvedor focado na área ou a um profissional mais experiente em testes. Eles utilizam os critérios de aceitação das funcionalidades como referência para criar os testes, começando com o uso de mocks para simular comportamentos esperados.
 
 ### 2.2 Documentação de testes
+A documentação dos testes deve ser armazenada em um arquivo README.md dentro da pasta de testes de integração no repositório (/tests/integration). Cada teste deve conter:
+
+- Nome do Teste: Descrição sucinta, exemplo: "Cadastro de dados meteorológicos".
+- Propósito: O que o teste valida, exemplo: "Garantir que os dados meteorológicos sejam corretamente persistidos no banco".
+- Localização no Código: Caminho do arquivo que implementa o teste, exemplo: /tests/integration/data/Cadastro.test.ts.
+- Critérios de Sucesso: O que o teste deve verificar para ser considerado aprovado.
+
+Esse arquivo serve como referência rápida para desenvolvedores e revisores, detalhando os testes implementados e sua organização.
 
 ### 2.3 Carregamento de banco para testes
 
-Quando um teste necessitar de uma carga para que o teste seja executado, será utilizado o TypeORM, que gera uma carga de acordo com as necessidades do teste. 
+Os testes utilizam o TypeORM para gerenciar a carga inicial do banco de dados. Arquivos de seeds e migrations específicos são armazenados em /tests/integration/database/seeds.
+
+- Seeds: Contêm dados mínimos necessários para os testes, como configurações iniciais e exemplos de registros.
+- Configuração: Os testes utilizam uma conexão de banco isolada, configurada em /tests/integration/config/database.ts.
+= Execução: As seeds são carregadas automaticamente antes de cada teste com scripts que utilizam o typeorm-seeding.
 
 Exemplo: 
 
