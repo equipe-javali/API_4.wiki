@@ -20,7 +20,7 @@ Este documento apresenta a organização da documentação do projeto para a ras
 
 ## Visão Geral do Projeto
 
-O objetivo do projeto é desenvolver um sistema onde os dados coletados pelos sensores de direção e velocidade do vento, índice pluviométrico, umidade, temperatura e pressão devem ser recepcionados, tratados e exibidos em um portal capaz de disponibilizar relatórios, dashboards e demonstrar os conceitos matemáticos envolvidos nos cálculos dos parâmetros, bem como relacionar a importância do monitoramento ambiental como ferramenta para evitar desastres naturais através da geração de alertas.
+O objetivo do projeto é desenvolver um sistema onde os dados coletados pelos sensores: velocidade do vento, índice pluviométrico, umidade e temperatura devem ser recepcionados, tratados e exibidos no sistema, capaz de disponibilizar relatórios, dashboards e demonstrar os conceitos matemáticos envolvidos nos cálculos dos parâmetros, bem como relacionar a importância do monitoramento ambiental como ferramenta para evitar desastres naturais através da geração de alertas.
 
 ## Requisitos
 
